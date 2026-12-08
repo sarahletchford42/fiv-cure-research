@@ -1,0 +1,78 @@
+{
+  "model_triad_residues": {
+    "66": [
+      "ASP"
+    ],
+    "118": [
+      "ASP"
+    ],
+    "154": [
+      "GLU"
+    ]
+  },
+  "hiv_triad_residues": {
+    "64": [
+      "ASP"
+    ],
+    "116": [
+      "ASP"
+    ],
+    "152": [
+      "GLU"
+    ]
+  },
+  "model_carboxylate_min_dists": {
+    "D66-D118": 3.37,
+    "D66-E154": 2.67,
+    "D118-E154": 6.63
+  },
+  "model_CG_CD_dists": {
+    "D66-D118": 5.13,
+    "D66-E154": 5.95,
+    "D118-E154": 9.22
+  },
+  "model_vs_HIV_triad_carboxylate_offset": {
+    "66->64": 0.75,
+    "118->116": 1.02,
+    "154->152": 1.01
+  },
+  "model_vs_HIV_triad_CA_offset": {
+    "66->64": 0.21,
+    "118->116": 0.8,
+    "154->152": 0.83
+  },
+  "transplanted_Mg_to_model_triad": {
+    "66": [
+      1.74,
+      2.07
+    ],
+    "118": [
+      2.48,
+      5.9
+    ],
+    "154": [
+      4.7,
+      1.37
+    ]
+  },
+  "transplanted_Mg_to_HIV_triad": {
+    "64": [
+      2.05,
+      2.06
+    ],
+    "116": [
+      2.1,
+      4.78
+    ],
+    "152": [
+      4.3,
+      2.05
+    ]
+  },
+  "box_center": [
+    143.45,
+    164.248,
+    178.273
+  ],
+  "dist_to_yesterday_box_center": 4.83
+}

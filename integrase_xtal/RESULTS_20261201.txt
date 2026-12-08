@@ -1,0 +1,204 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-12-01
+HOLO REFINEMENT REDONE ON THE REAL 4PA1 CRYSTAL BACKBONE (not the OmegaFold model)
+APO 4PA1 chain A -> restrained-sculpt E154 + 140s loop into the metal-bound state,
+transplant 2 Mg2+, re-measure the DDE triad geometry, and re-dock the 4 INSTIs.
+================================================================================
+EVERYTHING BELOW IS A COMPUTATIONAL PREDICTION / SIMULATION, NOT PROOF, NOT AN
+EXPERIMENT, AND NOT VETERINARY ADVICE. Never give a cat a human antiretroviral
+except under the care of a veterinarian.
+
+SHORT ANSWER
+  Does two-metal chelation come back on the REAL crystal backbone? PARTIALLY, YES.
+  The triad/metal GEOMETRY is fully restored and now physically sensible (every
+  Mg2+-carboxylate contact >= 2.05 A, none of the unphysically short 1.37/1.74 A
+  contacts that plagued the OmegaFold model). E154 had to swing its carboxylate
+  ~6.95 A back into the metal site. After refinement the docked INSTIs do engage
+  both metals far better than on the apo crystal, but it is weaker than on the
+  model: only bictegravir's TOP pose cleanly chelates both Mg2+ (<2.6 A); DTG, CAB
+  and RAL get one metal to ~2.6-2.8 A in their top pose and only bridge both in a
+  lower-ranked pose. So chelation "comes back" as geometry, and partly as docked
+  binding mode, but not as cleanly as the templated model made it look.
+
+--------------------------------------------------------------------------------
+1. HOLO REFINEMENT - EXACTLY WHAT WAS DONE  (scripts/refine_holo_xtal.py)
+--------------------------------------------------------------------------------
+Protocol IDENTICAL to integrase_model/scripts/refine_holo.py (Nov 25); only the
+starting coordinates differ (experimental 4PA1 chain A, not the model).
+Inputs (all pre-existing on box):
+  data/4PA1_aligned6PUW.pdb    - cleaned 4PA1 chain A (apo), superposed into the
+                                 6PUW frame (Nov 30). Numbering = IN-local; triad
+                                 D66/D118/E154, 140s loop ILE143-GLN148.
+  /workspace/molmodel/integrase/data/6PUW.pdb   - HIV-1 holo template
+  /workspace/molmodel/integrase_model/data/MG_from_6PUW_chainA.pdb - the 2 Mg2+
+Starting state of E154 in 4PA1: side chain disordered, high B (CG 44.1, CD 56.3,
+  OE1 59.7, OE2 64.8), carboxylate swung ~9-13 A from the metal site (apo).
+
+Procedure (PyMOL 3.1 sculpting; NO OpenMM/Modeller - not installed):
+  1. sculpt_activate on the CLEAN apo crystal  -> reference bond/angle = IDEAL.
+  2. Copy 6PUW holo template coords onto triad side chains (D66<-D64, D118<-D116,
+     E154<-E152; CB,CG,OD/CD,O*) and 140s-loop backbone N,CA,C,O (143-148 <- HIV
+     141-146).
+  3. flag fix: pin whole core + all loop CA + triad carboxylate O (holo target).
+     Free the rest of each triad residue, loop non-CA atoms, res148 CA + res149 N.
+     58 mobile atoms.
+  4. sculpt_iterate 8x500 cycles; strain plateaued ~14.1 (stable).
+  5. Transplant the two 6PUW chain-A Mg2+ into the refined frame.
+Outputs: results/holo/4PA1_holo_preSculpt.pdb, 4PA1_holo_refined.pdb,
+         4PA1_holo_plus2Mg.pdb.
+RMSD refined vs apo crystal (same frame): global backbone 0.965 A (fold intact),
+  140s loop 143-148 backbone 4.80 A, triad side chains 3.44 A (deliberately moved).
+  (Model Nov 25 moved less: loop 2.56 A, triad sc 0.91 A - because the model's apo
+   E154 was already closer to the metal site than the real crystal's.)
+
+--------------------------------------------------------------------------------
+2. GEOMETRY - BEFORE vs AFTER vs HOLO REFERENCE  (scripts/geom_xtal.py;
+   results/holo/geom_xtal.json)
+--------------------------------------------------------------------------------
+(a) DDE triad carboxylate-carboxylate minimum distance (A):
+                                     D66-D118  D66-E154  D118-E154
+    apo crystal 4PA1 (before)          2.94      9.45      11.72
+    HOLO-refined 4PA1 (after)          2.76      2.53       4.36
+    HIV-1 6PUW crystal (holo ref)      2.76      2.53       4.36
+    PFV  3S3M crystal (holo ref)       3.04      2.86       4.40
+    Nov 25 model holo (for compare)    2.76      2.53       4.36
+    -> the D118-E154 pair closed from 11.72 A (apo) to 4.36 A (holo).
+    *** HONEST: holo values equal 6PUW BY CONSTRUCTION - the carboxylate O were
+        restrained to the 6PUW template. This proves the FIV crystal pocket CAN
+        adopt the holo geometry; it does NOT independently predict it. ***
+
+(b) Nearest Mg2+-carboxylate O per residue (A), 2 Mg2+ transplanted from 6PUW:
+                    apo crystal (before)   HOLO refined (after)   6PUW ref
+    D66              1.77 / 2.03            2.05 / 2.06            2.05 / 2.06
+    D118             2.15 / 5.13            2.10 / 4.78            2.10 / 4.78
+    E154             7.74 / 11.13           2.05 / 4.30            2.05 / 4.30
+    -> E154 went from 7.74 A (totally out of the site) to 2.05 A coordination.
+       Minimum Mg-O is 2.05 A; NOTHING < 1.8 A. Contrast the OmegaFold model,
+       whose apo transplant left 1.37 A (E154) and 1.74 A (D66) unphysical
+       contacts. On the real backbone the pre-refinement short contact is only
+       1.77 A (D66) and refinement removes it. So the metal geometry here is more
+       physically sensible than the model's at every stage.
+
+(c) How far E154 moved (apo -> holo, same frame), per atom (A):
+    CA 0.32, CB 1.24, CG 3.60, CD 5.59, OE1 6.15, OE2 8.22;
+    carboxylate centroid shift 6.95 A. The backbone (CA) barely moves; the whole
+    side chain rotates its carboxylate ~6-8 A back onto the two metals.
+
+(d) Fold preserved (PyMOL super, scripts/validate_holo_xtal.py):
+    refined vs 6PUW CCD  0.993 A / 727 atoms ; vs 3S3M CCD 1.285 A / 587 atoms
+    (apo crystal was 0.99 A vs 6PUW on Nov 30 -> the experimental fold is intact).
+
+(e) Rebuilt side-chain bond-length sanity (A; ideal ~1.52 C-C, ~1.25 C-O):
+    D66  CA-CB 1.55 CB-CG 1.58 CG-O 1.25/1.24
+    D118 CA-CB 1.55 CB-CG 1.50 CG-O 1.24/1.24
+    E154 CA-CB 1.48 CB-CG 1.55 CG-CD 1.52 CD-OE1 1.20 CD-OE2 1.72  <-- see LIMIT 4
+    Non-bonded clashes < 2.0 A within 12 A of the triad (drug cavity): 0.
+    Composite-receptor FIV-vs-rest clashes < 2.0 A: 23 (apo crystal context had
+    more; all remaining are at protein/DNA interfaces, none in the drug cavity).
+
+--------------------------------------------------------------------------------
+3. RE-DOCKING  (AutoDock Vina 1.2.7, IDENTICAL protocol: seed 42, exhaustiveness
+   32, num_modes 9, same 24 A box centred 143.45/164.248/178.273, same ligand
+   PDBQTs /workspace/molmodel/integrase/data/{drug}.pdbqt; obabel -h then -xr
+   receptor typing)  scripts/build_composite_holo_xtal.py, results/holo/dock_e32/
+--------------------------------------------------------------------------------
+Receptor: HOLO-refined 4PA1 CCD substituted for HIV-1 chain A resi 50-212 inside
+the intact 6PUW intasome (viral DNA chains E/F, protomers B/C/D, 2 Mg2+ retained)
+-> data/holo/receptor_holo_xtal_clean.pdbqt.
+
+TOP-POSE Vina SCORES (kcal/mol, more negative = better predicted):
+  Drug          Nov30 apo crystal   TODAY holo crystal   Nov25 model holo
+  dolutegravir     -9.38               -10.01               -10.06
+  bictegravir      -8.51                -9.997              -11.14
+  cabotegravir     -8.87                -9.729              -10.53
+  raltegravir      -9.70                -9.104              -10.61
+
+RANKING:
+  Nov 30 apo crystal :  RAL -9.70 > DTG -9.38 > CAB -8.87 > BIC -8.51
+  TODAY holo crystal :  DTG -10.01 ~ BIC -10.00 > CAB -9.73 > RAL -9.10
+  THE RANKING FLIPPED. Raltegravir went from FIRST (apo) to LAST (holo);
+  bictegravir went from LAST to (tied) FIRST. DTG/BIC/CAB all strengthened by
+  0.3-1.5 kcal/mol when the metal site was made holo; RAL got ~0.6 WEAKER. The
+  whole spread today is ~0.9 kcal/mol (DTG..RAL), inside Vina's ~1.5 kcal/mol
+  error. Vina still cannot rank these four INSTIs on FIV integrase.
+
+--------------------------------------------------------------------------------
+4. POSE QUALITY - DOES THE TOP POSE CHELATE BOTH METALS?
+   (scripts/pose_analysis_holo_xtal.py; results/holo/pose_contacts_holo_xtal.json)
+--------------------------------------------------------------------------------
+  Drug          top-pose Mg min dists (A)   both<2.6?   best chelating pose
+  dolutegravir     2.65 / 3.33               NO         pose 2  (2.26/2.50)
+  bictegravir      2.28 / 2.46               YES        pose 1  (top)
+  cabotegravir     2.82 / 3.46               NO         pose 9  (2.28/2.59)
+  raltegravir      2.63 / 4.04               NO         pose 2  (2.28/2.55)
+  (Nov 30 apo crystal top poses, for contrast: RAL 2.53/4.64, CAB 2.35/4.77,
+   BIC 3.27/6.24, DTG 4.13/6.54 - a near-approach to ONE metal, never both.)
+
+  -> Each drug now has at least one pose that bridges both Mg2+ (<2.6 A), and the
+     SECOND metal moved dramatically closer for all four vs the apo crystal. But
+     only bictegravir does it in its single best-scoring pose. On the real
+     backbone, restrained-sculpt restores a chelation-COMPETENT pocket, yet rigid
+     Vina docking lands most top poses one metal short - a more honest, less tidy
+     result than the model gave (Nov 25: all four top poses chelated both, 2.2-2.56
+     A, which we now read as partly an artifact of the model's softer, templated
+     loop).
+
+--------------------------------------------------------------------------------
+5. OUTPUTS
+--------------------------------------------------------------------------------
+  Chart : /workspace/molmodel/renders/20261201_4PA1_holo_refinement_triad_Mg_and_docking.png
+          (3 panels: triad spacing before/after/ref; Mg-O coordination; INSTI
+           Vina scores across model-holo / apo-crystal / refined-holo-crystal,
+           star = top pose chelates both Mg)
+  Render: /workspace/molmodel/renders/20261201_4PA1_holo_activesite_DTG_2Mg.png
+          (ray-traced refined 4PA1 active site: DDE triad orange, 2 Mg2+ green,
+           top-scoring DTG pose magenta, dashed Mg contacts)
+  Scripts (scripts/): refine_holo_xtal.py, geom_xtal.py, validate_holo_xtal.py,
+          build_composite_holo_xtal.py, pose_analysis_holo_xtal.py,
+          make_chart_xtal.py, render_holo_xtal.pml
+  Data/results: results/holo/4PA1_holo_refined.pdb, 4PA1_holo_plus2Mg.pdb,
+          data/holo/4PA1_holo_in_6PUW_context.pdb, data/holo/receptor_holo_xtal_clean.pdbqt,
+          results/holo/dock_e32/{drug}.log + POSE_{drug}.pdbqt,
+          results/holo/{geom_xtal,validation_xtal,pose_contacts_holo_xtal,
+          refine_rmsd,scores_today}.json, results/holo/box.txt
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS (read before quoting any number)
+--------------------------------------------------------------------------------
+  1. 4PA1 is a real EXPERIMENTAL FIV integrase CCD, but it is APO, MONOMERIC, and
+     has no DNA or metals. The holo state here is BUILT, not observed.
+  2. The holo carboxylate-O geometry and both Mg2+ were RESTRAINED/COPIED from the
+     6PUW template. The restored triad spacing (4.36 A) and Mg-O distances
+     (2.05 A) therefore EQUAL 6PUW BY CONSTRUCTION. This demonstrates the FIV
+     crystal pocket can host two-metal geometry; it is NOT an independent FIV
+     metal-site prediction.
+  3. Refinement was PyMOL sculpting (geometric springs), not QM or a
+     metal-aware force field. No MD, no solvent, no free-energy.
+  4. One rebuilt bond is imperfect: E154 CD-OE2 = 1.72 A (ideal ~1.25) because
+     OE2 was pinned to the 6PUW target while CD relaxed and E154 had to travel
+     ~8 A. The carboxylate is slightly stretched; everything else is physical.
+  5. The docking receptor is a CHIMERA: refined FIV CCD inside the HIV-1 6PUW
+     intasome (HIV-1 viral DNA + partner protomers). The INSTI site only exists
+     with DNA + metals (isolated CCD flattens to ~-7 for everything, Nov 24/25).
+  6. AutoDock Vina has NO metal-coordination term. Chelation distances are
+     measured AFTER docking, not optimised by the score. Scores are rank hints
+     only and today's four are within Vina's error bar - no affinity ranking is
+     justified.
+  7. No INSTI EC50 against FIV is published for DTG/BIC/CAB. Nothing here is
+     efficacy data or dosing guidance. INSTI use in a cat is a vet's decision.
+
+--------------------------------------------------------------------------------
+7. SUGGESTED NEXT STEP (tomorrow)
+--------------------------------------------------------------------------------
+  The honest open question is whether FIV's own triad SUSTAINS the holo metal site
+  without the 6PUW crutch. Do the "release" test on the CRYSTAL backbone (the same
+  one queued for the model on Nov 25 but never run on experimental coordinates):
+  take results/holo/4PA1_holo_plus2Mg.pdb, add light harmonic Mg2+-carboxylate-O
+  restraints (target 2.1 A) but UNPIN the triad carboxylate O (free torsions),
+  re-sculpt, and measure how far the triad/Mg geometry drifts from the 6PUW
+  template. If it holds near holo on the real backbone, that is a genuine (not
+  templated) argument that FIV integrase can support two-metal INSTI binding; if
+  it springs back toward the apo rotamers, that is an important negative result.
+  (Alternative: MM/GBSA-style rescoring of these poses with an explicit metal term
+  instead of more Vina numbers.)
+================================================================================

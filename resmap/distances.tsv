@@ -1,0 +1,12 @@
+FIVres	name	HIVresMut_equiv	HIVlike_swap	min_dist_indinavir_A	min_dist_TL3_A
+16	ILE	V11I	-	12.2	11.8
+25	ILE	K20I	-	11.2	12.4
+37	ILE	V32I	I37V*	3.5	3.0
+55	ASN	-	N55M	6.6	2.5
+56	MET	-	M56I	3.6	3.2
+59	VAL	I50V	V59I	3.5	2.9
+71	VAL	I62V	-	14.5	14.1
+73	LEU	I64L	-	13.6	13.9
+85	ILE	A71I	-	15.4	15.1
+105	ASP	N88D	-	7.4	6.7
+107	MET	L90M	-	8.9	8.2

@@ -1,0 +1,219 @@
+{
+  "hiv_in_len": 288,
+  "fiv_in_len": 281,
+  "aligned_cols": 278,
+  "identities": 107,
+  "pct_identity": 38.5,
+  "similar": 166,
+  "pct_similar": 59.7,
+  "key_positions": [
+    {
+      "hiv_pos": 64,
+      "hiv_aa": "D",
+      "fiv_aa": "D",
+      "fiv_pos": 66,
+      "status": "IDENTICAL",
+      "note": "catalytic D (DDE triad, Mg2+ A)"
+    },
+    {
+      "hiv_pos": 65,
+      "hiv_aa": "C",
+      "fiv_aa": "C",
+      "fiv_pos": 67,
+      "status": "IDENTICAL",
+      "note": "C65 active-site wall"
+    },
+    {
+      "hiv_pos": 66,
+      "hiv_aa": "T",
+      "fiv_aa": "T",
+      "fiv_pos": 68,
+      "status": "IDENTICAL",
+      "note": "T66 - INSTI resistance (T66I/A/K)"
+    },
+    {
+      "hiv_pos": 67,
+      "hiv_aa": "H",
+      "fiv_aa": "H",
+      "fiv_pos": 69,
+      "status": "IDENTICAL",
+      "note": "H67"
+    },
+    {
+      "hiv_pos": 92,
+      "hiv_aa": "E",
+      "fiv_aa": "E",
+      "fiv_pos": 94,
+      "status": "IDENTICAL",
+      "note": "E92 - INSTI resistance (E92Q)"
+    },
+    {
+      "hiv_pos": 93,
+      "hiv_aa": "T",
+      "fiv_aa": "T",
+      "fiv_pos": 95,
+      "status": "IDENTICAL",
+      "note": "T93"
+    },
+    {
+      "hiv_pos": 116,
+      "hiv_aa": "D",
+      "fiv_aa": "D",
+      "fiv_pos": 118,
+      "status": "IDENTICAL",
+      "note": "catalytic D (DDE triad, Mg2+ B)"
+    },
+    {
+      "hiv_pos": 117,
+      "hiv_aa": "N",
+      "fiv_aa": "N",
+      "fiv_pos": 119,
+      "status": "IDENTICAL",
+      "note": "N117 - resistance"
+    },
+    {
+      "hiv_pos": 118,
+      "hiv_aa": "G",
+      "fiv_aa": "G",
+      "fiv_pos": 120,
+      "status": "IDENTICAL",
+      "note": "G118 - resistance (G118R)"
+    },
+    {
+      "hiv_pos": 119,
+      "hiv_aa": "S",
+      "fiv_aa": "P",
+      "fiv_pos": 121,
+      "status": "DIFFERENT",
+      "note": "S119"
+    },
+    {
+      "hiv_pos": 120,
+      "hiv_aa": "N",
+      "fiv_aa": "N",
+      "fiv_pos": 122,
+      "status": "IDENTICAL",
+      "note": "N120"
+    },
+    {
+      "hiv_pos": 121,
+      "hiv_aa": "F",
+      "fiv_aa": "F",
+      "fiv_pos": 123,
+      "status": "IDENTICAL",
+      "note": "F121 - resistance, halobenzyl stacking"
+    },
+    {
+      "hiv_pos": 138,
+      "hiv_aa": "E",
+      "fiv_aa": "K",
+      "fiv_pos": 140,
+      "status": "similar",
+      "note": "E138 - DTG resistance (E138K)"
+    },
+    {
+      "hiv_pos": 140,
+      "hiv_aa": "G",
+      "fiv_aa": "G",
+      "fiv_pos": 142,
+      "status": "IDENTICAL",
+      "note": "G140 - DTG resistance (G140S)"
+    },
+    {
+      "hiv_pos": 143,
+      "hiv_aa": "Y",
+      "fiv_aa": "G",
+      "fiv_pos": 145,
+      "status": "DIFFERENT",
+      "note": "Y143 - RAL resistance, stacks RAL oxadiazole"
+    },
+    {
+      "hiv_pos": 145,
+      "hiv_aa": "P",
+      "fiv_aa": "P",
+      "fiv_pos": 147,
+      "status": "IDENTICAL",
+      "note": "P145"
+    },
+    {
+      "hiv_pos": 146,
+      "hiv_aa": "Q",
+      "fiv_aa": "Q",
+      "fiv_pos": 148,
+      "status": "IDENTICAL",
+      "note": "Q146"
+    },
+    {
+      "hiv_pos": 147,
+      "hiv_aa": "S",
+      "fiv_aa": "S",
+      "fiv_pos": 149,
+      "status": "IDENTICAL",
+      "note": "S147"
+    },
+    {
+      "hiv_pos": 148,
+      "hiv_aa": "Q",
+      "fiv_aa": "Q",
+      "fiv_pos": 150,
+      "status": "IDENTICAL",
+      "note": "Q148 - major DTG/RAL resistance (Q148H/K/R)"
+    },
+    {
+      "hiv_pos": 149,
+      "hiv_aa": "G",
+      "fiv_aa": "A",
+      "fiv_pos": 151,
+      "status": "DIFFERENT",
+      "note": "G149"
+    },
+    {
+      "hiv_pos": 151,
+      "hiv_aa": "V",
+      "fiv_aa": "V",
+      "fiv_pos": 153,
+      "status": "IDENTICAL",
+      "note": "V151"
+    },
+    {
+      "hiv_pos": 152,
+      "hiv_aa": "E",
+      "fiv_aa": "E",
+      "fiv_pos": 154,
+      "status": "IDENTICAL",
+      "note": "catalytic E (DDE triad)"
+    },
+    {
+      "hiv_pos": 153,
+      "hiv_aa": "S",
+      "fiv_aa": "N",
+      "fiv_pos": 155,
+      "status": "similar",
+      "note": "N153"
+    },
+    {
+      "hiv_pos": 155,
+      "hiv_aa": "N",
+      "fiv_aa": "N",
+      "fiv_pos": 157,
+      "status": "IDENTICAL",
+      "note": "N155 - RAL resistance (N155H)"
+    },
+    {
+      "hiv_pos": 159,
+      "hiv_aa": "K",
+      "fiv_aa": "K",
+      "fiv_pos": 161,
+      "status": "IDENTICAL",
+      "note": "K159 - DTG contact"
+    },
+    {
+      "hiv_pos": 230,
+      "hiv_aa": "S",
+      "fiv_aa": "Q",
+      "fiv_pos": 231,
+      "status": "DIFFERENT",
+      "note": "R231/Y-region (CTD)"
+    }
+  ]
+}

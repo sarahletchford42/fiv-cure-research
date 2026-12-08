@@ -1,0 +1,330 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-11-23
+DEEP DIVE: DOLUTEGRAVIR + FIV INTEGRASE. Is the integrase-inhibitor route a
+better bet for cats than the reverse-transcriptase route?
+================================================================================
+ALL DOCKING BELOW IS A ROUGH COMPUTATIONAL PREDICTION, NOT PROOF.
+Nothing here is veterinary advice. Never give a cat a human antiretroviral
+drug except under the care of a veterinarian.
+================================================================================
+
+--------------------------------------------------------------------------------
+1. LITERATURE (every claim below is from a source actually opened today)
+--------------------------------------------------------------------------------
+
+[A] IS THERE AN EXPERIMENTAL FIV INTEGRASE STRUCTURE?  -> NO.
+    - Savarino et al. 2007, Retrovirology 4:79, state explicitly: "At this time,
+      the three-dimensional (3D) structure of FIV IN is unknown".
+      https://pmc.ncbi.nlm.nih.gov/articles/PMC2244644/
+    - The only crystallographic attempt found is a 1996 Acta Cryst A meeting
+      abstract: a truncated FIV IN (N-terminus + core) purified to 10 mg/mL,
+      microcrystals, apo dataset to 2.1 A, space group P3(1)2 or P3(2)1,
+      cell 44.19 x 44.19 x 76.86. No structure was ever deposited or solved.
+      https://doi.org/10.1107/s0108767396092811
+      That same abstract reports HIV vs FIV integrase ~86% similarity / ~37%
+      identity.
+    - Searches of the PDB returned no FIV integrase or FIV intasome entry.
+    => CONCLUSION: there is no FIV integrase coordinate set in the PDB. Any FIV
+       integrase picture (including mine) is a MODEL.
+
+[B] VALIDATED SURROGATE STRUCTURES THAT DO EXIST (all PDB IDs verified today
+    against the RCSB REST API before use):
+    - 3S3M  Prototype foamy virus (PFV) intasome + Mg + DOLUTEGRAVIR, 2.49 A.
+            Ligand code DLU (30 heavy atoms = C20H19F2N3O5, matches DTG).
+            https://www.rcsb.org/structure/3S3M
+    - 3OYA  PFV intasome + Mg + raltegravir, 2.65 A.
+    - 3L2U  PFV intasome + Mg + elvitegravir, 3.15 A.
+    - 6PUW  HIV-1 cleaved synaptic complex (CSC) intasome + Mg + BICTEGRAVIR,
+            2.9 A. Ligand code KLQ (32 heavy atoms = C21H18F3N3O5, matches BIC).
+            https://www.rcsb.org/structure/6PUW
+    - 6PUT  HIV-1 CSC intasome + calcium, 2.9 A.
+    - 6RWM  SIVrcm intasome + bictegravir, 2.81 A.
+    The PFV intasome was the first full-length retroviral intasome structure and
+    established the INSTI mechanism (drug displaces the reactive viral DNA 3' end
+    from the active site): Hare, Gupta, Valkov, Engelman, Cherepanov, Nature 2010.
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC2837123/
+
+[C] DOES FIV INTEGRASE SHARE THE DDE TRIAD AND THE INSTI CONTACT RESIDUES?
+    -> YES, almost completely. Two independent lines of evidence:
+    (i) LITERATURE. Savarino 2007 built a homology model of the FIV IN catalytic
+        core domain (CCD) on HIV-1 IN CCD (target/template identity 44%) and
+        reported: "When HIV-1 and FIV IN CCD structures were superimposed, all
+        amino acids facing the catalytic cavity were similar, except for HIV-1 IN
+        Y143, which is substituted with a glycine in FIV."
+        Their Table 1 lists the FIV->HIV-1 equivalences of the contact residues:
+        D57/D64, C58/C65, T59/T66, H60/H67, E85/E92, T86/T93, D109/D116,
+        N110/N117, G111/G118, P112/S119, N113/N120, F114/F121, E145/E152,
+        N147/N155, K152/K159. (Their numbering is CCD-local.)
+        https://pmc.ncbi.nlm.nih.gov/articles/PMC2244644/
+        The Kenyon & Lever review (Viruses 2011) summarises: FIV IN uses Mg2+ or
+        Mn2+ like HIV-1 IN, has the same 3-domain organisation, "the predicted
+        three dimensional structure of the FIV IN CCD is almost identical to that
+        of HIV-1", and phylogenetically the FIV CCD is the closest relative of
+        the HIV/SIV CCDs.
+        https://pmc.ncbi.nlm.nih.gov/articles/PMC3230847/
+    (ii) MY OWN ALIGNMENT, done today and independent of the above
+        (scripts/align_IN.py, results/IN_alignment_summary.json):
+        FIV Petaluma IN  = UniProt P16088 residues 844-1124 (281 aa)
+        HIV-1 HXB2 IN    = UniProt P04585 residues 1148-1435 (288 aa)
+        Biopython global alignment, BLOSUM62, gap -11/-1:
+          278 aligned (ungapped) columns
+          107 identities = 38.5% identity   (consistent with the 1996 ~37% figure)
+          166 BLOSUM62-positive = 59.7% similar
+        At the 26 key positions:
+          22 / 26 IDENTICAL, 2 similar, 2 different.
+          CATALYTIC DDE TRIAD 100% CONSERVED:
+            HIV-1 D64  -> FIV D66   (identical)
+            HIV-1 D116 -> FIV D118  (identical)
+            HIV-1 E152 -> FIV E154  (identical)
+          Other identical contacts/resistance positions: C65, T66, H67, E92, T93,
+            N117, G118, N120, F121, G140, P145, Q146, S147, Q148, V151, N155, K159.
+          Differences: S119->Pro, Y143->GLY, G149->Ala, plus conservative
+            E138->Lys and S153->Asn.
+        => The single drug-contact difference is Y143->Gly, exactly reproducing
+           Savarino's 2007 finding by a completely different method. This matters:
+           in the HIV-1 intasome, Tyr143 pi-stacks with RALTEGRAVIR's oxadiazole,
+           and Y143R/C is a classic raltegravir-resistance pathway; DOLUTEGRAVIR
+           does not depend on Tyr143. So the one place FIV's active site differs
+           from HIV-1's is a site that penalises raltegravir more than dolutegravir.
+
+[D] IN VITRO INSTI DATA AGAINST FIV
+    - Savarino et al. 2007 (feline lymphoblastoid MBM cells, FIV-Petaluma):
+        L-870,810 (naphthyridine carboxamide, Merck) EC50 = 2.4 nM
+          (95% CL 1.0-4.5 nM) - "one of the most potent anti-FIV agents ever
+          tested in vitro"
+        CHI1019 (diketo acid) EC50 = 3.16 uM (95% CL 1.0-5.6 uM);
+          CC50 ~42.8 uM; selectivity index 13.4
+        Abacavir (NRTI positive control) EC50 < 0.625 uM
+        Mechanism confirmed in situ: circular FIV DNA forms accumulated in
+          L-870,810-treated cells (i.e. integration was blocked).
+      https://pmc.ncbi.nlm.nih.gov/articles/PMC2244644/
+    - Hartmann 2015 review (Vet Sci 2:456), section 8 "Integrase Inhibitors":
+      raltegravir "was shown to be active against FIV in vitro", but "FIV was less
+      susceptible to raltegravir than HIV"; no in vivo FIV efficacy studies exist;
+      raltegravir has been shown effective against FeLV and safe in cats.
+      https://www.mdpi.com/2306-7381/2/4/456
+    - I did NOT find published in vitro EC50 values for dolutegravir,
+      cabotegravir or bictegravir against FIV. That is a real gap.
+
+[E] DOLUTEGRAVIR PHARMACOKINETICS IN CATS (CSU / VandeWoude & Miller)
+    Kim, Behzadi, Nehring, Carver, Cowan, Conry, Rawlinson, VandeWoude, Miller.
+    "Combination Antiretroviral Therapy and Immunophenotype of Feline
+    Immunodeficiency Virus." Viruses 2023, 15(4):822. PMID 37112803.
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC10146003/  (also www.mdpi.com/1999-4915/15/4/822)
+    - 18 SPF cats: 12 infected with FIV-C36, 6 sham. From week 5 to week 24,
+      n=6 got daily subcutaneous cART = dolutegravir 2.5 mg/kg + tenofovir
+      disoproxil fumarate 20 mg/kg + emtricitabine 40 mg/kg; n=6 got 15% kleptose
+      vehicle.
+    - PK (24 h): dolutegravir Cmax 1290-2260 ng/mL, Tmax 2 h, and plasma
+      concentration "remained stable for 24 h", trough 409-1260 ng/mL - above the
+      stated 64 ng/mL target minimum at every sampled timepoint, higher than
+      macaque levels and within the human range.
+    - By contrast tenofovir (Cmax 1230-2120 ng/mL, Tmax 0.5 h) and emtricitabine
+      (Cmax 22,500-32,400 ng/mL, Tmax 1 h) "quickly declined" and were low by
+      4 h and 8 h respectively.
+    - Paper's own verdict: "Of the cART drugs, dolutegravir was the most stable
+      and long-lasting."
+    - Outcome: cART normalised blood dyscrasias by week 16 (placebo cats stayed
+      neutropenic) and restored Th17 cells, BUT "no significant difference in
+      viremia was observed in the blood or saliva."
+    - Follow-on from the same colony (oral microbiome / periodontal health):
+      https://pmc.ncbi.nlm.nih.gov/articles/PMC11257590/
+
+--------------------------------------------------------------------------------
+2. DOCKING (AutoDock Vina 1.2.7, rigid receptor, 2 Mg2+ kept in the receptor,
+   exhaustiveness 32, seed 42, 24 x 24 x 24 A box, Gasteiger-free obabel -xr
+   receptor typing, ligands from PubChem SMILES -> RDKit ETKDG + MMFF94 -> Meeko)
+--------------------------------------------------------------------------------
+
+LIGANDS (PubChem CIDs verified by API lookup today):
+  dolutegravir  CID 54726191  C20H19F2N3O5  419.4  30 heavy atoms, 3 rot. bonds
+  raltegravir   CID 54671008  C20H21FN6O5   444.4  32 heavy atoms, 6 rot. bonds
+  cabotegravir  CID 54713659  C19H17F2N3O5  405.4  29 heavy atoms, 3 rot. bonds
+  bictegravir   CID 90311989  C21H18F3N3O5  449.4  32 heavy atoms, 3 rot. bonds
+
+RECEPTORS:
+  (1) PFV intasome, PDB 3S3M       - EXPERIMENTAL, dolutegravir-bound. Template.
+  (2) HIV-1 intasome, PDB 6PUW     - EXPERIMENTAL, bictegravir-bound. Reference.
+  (3) "FIV IN model"               - CRUDE. See section 3.
+
+*** REDOCK VALIDATION (the honesty check) ***
+  (a) Dolutegravir re-docked into its own crystal site in PFV 3S3M:
+        top-ranked pose Vina -11.40 kcal/mol,
+        symmetry-corrected in-place heavy-atom RMSD to the crystal pose = 1.33 A
+        => PASS (criterion < 2.0 A). Pose 2 (-11.07) was 2.80 A.
+  (b) Bictegravir re-docked into its own crystal site in HIV-1 6PUW:
+        top-ranked pose Vina -10.37 kcal/mol, RMSD to crystal = 3.09 A
+        => FAIL. The top pose sits 4.17 / 4.26 A from the two Mg2+, i.e. docking
+        LOST the metal chelation entirely.
+  This is the single most important methodological result of the day and it is a
+  negative one: the same protocol that reproduces a dolutegravir crystal pose to
+  1.33 A fails on bictegravir in a different intasome. Vina has no explicit
+  metal-coordination term, so Mg2+-dependent INSTIs are intrinsically unreliable
+  to score with rigid docking. Scores below are ranked, not trusted.
+
+TOP-POSE Vina AFFINITIES (kcal/mol; more negative = better predicted binding).
+"Mg OK" = the top pose puts ligand oxygens within 2.6 A of BOTH Mg2+ ions, i.e.
+the pose is at least geometrically consistent with the real INSTI mechanism.
+
+  Drug           PFV 3S3M        HIV-1 6PUW      FIV model
+                 (validated)     (reference)     (crude)
+  ------------------------------------------------------------------
+  dolutegravir   -11.40  Mg OK   -10.93  Mg OK   -10.83  Mg OK
+                 (2.20/2.26 A)   (1.95/2.19 A)   (2.18/2.30 A)
+  raltegravir    -10.55  Mg OK   -10.35  LOST    -10.11  partial
+                 (2.13/2.57 A)   (3.06/3.32 A)   (2.34/3.37 A)
+  cabotegravir   -10.73  Mg OK    -9.78  Mg OK   -10.68  Mg OK
+                 (2.21/2.41 A)   (2.27/2.44 A)   (2.16/2.41 A)
+  bictegravir    -11.41  Mg OK   -10.37  LOST    -10.62  Mg OK
+                 (2.30/2.54 A)   (4.17/4.26 A)   (2.38/2.45 A)
+
+  DOLUTEGRAVIR is the ONLY one of the four that chelates both Mg2+ correctly in
+  ALL THREE receptors. It is also the only drug whose score is essentially flat
+  across HIV-1 and FIV (-10.93 vs -10.83, a 0.10 kcal/mol difference that is far
+  inside Vina's ~1.5-2 kcal/mol error bar, i.e. indistinguishable).
+  Raltegravir is the worst-behaved and lowest-scoring in the FIV model - which is
+  the direction you would predict from the Y143->Gly substitution, and matches
+  the published observation that FIV is LESS susceptible to raltegravir than HIV.
+  Read that as a consistency check, not as a quantitative prediction.
+
+CONTEXT FROM PRIOR DAYS (same box, same toolkit, comparable Vina settings):
+  Nov 22, FIV RT (5OVN): tenofovir-diphosphate -5.51, dATP -6.13, AZT-TP -6.61.
+  Nov 23, FIV IN model : dolutegravir -10.83, cabotegravir -10.68, bictegravir -10.62.
+  Caveat: these are DIFFERENT targets, different pocket sizes and different
+  ligand sizes, so the absolute numbers are not strictly comparable (Vina scores
+  scale with ligand heavy-atom count). But the gap is large (~4-5 kcal/mol) and
+  it points the same way as the wet-lab and PK literature.
+
+--------------------------------------------------------------------------------
+3. THE FIV INTEGRASE MODEL - READ THIS BEFORE BELIEVING ANY FIV NUMBER
+--------------------------------------------------------------------------------
+There is no FIV integrase structure. What I built is a THREADED ACTIVE-SITE
+MODEL, not a structure prediction and not an experiment:
+  - Template: chain A of the HIV-1 intasome PDB 6PUW, with its 2 Mg2+, its viral
+    DNA ends (chains E/F) and the other IN protomers left in place.
+  - I took the pocket shell = all chain A residues within 12 A of the crystal
+    INSTI: 54 residues.
+      33 are already IDENTICAL in FIV -> left untouched
+      19 were substituted to the FIV residue by PyMOL mutagenesis
+       2 (Ser123, Ile151) were left as HIV-1 because my global alignment has a
+         local gap there and I would not guess
+  - Substitutions applied (HIV-1 numbering, retained in the model file):
+      M50V H51G V54L L63M L68F V72I A76G A77I H114Q S119P T122K E138K
+      Y143G G149A V150L S153N M154V K156H E157T
+  - Backbone was NOT changed. No loop remodelling. No energy minimisation. No MD.
+    Side-chain rotamers are PyMOL's best-fit pick.
+  - Every residue that actually touches the drug (<4.5 A in 6PUW: D64, C65, D116,
+    N117, G118, P145, Q146, E152, plus DNA bases DG18/DC20/DA21) is UNCHANGED
+    because FIV has the same residue there. The ONE exception is Y143 -> Gly at
+    3.36 A from the drug.
+  - Because 33/54 pocket residues and 8/9 direct contacts are already identical,
+    this model is really "the HIV-1 intasome active site with its handful of FIV
+    differences dialled in". That is a legitimate way to ask "does anything in the
+    pocket break dolutegravir binding?" It is NOT a way to get a real FIV affinity.
+  - Mg2+ caveat, again: the Mg2+ ions carry zero charge in the PDBQT and Vina has
+    no coordination-geometry term. The Mg-O distances I report are a geometric
+    sanity filter only; they are not evidence of correct coordination chemistry.
+
+--------------------------------------------------------------------------------
+4. BOTTOM LINE (prediction, not proof)
+--------------------------------------------------------------------------------
+On present evidence the INTEGRASE route looks like the better bet for cats than
+the reverse-transcriptase route, for four reasons that are independent of my
+docking:
+  1. CONSERVATION. FIV and HIV-1 integrase share the complete catalytic DDE triad
+     and 22/26 key active-site positions (my alignment, 38.5% whole-IN identity).
+     The FIV protease and RT work from earlier days did not show that degree of
+     active-site identity at the drug contacts.
+  2. WET LAB. An INSTI has already hit low-nanomolar potency against live FIV
+     (L-870,810, EC50 2.4 nM) - far better than any NRTI figure in the same paper.
+  3. PHARMACOKINETICS. Dolutegravir is the one drug in the CSU cat cART cocktail
+     that actually holds a therapeutic plasma level for 24 h in cats; tenofovir
+     and emtricitabine crash within 4-8 h. If the CSU trial failed to drop viral
+     load, the RT drugs' PK is a prime suspect, not the integrase drug.
+  4. STRUCTURAL LIABILITY IS DRUG-SPECIFIC. FIV's one active-site difference
+     (Y143->Gly) is a raltegravir liability, not a dolutegravir one.
+THE HONEST COUNTERWEIGHT: no one has published an EC50 for dolutegravir against
+FIV in cell culture. The entire "dolutegravir is the right INSTI for FIV" idea
+currently rests on structure/sequence inference plus cat PK - not on a measured
+anti-FIV potency. That measurement is the obvious missing experiment.
+
+Again: this is computational triage. Nothing here justifies dosing a cat.
+Any antiretroviral use in a cat must go through a veterinarian.
+
+--------------------------------------------------------------------------------
+5. ADDITIONAL VERIFIED DETAIL (sources opened after the main writeup)
+--------------------------------------------------------------------------------
+
+[F] THE Y143 ARGUMENT, CONFIRMED FROM PRIMARY SOURCES
+  - Hare, Smith, Metifiot, Engelman, Pommier, Cherepanov. "Structural and
+    Functional Analyses of the Second-Generation Integrase Strand Transfer
+    Inhibitor Dolutegravir (S/GSK1349572)." Mol Pharmacol 2011.
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC3187526/
+      "Of the mutated amino acids, only Tyr143 is predicted to form a direct
+       binding contact with RAL, interacting with its oxadiazole ring via
+       [pi] stacking."
+      "Tyr212 is the PFV equivalent of Tyr143 of HIV-1 IN, and although this
+       residue does contact bound DTG ... it forms a Van der Waals interaction
+       rather than the [pi] stacking interaction uniquely observed with the
+       oxadiazole ring of RAL."
+      Measured: RAL EC50 vs WT HIV-1 = 4 nM; Y143R = 50-fold loss, N155H = 30-fold,
+       G140S/Q148H = 400-fold. DTG EC50 vs WT = 1.6 nM and retained potency with
+       <4-fold loss against ALL of Y143R, N155H and G140S/Q148H.
+  - Hare et al. PNAS 2010, "Molecular mechanisms of retroviral integrase
+    inhibition and the evolution of viral resistance":
+    https://www.pnas.org/doi/full/10.1073/pnas.1010246107
+      Y143 "makes a face-to-face [pi]-[pi] stacking interaction with the
+      oxadiazole ring of bound raltegravir".
+  - Hughes/Johnson et al., "Dolutegravir Interactions with HIV-1 Integrase-DNA",
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC3797783/
+      "A distinctive pharmacophore of RAL ... is its 1,3,4-oxadiazole, which
+      [pi]-stacks with residue Y143. In contrast, EVG and DTG make only limited
+      van der Waals contact with Y143 ... DTG spans the width of the binding
+      pocket ... but not its full height from the Mg2+ ions at the base to Y143
+      at the top as RAL and EVG do."
+  => Dolutegravir's metal-chelating core is "short" and does not reach up to
+     residue 143. FIV's Y143->Gly therefore removes a contact raltegravir needs
+     and dolutegravir does not. This is a mechanistic, literature-backed reason
+     to prefer dolutegravir over raltegravir specifically for FIV, and it is
+     independent of my docking.
+
+[G] CSU PK FIGURES, CONFIRMED VERBATIM FROM THE PMC FULL TEXT
+    (https://pmc.ncbi.nlm.nih.gov/articles/PMC10146003/)
+  - "dolutegravir concentrations were maintained above the purported target
+     minimum concentration of 64 ng/mL at all timepoints."
+  - "Its trough levels of 409 to 1260 ng/mL were higher than the plasma levels
+     reported in macaques, and within the range of levels attained in humans."
+  - Tenofovir: "all cART-treated cats (6/6) reached plasma concentrations below
+     40 ng/mL by 8 h."  (Human chronic-therapy median tenofovir trough is
+     ~50 ng/mL, so the cats were running sub-human troughs.)
+  - The authors' own explanation for the failure to reduce viral load:
+     "it is possible that the drugs did not reach sufficient intracellular
+     concentrations and or the duration of activity to interfere with proviral
+     load and viral replication."
+  - The authors' own conclusion: "dolutegravir was the most stable and
+     long-lasting, and it may be the most promising of the three cART drugs to
+     treat FIV infection."
+  => The people who ran the only modern cat cART trial independently reached the
+     same conclusion this day's work points to: of the three drugs, the
+     integrase inhibitor is the one worth building on. And they blame the
+     cocktail's failure on exposure (PK), not on target mismatch.
+
+--------------------------------------------------------------------------------
+6. SUGGESTED NEXT STEP
+--------------------------------------------------------------------------------
+The clean, decision-relevant gap is: nobody has measured dolutegravir's EC50
+against FIV in cell culture, and the CSU trial's own authors blame intracellular
+exposure rather than target engagement. Two candidate next days:
+  (a) Build a proper FIV IN catalytic-core homology model the right way
+      (e.g. ColabFold/AlphaFold or MODELLER-style full-chain modelling of
+      UniProt P16088 844-1124 rather than today's 19-residue threading), validate
+      its fold against the 44%-identity HIV-1 CCD template, and re-run the four
+      INSTIs. That would replace today's crude pocket swap with something whose
+      backbone is actually FIV's.
+  (b) Pivot from affinity to EXPOSURE: tabulate what is published on
+      dolutegravir/cabotegravir intracellular and tissue penetration, protein
+      binding and half-life in cats vs humans, and ask whether cabotegravir's
+      long-acting injectable formulation is the more interesting cat drug. The
+      CSU result says the cat problem may be pharmacokinetic, not structural.
+Recommend (a) first, because it is the piece that makes every future FIV
+integrase docking number defensible.

@@ -1,0 +1,313 @@
+{
+ "xholo_mglight_s1": {
+  "Mg_Mg": 4.3,
+  "drugs": {
+   "dolutegravir": {
+    "vina": -9.363,
+    "top_pose_Mg_min_dists": [
+     3.82,
+     4.58
+    ],
+    "top_pose_both_chelated": false,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 8,
+      "mg": [
+       2.49,
+       2.6
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY142",
+     "A/ILE143",
+     "A/MG302",
+     "A/PRO147",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "bictegravir": {
+    "vina": -10.31,
+    "top_pose_Mg_min_dists": [
+     2.33,
+     2.62
+    ],
+    "top_pose_both_chelated": false,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY120",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO147",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "cabotegravir": {
+    "vina": -9.68,
+    "top_pose_Mg_min_dists": [
+     2.29,
+     2.62
+    ],
+    "top_pose_both_chelated": false,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY120",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO147",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "raltegravir": {
+    "vina": -8.796,
+    "top_pose_Mg_min_dists": [
+     2.35,
+     2.46
+    ],
+    "top_pose_both_chelated": true,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 1,
+      "mg": [
+       2.35,
+       2.46
+      ]
+     },
+     {
+      "pose": 3,
+      "mg": [
+       2.34,
+       2.45
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY120",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO144",
+     "A/VAL153",
+     "F/DA21"
+    ]
+   }
+  }
+ },
+ "xholo_mglight_s2": {
+  "Mg_Mg": 4.21,
+  "drugs": {
+   "dolutegravir": {
+    "vina": -9.378,
+    "top_pose_Mg_min_dists": [
+     2.39,
+     2.57
+    ],
+    "top_pose_both_chelated": true,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 1,
+      "mg": [
+       2.39,
+       2.57
+      ]
+     },
+     {
+      "pose": 6,
+      "mg": [
+       2.31,
+       2.39
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO147",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "bictegravir": {
+    "vina": -9.989,
+    "top_pose_Mg_min_dists": [
+     2.5,
+     2.52
+    ],
+    "top_pose_both_chelated": true,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 1,
+      "mg": [
+       2.5,
+       2.52
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY120",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "cabotegravir": {
+    "vina": -9.633,
+    "top_pose_Mg_min_dists": [
+     2.43,
+     2.44
+    ],
+    "top_pose_both_chelated": true,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 1,
+      "mg": [
+       2.43,
+       2.44
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY120",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO147",
+     "A/VAL153",
+     "E/DG18",
+     "F/DA21",
+     "F/DC20"
+    ]
+   },
+   "raltegravir": {
+    "vina": -8.982,
+    "top_pose_Mg_min_dists": [
+     2.29,
+     2.55
+    ],
+    "top_pose_both_chelated": true,
+    "n_poses": 9,
+    "poses_with_both_Mg_<2.6A": [
+     {
+      "pose": 1,
+      "mg": [
+       2.29,
+       2.55
+      ]
+     },
+     {
+      "pose": 5,
+      "mg": [
+       2.45,
+       2.56
+      ]
+     },
+     {
+      "pose": 7,
+      "mg": [
+       2.51,
+       2.59
+      ]
+     },
+     {
+      "pose": 8,
+      "mg": [
+       2.28,
+       2.39
+      ]
+     }
+    ],
+    "contacts": [
+     "A/ALA151",
+     "A/ASN119",
+     "A/ASN146",
+     "A/ASP118",
+     "A/ASP66",
+     "A/GLN150",
+     "A/GLU154",
+     "A/GLY142",
+     "A/ILE143",
+     "A/MG301",
+     "A/MG302",
+     "A/PRO144",
+     "A/PRO147",
+     "D/LYS264",
+     "E/DG18",
+     "F/DA21"
+    ]
+   }
+  }
+ }
+}

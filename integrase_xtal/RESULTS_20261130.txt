@@ -1,0 +1,101 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-11-30
+A REAL, EXPERIMENTAL FIV INTEGRASE CRYSTAL STRUCTURE EXISTS: PDB 4PA1.
+CORRECTING NOV 23-26, VALIDATING THE OMEGAFOLD MODEL AGAINST IT, RE-DOCKING.
+================================================================================
+Everything below is computational prediction/simulation, not proof, and not
+veterinary advice. Never give a cat a human antiretroviral except under a vet.
+
+1. HOW IT SURFACED
+   Yesterday's planned step was to deep-read Dave, Gautam & Munteanu 2026
+   (Discover Applied Sciences, open access, 10 July 2026,
+   https://link.springer.com/article/10.1007/s42452-026-09125-8).
+   Read in full today. Two corrections to yesterday's summary:
+   (a) Their indinavir result is against FIV INTEGRASE (PDB 4PA1), not protease.
+       My Nov 11 indinavir top hit was FIV PROTEASE (1B11). Same drug name,
+       different target: that was a coincidence, NOT a convergence. Correction.
+   (b) Their stated docking scores are modest: IN 4PA1 - paritaprevir -8.9,
+       lenacapavir -8.7, maraviroc -7.9, indinavir -7.8, rilpivirine -7.0;
+       RT 5OVN - paritaprevir -10.2, lenacapavir -8.9, 16-bromoepiandrosterone
+       -8.7, tipranavir -8.7, rilpivirine -7.9 kcal/mol. MD (GROMACS 2024.5,
+       CHARMM36, 200 ns) kept indinavir-4PA1 and rilpivirine-5OVN stable;
+       paritaprevir and lenacapavir fluctuated.
+   (c) Data-quality flags in that paper: the listed H-bond partners are
+       implausible ("Ser6070, Ser4903, Ser2734, Ser114, Ser1133, Ser1236" for
+       indinavir; "Ser1001, Ser535A, Ser1081A, Ser700A" for rilpivirine) - 4PA1
+       is a 151-residue chain numbered 59-209, so those look like atom serial
+       numbers mislabelled as serines. They also give maraviroc DrugBank ID
+       DB00224, which is indinavir's ID (maraviroc is DB04835).
+
+2. THE CORRECTION THAT MATTERS: 4PA1 IS FIV INTEGRASE, EXPERIMENTAL
+   On 2026-11-23 I wrote "there is no FIV integrase coordinate set in the PDB"
+   and built an OmegaFold model on that basis (Nov 24-26). That was WRONG.
+   Verified today against the RCSB REST API and the coordinate file:
+     PDB 4PA1  "Crystal structure of catalytic core domain of FIV integrase"
+     Galilee M & Alian A, Structure 22:1512-1519 (2014),
+     doi 10.1016/j.str.2014.08.001, PMID 25199694
+     https://www.rcsb.org/structure/4PA1
+     1.84 A, chain A, 151 aa (resi 59-209), source Feline immunodeficiency
+     virus isolate Petaluma, gene pol, UniProt P16088 - the SAME isolate and
+     the SAME domain I modelled. Only SEQADV entries are the His59/Met60
+     expression tag; no engineered mutations. Apo: 111 waters, no ligand, no
+     metal. Deposited numbering coincides with my UniProt-derived IN-local
+     numbering: 4PA1 resi 66 = ASP, 118 = ASP, 154 = GLU = the DDE triad.
+
+3. MODEL VALIDATION AGAINST THE CRYSTAL (PyMOL 3.1)
+     OmegaFold CCD vs 4PA1, all 146 common CA, no outlier rejection: 1.36 A
+     same, 5 refinement cycles (120 core CA):                        0.42 A
+     all-atom super:                                                 1.76 A
+     4PA1 vs HIV-1 IN CCD (6PUW chain A, super):             0.99 A / 714 atoms
+   => the Nov 24 fold was right. The model's backbone is within ~0.4 A of the
+   real crystal over the structured core. The pLDDT-based confidence held up.
+
+4. WHAT THE CRYSTAL DOES *NOT* FIX: IT IS APO AND THE TRIAD IS OPEN
+   Carboxylate spacing (CG/CD atoms):
+     pair              OmegaFold apo model   4PA1 crystal
+     D66 - D118              5.13 A             4.71 A
+     D66 - E154              5.02 A            10.25 A
+     D118 - E154             8.59 A            12.70 A
+   In 4PA1 the E154 side chain is poorly ordered (B = 44.1 CG, 56.3 CD, 59.7/
+   64.8 OE1/OE2, vs ~19-29 for its own CA and neighbours) and swings away from
+   the metal site - the classic flexible catalytic loop of an apo IN CCD. So
+   the crystal is NOT a drop-in holo receptor either; the Nov 25 holo
+   refinement step was not wasted effort.
+
+5. RE-DOCK, CRYSTAL vs MODEL, EVERYTHING ELSE HELD IDENTICAL
+   Protocol copied exactly from Nov 24/25: 4PA1 superposed onto 6PUW chain A
+   CCD, substituted for HIV-1 resi 50-212 inside the intact 6PUW intasome
+   (viral DNA chains E/F, protomers B/C/D, 2 Mg2+ retained), obabel -h then
+   -xr typing, Vina 1.2.7, same 24 A box (143.450, 164.248, 178.273),
+   exhaustiveness 32, num_modes 9, seed 42, same ligand PDBQTs.
+     drug            model composite (Nov 24)   4PA1 composite (today)
+     dolutegravir          -9.74                      -9.38
+     bictegravir          -10.13                      -8.51
+     raltegravir           -8.89                      -9.70
+     cabotegravir          -9.74                      -8.87
+   HONEST READING: swapping a backbone that differs by only 0.4-1.4 A flips the
+   ranking completely (model: BIC > DTG = CAB > RAL; crystal: RAL > DTG > CAB >
+   BIC), while the whole spread is ~1.2 kcal/mol, inside Vina's error. So the
+   Nov 24 claim "the one robust signal is raltegravir last" does NOT survive
+   contact with the experimental structure. Retracted. Vina scoring cannot rank
+   these four INSTIs on FIV integrase.
+   Pose quality: no top pose chelates both Mg2+ (closest approach per drug:
+   RAL 2.53/4.64, CAB 2.35/4.77, BIC 3.27/6.24, DTG 4.13/6.54 A) - the same
+   failure mode as the apo model, for the same reason (open E154).
+
+6. FILES
+   /workspace/molmodel/integrase_xtal/data/4PA1.pdb, 4PA1_clean.pdb,
+     4PA1_aligned6PUW.pdb, 4PA1_in_6PUW_context.pdb, receptor_xtal_clean.pdbqt
+   /workspace/molmodel/integrase_xtal/results/dock_e32/*.log, POSE_*.pdbqt,
+     pose_summary.json
+   /workspace/molmodel/renders/20261130_4PA1_crystal_vs_omegafold_model.png
+   /workspace/molmodel/renders/20261130_4PA1_triad_closeup.png
+   /workspace/molmodel/renders/20261130_4PA1_vs_model_docking_and_triad.png
+
+7. NEXT STEP CANDIDATE
+   Rebuild the holo refinement (Nov 25 protocol) on the 4PA1 CRYSTAL backbone
+   instead of the model, i.e. pull E154 and the 140s loop into the 6PUW holo
+   conformation on an experimental scaffold, re-dock, and see whether INSTI
+   chelation is restored on real coordinates. Also worth reading Galilee &
+   Alian 2014 itself for the Phe187 dimerization story, since a monomeric CCD
+   may distort the dimer-spanning INSTI site.

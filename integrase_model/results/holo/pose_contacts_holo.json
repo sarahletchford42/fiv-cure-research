@@ -1,0 +1,160 @@
+{
+  "FIV_holo_composite:dolutegravir": {
+    "top_pose_Mg_min_dists": [
+      2.46,
+      2.54
+    ],
+    "top_pose_both_chelated_<2.6A": true,
+    "poses_with_both_Mg_<2.6A": [
+      {
+        "pose": 1,
+        "mg": [
+          2.46,
+          2.54
+        ]
+      }
+    ],
+    "contacts_<4.5A": [
+      "A/ASP118",
+      "A/ASP66",
+      "A/GLU154",
+      "A/GLY145",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO147",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_holo_composite:bictegravir": {
+    "top_pose_Mg_min_dists": [
+      2.35,
+      2.43
+    ],
+    "top_pose_both_chelated_<2.6A": true,
+    "poses_with_both_Mg_<2.6A": [
+      {
+        "pose": 1,
+        "mg": [
+          2.35,
+          2.43
+        ]
+      },
+      {
+        "pose": 2,
+        "mg": [
+          2.38,
+          2.46
+        ]
+      },
+      {
+        "pose": 8,
+        "mg": [
+          2.21,
+          2.47
+        ]
+      }
+    ],
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASP118",
+      "A/ASP66",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY145",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_holo_composite:raltegravir": {
+    "top_pose_Mg_min_dists": [
+      2.2,
+      2.56
+    ],
+    "top_pose_both_chelated_<2.6A": true,
+    "poses_with_both_Mg_<2.6A": [
+      {
+        "pose": 1,
+        "mg": [
+          2.2,
+          2.56
+        ]
+      },
+      {
+        "pose": 3,
+        "mg": [
+          2.2,
+          2.52
+        ]
+      },
+      {
+        "pose": 5,
+        "mg": [
+          2.19,
+          2.31
+        ]
+      }
+    ],
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/ASP66",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_holo_composite:cabotegravir": {
+    "top_pose_Mg_min_dists": [
+      2.4,
+      2.46
+    ],
+    "top_pose_both_chelated_<2.6A": true,
+    "poses_with_both_Mg_<2.6A": [
+      {
+        "pose": 1,
+        "mg": [
+          2.4,
+          2.46
+        ]
+      },
+      {
+        "pose": 2,
+        "mg": [
+          2.31,
+          2.59
+        ]
+      }
+    ],
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASP118",
+      "A/ASP66",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY145",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO147",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  }
+}

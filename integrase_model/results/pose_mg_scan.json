@@ -1,0 +1,738 @@
+{
+  "composite:dolutegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -9.742,
+        "mg": [
+          5.23,
+          5.87
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.52
+      },
+      {
+        "pose": 2,
+        "score": -9.482,
+        "mg": [
+          3.99,
+          6.05
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.23
+      },
+      {
+        "pose": 3,
+        "score": -9.415,
+        "mg": [
+          4.39,
+          5.67
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.17
+      },
+      {
+        "pose": 4,
+        "score": -9.412,
+        "mg": [
+          3.42,
+          4.12
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.73
+      },
+      {
+        "pose": 5,
+        "score": -9.177,
+        "mg": [
+          3.12,
+          4.81
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.34
+      },
+      {
+        "pose": 6,
+        "score": -9.112,
+        "mg": [
+          3.07,
+          3.59
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.0
+      },
+      {
+        "pose": 7,
+        "score": -9.045,
+        "mg": [
+          2.58,
+          2.69
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.82
+      },
+      {
+        "pose": 8,
+        "score": -9.031,
+        "mg": [
+          4.67,
+          5.25
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.22
+      },
+      {
+        "pose": 9,
+        "score": -8.92,
+        "mg": [
+          2.44,
+          3.35
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.97
+      }
+    ],
+    "first_pose_chelating_both_Mg": null
+  },
+  "composite:bictegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -10.13,
+        "mg": [
+          4.61,
+          5.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.25
+      },
+      {
+        "pose": 2,
+        "score": -9.791,
+        "mg": [
+          2.54,
+          3.39
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.88
+      },
+      {
+        "pose": 3,
+        "score": -9.745,
+        "mg": [
+          2.78,
+          4.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.19
+      },
+      {
+        "pose": 4,
+        "score": -9.648,
+        "mg": [
+          4.11,
+          5.72
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.22
+      },
+      {
+        "pose": 5,
+        "score": -9.546,
+        "mg": [
+          3.58,
+          4.41
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.83
+      },
+      {
+        "pose": 6,
+        "score": -9.542,
+        "mg": [
+          2.85,
+          3.25
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.71
+      },
+      {
+        "pose": 7,
+        "score": -9.534,
+        "mg": [
+          2.35,
+          2.64
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.13
+      },
+      {
+        "pose": 8,
+        "score": -9.382,
+        "mg": [
+          3.79,
+          4.71
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.94
+      },
+      {
+        "pose": 9,
+        "score": -9.343,
+        "mg": [
+          2.45,
+          2.47
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.6
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 9,
+      "score": -9.343,
+      "mg": [
+        2.45,
+        2.47
+      ],
+      "centroid_offset_from_crystal_INSTI": 1.6
+    }
+  },
+  "composite:raltegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -8.89,
+        "mg": [
+          4.06,
+          4.33
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.2
+      },
+      {
+        "pose": 2,
+        "score": -8.786,
+        "mg": [
+          2.23,
+          2.23
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.74
+      },
+      {
+        "pose": 3,
+        "score": -8.773,
+        "mg": [
+          2.67,
+          2.94
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.62
+      },
+      {
+        "pose": 4,
+        "score": -8.711,
+        "mg": [
+          3.7,
+          5.52
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.64
+      },
+      {
+        "pose": 5,
+        "score": -8.706,
+        "mg": [
+          2.62,
+          4.44
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.42
+      },
+      {
+        "pose": 6,
+        "score": -8.634,
+        "mg": [
+          3.64,
+          4.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.48
+      },
+      {
+        "pose": 7,
+        "score": -8.488,
+        "mg": [
+          2.38,
+          3.31
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.78
+      },
+      {
+        "pose": 8,
+        "score": -8.453,
+        "mg": [
+          2.8,
+          3.14
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.11
+      },
+      {
+        "pose": 9,
+        "score": -8.4,
+        "mg": [
+          4.55,
+          4.95
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.14
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 2,
+      "score": -8.786,
+      "mg": [
+        2.23,
+        2.23
+      ],
+      "centroid_offset_from_crystal_INSTI": 2.74
+    }
+  },
+  "composite:cabotegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -9.74,
+        "mg": [
+          4.61,
+          4.91
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.26
+      },
+      {
+        "pose": 2,
+        "score": -9.678,
+        "mg": [
+          4.39,
+          6.68
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.67
+      },
+      {
+        "pose": 3,
+        "score": -9.629,
+        "mg": [
+          4.42,
+          5.68
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.15
+      },
+      {
+        "pose": 4,
+        "score": -9.443,
+        "mg": [
+          3.66,
+          4.41
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.4
+      },
+      {
+        "pose": 5,
+        "score": -9.282,
+        "mg": [
+          2.52,
+          2.6
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.96
+      },
+      {
+        "pose": 6,
+        "score": -9.259,
+        "mg": [
+          3.78,
+          4.41
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.01
+      },
+      {
+        "pose": 7,
+        "score": -9.245,
+        "mg": [
+          2.98,
+          3.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.24
+      },
+      {
+        "pose": 8,
+        "score": -9.128,
+        "mg": [
+          2.21,
+          2.76
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.98
+      },
+      {
+        "pose": 9,
+        "score": -9.036,
+        "mg": [
+          3.3,
+          3.83
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.03
+      }
+    ],
+    "first_pose_chelating_both_Mg": null
+  },
+  "isolCCD:dolutegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -7.415,
+        "mg": [
+          5.23,
+          6.0
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.65
+      },
+      {
+        "pose": 2,
+        "score": -7.217,
+        "mg": [
+          3.58,
+          5.09
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.78
+      },
+      {
+        "pose": 3,
+        "score": -7.198,
+        "mg": [
+          4.64,
+          4.72
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.45
+      },
+      {
+        "pose": 4,
+        "score": -7.084,
+        "mg": [
+          3.54,
+          5.83
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.96
+      },
+      {
+        "pose": 5,
+        "score": -6.939,
+        "mg": [
+          3.99,
+          4.37
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.16
+      },
+      {
+        "pose": 6,
+        "score": -6.935,
+        "mg": [
+          2.35,
+          3.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.38
+      },
+      {
+        "pose": 7,
+        "score": -6.921,
+        "mg": [
+          2.44,
+          2.49
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.98
+      },
+      {
+        "pose": 8,
+        "score": -6.889,
+        "mg": [
+          4.47,
+          5.57
+        ],
+        "centroid_offset_from_crystal_INSTI": 5.16
+      },
+      {
+        "pose": 9,
+        "score": -6.842,
+        "mg": [
+          2.91,
+          2.96
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.65
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 7,
+      "score": -6.921,
+      "mg": [
+        2.44,
+        2.49
+      ],
+      "centroid_offset_from_crystal_INSTI": 1.98
+    }
+  },
+  "isolCCD:bictegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -7.185,
+        "mg": [
+          4.01,
+          4.9
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.57
+      },
+      {
+        "pose": 2,
+        "score": -7.165,
+        "mg": [
+          2.76,
+          2.91
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.57
+      },
+      {
+        "pose": 3,
+        "score": -7.144,
+        "mg": [
+          3.51,
+          5.11
+        ],
+        "centroid_offset_from_crystal_INSTI": 5.11
+      },
+      {
+        "pose": 4,
+        "score": -7.104,
+        "mg": [
+          2.51,
+          2.53
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.9
+      },
+      {
+        "pose": 5,
+        "score": -7.038,
+        "mg": [
+          3.46,
+          4.27
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.81
+      },
+      {
+        "pose": 6,
+        "score": -7.018,
+        "mg": [
+          3.21,
+          4.01
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.94
+      },
+      {
+        "pose": 7,
+        "score": -6.993,
+        "mg": [
+          3.69,
+          5.02
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.35
+      },
+      {
+        "pose": 8,
+        "score": -6.981,
+        "mg": [
+          3.9,
+          5.75
+        ],
+        "centroid_offset_from_crystal_INSTI": 6.6
+      },
+      {
+        "pose": 9,
+        "score": -6.912,
+        "mg": [
+          3.99,
+          5.16
+        ],
+        "centroid_offset_from_crystal_INSTI": 6.67
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 4,
+      "score": -7.104,
+      "mg": [
+        2.51,
+        2.53
+      ],
+      "centroid_offset_from_crystal_INSTI": 1.9
+    }
+  },
+  "isolCCD:raltegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -7.437,
+        "mg": [
+          2.2,
+          2.89
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.11
+      },
+      {
+        "pose": 2,
+        "score": -7.059,
+        "mg": [
+          2.34,
+          2.55
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.66
+      },
+      {
+        "pose": 3,
+        "score": -7.025,
+        "mg": [
+          2.53,
+          2.66
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.25
+      },
+      {
+        "pose": 4,
+        "score": -6.952,
+        "mg": [
+          2.39,
+          2.6
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.99
+      },
+      {
+        "pose": 5,
+        "score": -6.887,
+        "mg": [
+          2.57,
+          3.45
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.2
+      },
+      {
+        "pose": 6,
+        "score": -6.876,
+        "mg": [
+          2.34,
+          2.47
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.05
+      },
+      {
+        "pose": 7,
+        "score": -6.842,
+        "mg": [
+          2.64,
+          3.3
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.25
+      },
+      {
+        "pose": 8,
+        "score": -6.765,
+        "mg": [
+          2.62,
+          2.71
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.14
+      },
+      {
+        "pose": 9,
+        "score": -6.739,
+        "mg": [
+          2.57,
+          2.67
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.45
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 2,
+      "score": -7.059,
+      "mg": [
+        2.34,
+        2.55
+      ],
+      "centroid_offset_from_crystal_INSTI": 4.66
+    }
+  },
+  "isolCCD:cabotegravir": {
+    "poses": [
+      {
+        "pose": 1,
+        "score": -7.4,
+        "mg": [
+          3.6,
+          4.68
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.7
+      },
+      {
+        "pose": 2,
+        "score": -7.085,
+        "mg": [
+          3.52,
+          4.88
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.07
+      },
+      {
+        "pose": 3,
+        "score": -7.056,
+        "mg": [
+          4.52,
+          5.62
+        ],
+        "centroid_offset_from_crystal_INSTI": 4.52
+      },
+      {
+        "pose": 4,
+        "score": -6.844,
+        "mg": [
+          4.47,
+          4.96
+        ],
+        "centroid_offset_from_crystal_INSTI": 6.02
+      },
+      {
+        "pose": 5,
+        "score": -6.84,
+        "mg": [
+          4.95,
+          5.68
+        ],
+        "centroid_offset_from_crystal_INSTI": 6.26
+      },
+      {
+        "pose": 6,
+        "score": -6.833,
+        "mg": [
+          5.14,
+          5.4
+        ],
+        "centroid_offset_from_crystal_INSTI": 3.88
+      },
+      {
+        "pose": 7,
+        "score": -6.821,
+        "mg": [
+          2.36,
+          2.53
+        ],
+        "centroid_offset_from_crystal_INSTI": 2.01
+      },
+      {
+        "pose": 8,
+        "score": -6.818,
+        "mg": [
+          2.35,
+          2.74
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.74
+      },
+      {
+        "pose": 9,
+        "score": -6.751,
+        "mg": [
+          2.81,
+          2.87
+        ],
+        "centroid_offset_from_crystal_INSTI": 1.79
+      }
+    ],
+    "first_pose_chelating_both_Mg": {
+      "pose": 7,
+      "score": -6.821,
+      "mg": [
+        2.36,
+        2.53
+      ],
+      "centroid_offset_from_crystal_INSTI": 2.01
+    }
+  }
+}

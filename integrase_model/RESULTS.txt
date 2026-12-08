@@ -1,0 +1,339 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-11-24
+BUILDING A REAL-SEQUENCE FIV INTEGRASE CATALYTIC CORE DOMAIN (CCD) MODEL
+AND RE-DOCKING THE FOUR INSTIs AGAINST IT
+================================================================================
+EVERYTHING BELOW IS A COMPUTATIONAL PREDICTION, NOT PROOF, NOT AN EXPERIMENT,
+AND NOT VETERINARY ADVICE. There is still no experimental FIV integrase
+structure. Never give a cat a human antiretroviral except under the care of a
+veterinarian.
+
+Yesterday's FIV "model" was a 19-residue pocket swap on the HIV-1 intasome
+(no backbone change). TODAY'S GOAL: replace it with a model whose backbone is
+actually built from the real FIV sequence, validate the fold, and re-dock.
+
+--------------------------------------------------------------------------------
+1. IS THERE AN ALPHAFOLD DB ENTRY FOR FIV POL?  -> NO (re-verified today)
+--------------------------------------------------------------------------------
+  curl https://alphafold.ebi.ac.uk/api/prediction/P16088
+    -> HTTP 404, body: {}
+  (AlphaFold DB does not cover this viral polyprotein. Confirms yesterday's note.)
+
+--------------------------------------------------------------------------------
+2. SEQUENCE + DOMAIN BOUNDARIES, TAKEN FROM THE UNIPROT ANNOTATION ITSELF
+--------------------------------------------------------------------------------
+Source files fetched today (saved in data/):
+  https://rest.uniprot.org/uniprotkb/P16088.fasta
+  https://rest.uniprot.org/uniprotkb/P16088.json
+Entry: P16088 / POL_FIVPE, "Pol polyprotein", Feline immunodeficiency virus
+(isolate Petaluma), OX=11674, length 1124 aa.
+
+CHAIN features as annotated by UniProt (not guessed):
+    Chain    1 - 154    Protease
+    Chain  155 - 690    Reverse transcriptase/ribonuclease H
+    Chain  691 - 843    Deoxyuridine 5'-triphosphate nucleotidohydrolase
+    Chain  844 - 1124   INTEGRASE                 <-- IN domain boundaries used
+  DOMAIN features:
+    Domain   63 - 144   Peptidase A2
+    Domain  200 - 389   Reverse transcriptase
+    Domain  592 - 712   RNase H type-1
+    Domain  899 - 1049  INTEGRASE CATALYTIC       <-- CCD sub-region used
+  BINDING SITE features inside IN: pol 857, 861, 885, 888 (the N-terminal
+    HHCC zinc-binding set; IN-local 14, 18, 42, 45).
+
+Numbering convention used throughout this file:
+    FIV IN-local residue = UniProt P16088 pol position - 843
+  So: IN domain       = pol 844-1124  = IN-local 1-281 (281 aa)
+      CCD sub-region  = pol 899-1049  = IN-local 56-206 (151 aa)
+      Catalytic triad = pol D909, D961, E997 = IN-local D66, D118, E154
+      (triad identity re-derived today directly from the extracted sequence -
+       position 66 is D, 118 is D, 154 is E - and it matches yesterday's
+       independent HIV-1 alignment mapping D64->D66, D116->D118, E152->E154.)
+
+Extracted sequences (data/FIV_IN_844_1124.fasta, data/FIV_IN_CCD_899_1049.fasta);
+the 281-aa IN sequence is byte-identical to the one used yesterday.
+
+--------------------------------------------------------------------------------
+3. FOLDING: ESMFOLD PUBLIC API IS DOWN -> FELL BACK TO OMEGAFOLD RUN LOCALLY
+--------------------------------------------------------------------------------
+ESMFold attempt (https://api.esmatlas.com/foldSequence/v1/pdb/, POST raw seq):
+  - Full IN (281 aa): 4 attempts -> HTTP 504 {"message": "Endpoint request timed out"}
+  - CCD (151 aa): 9 attempts over ~15 min -> HTTP 504, later plain "Gateway Time-out"
+  - Length probes 60, 80, 100, 120, 151 aa (prefixes of the CCD): ALL HTTP 504
+    at exactly ~29 s (API-gateway timeout), so this is not the documented
+    400-residue limit.
+  - DIAGNOSTIC: two well-known sequences that the server has cached (human
+    insulin preproprotein fragment, 53 aa; a 33-aa test peptide) return
+    HTTP 200 + a valid PDB in 0.1-0.6 s, while a NOVEL 22-aa sequence
+    (MQWTSKQEYDESGPSIVHRKCF) times out at 29 s. => the cache answers, the GPU
+    backend does not. The ESM Atlas fold service is effectively down for new
+    sequences. (Consistent with public reports of the endpoint being
+    unavailable since ~Sep 2025 and the facebookresearch/esm repo being
+    archived: https://github.com/facebookresearch/esm ,
+    https://esmatlas.com/about#api)
+  Log of the retries: data/esmfold_retry.log, probe PDBs data/probe_*.pdb.
+
+FALLBACK ACTUALLY USED - and it is better than the template-threading fallback
+originally planned, because it is still a real single-sequence prediction from
+the FIV sequence with no HIV template:
+  OmegaFold v1 (HeliXon), model 1, run LOCALLY ON THIS BOX, CPU-only.
+    code:    https://github.com/HeliXonProtein/OmegaFold  (cloned today to /workspace/OmegaFold)
+    weights: https://helixon.s3.amazonaws.com/release1.pt  (3.18 GB, HTTP 200)
+    paper:   https://www.biorxiv.org/content/10.1101/2022.07.21.500999v1
+    torch 2.5.1+cpu, --device cpu --num_cycle 4
+    CCD (151 aa, --subbatch_size 64): ~90 s
+    full IN (281 aa, --subbatch_size 48): ~14 min
+  Like ESMFold, OmegaFold is a single-sequence (MSA-free) predictor and writes
+  a per-residue pLDDT-style confidence into the B-factor column, so the
+  reporting below is the same as it would have been for ESMFold. It is NOT
+  ESMFold and it is NOT AlphaFold; treat the confidence numbers as
+  OmegaFold's own.
+
+Raw outputs : results/omegafold/FIV_IN_CCD_P16088_899_1049.pdb
+              results/omegafold/FIV_IN_P16088_844_1124.pdb
+Renumbered  : data/FIV_IN_CCD_omegafold_renum.pdb   (IN-local 56-206)
+              data/FIV_IN_full_omegafold_renum.pdb  (IN-local 1-281)
+
+CONFIDENCE (results/plddt_stats.json):
+  CCD-only model (151 res):
+      mean pLDDT 92.68, median 96.03, min 59.38, max 98.12
+      95.4% of residues > 70, 82.8% > 90
+      active-site residue set (66,67,68,69,94,95,118,119,120,121,145,147,148,
+        154,155,157,161) mean pLDDT 89.63
+      LOW-CONFIDENCE REGION: the 140s loop, residues ~143-148, dips to ~59-65
+      (this matters - see section 6)
+  Full IN model (281 res):
+      mean pLDDT 81.86, median 87.17, min 26.36, max 97.16; 83.6% > 70
+      by region: NTD (IN-local 1-55) 74.60
+                 CCD (56-206)        87.29
+                 CTD (207-281)       76.25
+      active-site set mean 84.92
+  => The CCD is the confidently predicted part, exactly as expected; the
+     flanking NTD/CTD and the inter-domain arrangement are not reliable.
+
+--------------------------------------------------------------------------------
+4. FOLD VALIDATION (PyMOL 3.1 open-source; super = sequence-independent
+   structural alignment with 5 outlier-rejection cycles, cealign = CE)
+--------------------------------------------------------------------------------
+Targets: chain A CCD of HIV-1 intasome 6PUW (resi 50-212, https://www.rcsb.org/structure/6PUW)
+         chain A CCD of PFV intasome 3S3M (resi 115-275, https://www.rcsb.org/structure/3S3M)
+         (both PDB files were already downloaded on 2026-11-23 from
+          https://files.rcsb.org/download/6PUW.pdb and .../3S3M.pdb)
+
+  CCD-only model vs HIV-1 6PUW CCD:
+      super   RMSD 0.970 A over 799 aligned atoms (5 cycles; before refinement
+              1.551 A over 928 atoms), 146 residues matched
+      cealign RMSD 1.544 A over 144 aligned residues
+  CCD-only model vs PFV 3S3M CCD:
+      super   RMSD 1.227 A over 665 atoms (before refinement 2.463 A / 816), 133 res
+      cealign RMSD 2.454 A over 144 residues
+  CCD region of the FULL-IN model vs HIV-1 6PUW CCD:
+      super   RMSD 0.932 A over 787 atoms (before refinement 1.742 A / 955), 149 res
+      cealign RMSD 1.135 A over 144 residues
+  CCD region of the FULL-IN model vs PFV 3S3M CCD:
+      super   RMSD 1.276 A over 606 atoms (before 2.822 A / 807), 132 res
+      cealign RMSD 2.341 A over 144 residues
+  INTERNAL CONSISTENCY: CCD-only model vs the CCD carved out of the
+      independently folded full-IN model: super RMSD 0.125 A over 863 atoms
+      (before refinement 0.861 A over 1121 atoms). Two separate runs on two
+      different input constructs converge on the same CCD fold.
+
+  => The predicted FIV CCD is a textbook RNase-H-like integrase core fold and
+     sits on the HIV-1 CCD at ~1 A core RMSD / 1.1-1.5 A by CE, and on the
+     more distant PFV CCD at ~1.2-2.5 A. The FOLD VALIDATES. That is a much
+     stronger statement than anything available yesterday.
+
+CATALYTIC DDE TRIAD GEOMETRY (results/model_triad_geometry.json,
+results/crystal_triad_geometry.json). Minimum carboxylate-oxygen to
+carboxylate-oxygen distance, A:
+                                    D1-D2   D1-E    D2-E
+  FIV CCD model  (D66/D118/E154)     3.37    2.67    6.63
+  HIV-1 6PUW     (D64/D116/E152)     2.76    2.53    4.36
+  PFV  3S3M      (D128/D185/E221)    3.04    2.86    4.40
+  CG/CD-to-CG/CD distances:
+  FIV CCD model                      5.13    5.95    9.22
+  HIV-1 6PUW                         4.91    5.00    7.41
+  PFV  3S3M                          5.01    5.28    7.44
+  Backbone placement of the triad after superposition on 6PUW (CA-CA offset to
+  the HIV-1 equivalent): D66->D64 0.21 A, D118->D116 0.80 A, E154->E152 0.83 A
+  (carboxylate min-distance offsets 0.75 / 1.02 / 1.01 A).
+  => The triad BACKBONE is placed essentially perfectly. The D118/E154 pair is
+     ~2.2 A further apart than in either crystal, i.e. the predicted side-chain
+     rotamers of the apo model are splayed relative to the metal-bound crystal
+     geometry. That is the expected apo-vs-holo difference, and it is the main
+     structural defect of this model.
+
+Mg2+ TRANSPLANT (for docking only): after superposing the model onto 6PUW
+chain A, the two crystal Mg2+ of 6PUW chain A were copied into the model frame
+(data/MG_from_6PUW_chainA.pdb). Resulting Mg-to-carboxylate distances:
+      in 6PUW itself : D64 2.05/2.06, D116 2.10/4.78, E152 4.30/2.05 A
+      in the model   : D66 1.74/2.07, D118 2.48/5.90, E154 4.70/1.37 A
+  The 1.37 A and 1.74 A contacts are too short to be physical - another symptom
+  of the apo rotamers. The ions were kept anyway (unminimised) so that the
+  receptor is directly comparable to yesterday's.
+
+--------------------------------------------------------------------------------
+5. DOCKING (AutoDock Vina 1.2.7, rigid receptor, seed 42, 24x24x24 A box,
+   num_modes 9, obabel -h then obabel -xr receptor typing = same convention as
+   2026-11-23; ligand PDBQTs REUSED unchanged from yesterday)
+--------------------------------------------------------------------------------
+Ligands (reused): /workspace/molmodel/integrase/data/{dolutegravir,bictegravir,
+  raltegravir,cabotegravir}.pdbqt (built yesterday from PubChem CIDs 54726191,
+  90311989, 54671008, 54713659 via RDKit ETKDG + MMFF94 + Meeko).
+  Yesterday's reference ligand set = these same four; the crystal reference
+  poses are DLU in 3S3M and KLQ in 6PUW, both already extracted yesterday
+  (data/DTG_xtal.pdb, data/BIC_xtal.pdb) and used again today only as the
+  "where should the drug sit" yardstick.
+
+BOX: centred on the centroid of the model's own D66/D118/E154 carboxylate
+oxygens = (143.450, 164.248, 178.273) in the 6PUW frame (results/box_fiv_model.txt).
+That is 4.83 A from yesterday's ligand-centred box centre (144.29, 159.49,
+178.28); both centres are well inside the same 24 A box.
+
+EXHAUSTIVENESS: yesterday's logs show exhaustiveness 32 (not 16). Today I ran
+BOTH 32 (for strict comparability with yesterday) and 16 (the value named in
+today's task). They agree to <0.05 kcal/mol, so the choice is immaterial.
+
+THREE RECEPTORS BUILT FROM TODAY'S MODEL:
+  (A) composite  - the FIV CCD model substituted for HIV-1 chain A residues
+                   50-212 inside the intact 6PUW intasome context (viral DNA
+                   chains E/F, the other IN protomers B/C/D, and the 2 Mg2+ all
+                   retained from 6PUW). data/FIV_CCD_in_6PUW_context.pdb.
+                   This is the only one of the three that is comparable to
+                   yesterday's numbers, because the INSTI site is a
+                   protein+DNA+metal site, not a protein site.
+  (B) isolated CCD + the 2 transplanted Mg2+ (data/FIV_CCD_plus2Mg.pdb)
+  (C) isolated CCD, apo, no metals (data/FIV_CCD_aligned6PUW.pdb)
+
+TOP-POSE Vina SCORES (kcal/mol, more negative = better predicted):
+  Drug          Yesterday    TODAY (A)      TODAY (A)     TODAY (B)     TODAY (C)
+                crude swap   composite      composite     CCD+2Mg       CCD apo
+                (e32)        e32            e16           e32           e32
+  ---------------------------------------------------------------------------
+  dolutegravir   -10.83       -9.74          -9.73         -7.42         -7.31
+  bictegravir    -10.62      -10.13         -10.11         -7.19         -7.07
+  raltegravir    -10.11       -8.89          -8.89         -7.44         -7.27
+  cabotegravir   -10.68       -9.74          -9.78         -7.40         -7.30
+  (crystal references, yesterday, e32: PFV 3S3M DTG -11.40 BIC -11.41
+   RAL -10.55 CAB -10.73; HIV-1 6PUW DTG -10.93 BIC -10.37 RAL -10.35 CAB -9.78)
+
+WHAT CHANGED, HONESTLY:
+  * Every score got WEAKER (0.7-1.2 kcal/mol in the comparable composite
+    receptor). A real FIV backbone gives a slightly worse-fitting pocket than
+    the HIV-1 backbone with FIV side chains dialled in. That is the expected
+    direction when you stop using the drug's own crystal backbone.
+  * The RANKING CHANGED. Yesterday: DTG > CAB > BIC > RAL. Today (composite):
+    BIC (-10.13) > DTG = CAB (-9.74) > RAL (-8.89). Bictegravir overtakes
+    dolutegravir by 0.4 kcal/mol - which is inside Vina's error bar, so the
+    honest statement is "DTG, BIC and CAB are indistinguishable".
+  * The one robust signal is RALTEGRAVIR LAST, and by a wider margin than
+    yesterday (0.85-1.24 kcal/mol behind the others vs 0.5 yesterday). That is
+    the same direction as the Y143(HIV-1)->Gly145(FIV) substitution predicts and
+    the same direction as the published observation that FIV is less
+    susceptible to raltegravir than HIV-1 (Hartmann 2015, Vet Sci 2:456,
+    https://www.mdpi.com/2306-7381/2/4/456).
+  * Isolated CCD (receptors B and C) scores ~-7.1 to -7.4 for everything, with
+    no discrimination at all. This quantifies something important: WITHOUT the
+    viral DNA ends and the partner protomer, the INSTI site does not exist as a
+    pocket. Any future FIV INSTI docking must be done in an intasome context.
+
+POSE QUALITY - THE BAD NEWS (results/pose_contacts_model.json,
+results/pose_mg_scan.json):
+  * Top poses land in the right place: ligand centroid is only 2.2-3.7 A from
+    the crystal INSTI centroid of 6PUW, and they contact the FIV equivalents of
+    the known INSTI-contact residues (D118, N119, G120, P121, G142, I143, P144,
+    G145, N146, P147, Q148, S149, Q150, A151, E154) plus viral DNA bases
+    DG18/DC20/DA21 in the composite receptor - i.e. the same protein-DNA
+    interface the real drugs bind.
+  * BUT NO top pose chelates the two Mg2+ in this model: closest-approach
+    distances are 4.0-6.0 A, versus 1.95-2.6 A in yesterday's crude model and
+    in the PFV crystal redock. Scanning all 9 poses, only bictegravir (pose 9,
+    -9.34) and raltegravir (pose 2, -8.79) ever get both metals under 2.6 A;
+    dolutegravir and cabotegravir never do in the composite receptor.
+  * Most likely cause: the apo 140s loop. It is the lowest-pLDDT part of the
+    whole CCD (~59-65 at residues 143-148) and, together with the splayed
+    D118/E154 rotamers, it shifts the metal-chelation shelf by ~2 A. The pocket
+    is in the right place but its metal geometry is apo, not holo.
+  => So: the FOLD is validated, the POCKET LOCATION is validated, but the
+     METAL-CHELATION GEOMETRY of this model is NOT fit for scoring INSTIs.
+     Today's scores are less trustworthy as affinities than yesterday's even
+     though the model is more honestly FIV. Reporting that plainly is the point.
+
+--------------------------------------------------------------------------------
+6. OUTPUTS
+--------------------------------------------------------------------------------
+  /workspace/molmodel/renders/20261124_FIV_IN_CCD_model_pLDDT_and_docking.png
+      matplotlib: per-residue pLDDT profile of the FIV CCD model (triad marked)
+      + grouped bar chart of all five docking series + validation/caveat panel.
+  /workspace/molmodel/renders/20261124_FIV_IN_CCD_omegafold_pLDDT_overview.png
+      PyMOL ray-traced cartoon of the FIV IN CCD model coloured by pLDDT
+      (red 50 -> green 100), with the 2 transplanted Mg2+ and the best
+      dolutegravir pose.
+  /workspace/molmodel/renders/20261124_FIV_IN_CCD_omegafold_DTG_activesite.png
+      PyMOL ray-traced active-site close-up: DDE triad (D66/D118/E154) labelled,
+      2 Mg2+ as spheres, top dolutegravir pose in magenta. The ~5 A gap between
+      the drug and the metals in this render is the defect described above.
+
+  Scripts (scripts/): prep_and_validate.py (renumber + pLDDT stats),
+    superpose.pml / superpose_full.pml (fold validation), align_transplant.pml
+    (superpose + Mg transplant), build_composite.pml (chimeric intasome
+    receptor), triad_crystal.py / model_triad.py (triad geometry),
+    pose_analysis.py (contacts + Mg distances), make_chart.py, render_model.pml,
+    render_site.pml.
+  Data (data/): UniProt fasta/json, extracted IN and CCD fastas, OmegaFold
+    models (raw + renumbered), receptors (.pdb and .pdbqt), Mg file, ESMFold
+    failure probes and retry log.
+  Results (results/): plddt_stats.json, crystal_triad_geometry.json,
+    model_triad_geometry.json, box_fiv_model.txt, pose_contacts_model.json,
+    pose_mg_scan.json, dock_e32/, dock_e16/, dock_composite_e32/,
+    dock_composite_e16/, dock_apo/ (full Vina logs + pose PDBQTs),
+    omegafold_CCD.log, omegafold_IN.log.
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS (read before quoting any number above)
+--------------------------------------------------------------------------------
+  1. No experimental FIV integrase structure exists. This is a prediction.
+  2. ESMFold's public API was down; the model is OmegaFold v1, a different
+     single-sequence predictor. Confidence values are OmegaFold's, not
+     AlphaFold's pLDDT, even though they occupy the same B-factor column and
+     are on the same 0-100 scale.
+  3. Single chain, apo, unminimised, no MD. No Mg2+, no viral DNA, no partner
+     protomer were part of the prediction; the metals were transplanted from
+     6PUW afterwards and two of the resulting Mg-O contacts (1.37, 1.74 A) are
+     unphysically short.
+  4. The docking-competent receptor is a CHIMERA: FIV CCD model inside the
+     HIV-1 6PUW intasome (HIV-1 viral DNA, HIV-1 partner protomers). 50 atom
+     pairs clash below 2.0 A at the model/template interfaces: the only ones
+     inside the drug cavity are the two short Mg2+-carboxylate contacts
+     (D66-Mg 1.74 A, E154-Mg 1.37 A, i.e. 1.9 and 3.3 A from the box centre);
+     every protein-protein and protein-DNA clash is >=10.5 A from the box
+     centre (DNA chains E/F at 10-24 A, partner protomers B/D at 13-32 A).
+     Full list: results/composite_clashes.json (scripts/composite_clashes.py).
+  5. AutoDock Vina has no metal-coordination term. Yesterday's validation
+     already showed this protocol reproduces a DTG crystal pose to 1.33 A in
+     PFV but fails (3.09 A, chelation lost) on BIC in HIV-1. Today the top
+     poses lose chelation entirely in the FIV model. Scores are rank hints at
+     best; here they are barely even that.
+  6. 0.4 kcal/mol (BIC vs DTG today) is far inside Vina's ~1.5-2 kcal/mol
+     error. Do not read the rank change as "bictegravir is better for cats".
+  7. The 140s loop - the region that controls INSTI binding - is the least
+     confident part of the model. Any conclusion that depends on that loop is
+     unsupported.
+  8. Nothing here is efficacy data. No INSTI EC50 against FIV has been
+     published for dolutegravir, bictegravir or cabotegravir. Nothing here
+     justifies dosing a cat with anything; that is a veterinarian's decision.
+
+--------------------------------------------------------------------------------
+8. SUGGESTED NEXT STEP
+--------------------------------------------------------------------------------
+The fold is now defensible but the metal site is not, and that is the one thing
+INSTI docking depends on. Next: rebuild the FIV CCD in its HOLO state - take the
+validated FIV model, restrain-fit the 140s loop and the D66/D118/E154 side
+chains onto the 6PUW/3S3M metal-bound geometry (PyMOL sculpting or an OpenMM
+restrained minimisation with the 2 Mg2+ and the viral DNA present), re-run the
+redock validation on the crystals with that same protocol, and only then
+re-score the four INSTIs. Alternative if the metal problem is judged
+unfixable with Vina: switch scoring to something with explicit metal terms
+(e.g. AutoDock4Zn-style parameters or an MM-GBSA rescoring of the existing
+poses) rather than chasing more docking numbers.
+================================================================================

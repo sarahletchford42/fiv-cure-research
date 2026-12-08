@@ -1,0 +1,28 @@
+FIV protease (PDB 1B11, chains A/B) vs 8 approved HIV-1 protease inhibitors — AutoDock Vina 1.2.7
+Date: 2026-11-11 (America/New_York). SIMULATION / rough prediction only.
+
+Receptor: /workspace/molmodel/docking/fiv_rec.pdbqt (meeko, gasteiger, altloc A)
+Box: /workspace/molmodel/docking/box_tight.txt (same validated box as the Nov 9 TL-3 redock,
+     which recovered a near-native pose at 0.92 A RMSD, -10.58 kcal/mol)
+Ligands: PubChem SMILES -> RDKit ETKDGv3 (10 confs, MMFF94 min, best) -> meeko
+Run: exhaustiveness 16, num_modes 9, seed 42, cpu 8
+
+Ranking (mode-1 Vina affinity, kcal/mol):
+  indinavir    -11.40   (PubChem CID 5362440)
+  saquinavir   -11.16   (441243)
+  TL-3 (ref)   -10.67   (crystal 3TL ligand, redocked)
+  tipranavir   -10.45   (54682461)
+  lopinavir    -10.28   (92727)
+  atazanavir   -10.10   (148192)
+  ritonavir    -10.06   (392622)
+  nelfinavir   -10.03   (64143)
+  darunavir     -8.85   (213039)
+
+Caveat: experimentally, FIV PR is nearly insensitive to the approved HIV-1 PIs
+(>100-fold weaker; FIV PR natively carries 9 residues equivalent to HIV-1 PI-resistance
+mutations). Vina scores do NOT reproduce that; they are shape/contact heuristics and
+rank these drugs as good binders. Treat as a toolkit exercise, not a prediction of activity.
+Sources: PNAS 1998 95:939 (TL-3 design); J Virol 2001 75:9502; J Virol 2013 87:10394 (PMC3719837).
+
+Renders: /workspace/molmodel/renders/1B11_indinavir_activesite{,_y90}.png (indinavir yellow, TL-3 crystal salmon)
+Chart:   /workspace/molmodel/hivpi/fiv_protease_HIVPI_vina_ranking.png

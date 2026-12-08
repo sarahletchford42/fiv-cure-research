@@ -1,0 +1,263 @@
+{
+  "reference": {
+    "apo_crystal_4PA1": {
+      "triad": {
+        "D66-D118": 2.94,
+        "D66-E154": 9.45,
+        "D118-E154": 11.72
+      },
+      "Mg_min_per_residue": {
+        "66": [
+          1.77,
+          2.03
+        ],
+        "118": [
+          2.15,
+          5.13
+        ],
+        "154": [
+          7.74,
+          11.13
+        ]
+      },
+      "E154_carboxylate_centroid": [
+        149.858,
+        158.278,
+        173.14249999999998
+      ]
+    },
+    "holo_refined_4PA1": {
+      "triad": {
+        "D66-D118": 2.76,
+        "D66-E154": 2.53,
+        "D118-E154": 4.36
+      },
+      "Mg_min_per_residue": {
+        "66": [
+          2.05,
+          2.06
+        ],
+        "118": [
+          2.1,
+          4.78
+        ],
+        "154": [
+          2.05,
+          4.3
+        ]
+      },
+      "E154_carboxylate_centroid": [
+        145.654,
+        163.101,
+        175.86950000000002
+      ]
+    }
+  },
+  "pseudo_bond_targets_A": [
+    {
+      "resi": 66,
+      "atom": "OD1",
+      "mg": 1,
+      "target_A": 2.05
+    },
+    {
+      "resi": 154,
+      "atom": "OE1",
+      "mg": 2,
+      "target_A": 2.05
+    },
+    {
+      "resi": 66,
+      "atom": "OD2",
+      "mg": 2,
+      "target_A": 2.06
+    },
+    {
+      "resi": 154,
+      "atom": "OE2",
+      "mg": 2,
+      "target_A": 2.07
+    },
+    {
+      "resi": 118,
+      "atom": "OD2",
+      "mg": 1,
+      "target_A": 2.1
+    }
+  ],
+  "pseudo_bond_targets_B": [
+    {
+      "resi": 66,
+      "atom": "OD1",
+      "mg": 1,
+      "target_A": 2.05
+    },
+    {
+      "resi": 154,
+      "atom": "OE1",
+      "mg": 2,
+      "target_A": 2.05
+    }
+  ],
+  "A_restrained": {
+    "triad": {
+      "D66-D118": 2.78,
+      "D66-E154": 2.84,
+      "D118-E154": 4.84
+    },
+    "Mg_min_per_residue": {
+      "66": [
+        2.04,
+        2.07
+      ],
+      "118": [
+        2.09,
+        4.77
+      ],
+      "154": [
+        1.98,
+        4.59
+      ]
+    },
+    "E154_carboxylate_centroid": [
+      145.8725,
+      162.517,
+      176.0635
+    ],
+    "E154_shift_from_holo_start_A": 0.65,
+    "E154_dist_to_apo_position_A": 6.51,
+    "mobile_atoms": 57,
+    "strain_trace": [
+      8.85,
+      8.64,
+      8.58,
+      8.58,
+      8.51,
+      8.51,
+      8.54,
+      8.46
+    ],
+    "loop143_148_bb_rmsd_vs_holo_start": 0.0
+  },
+  "B_light": {
+    "triad": {
+      "D66-D118": 3.92,
+      "D66-E154": 3.98,
+      "D118-E154": 6.35
+    },
+    "Mg_min_per_residue": {
+      "66": [
+        2.04,
+        3.12
+      ],
+      "118": [
+        3.15,
+        6.25
+      ],
+      "154": [
+        1.19,
+        4.33
+      ]
+    },
+    "E154_carboxylate_centroid": [
+      146.337,
+      162.268,
+      176.668
+    ],
+    "E154_shift_from_holo_start_A": 1.34,
+    "E154_dist_to_apo_position_A": 6.38,
+    "mobile_atoms": 57,
+    "strain_trace": [
+      8.89,
+      8.72,
+      8.64,
+      8.59,
+      8.57,
+      8.55,
+      8.53,
+      8.51
+    ],
+    "loop143_148_bb_rmsd_vs_holo_start": 0.0
+  },
+  "C_free_mg": {
+    "triad": {
+      "D66-D118": 4.96,
+      "D66-E154": 5.73,
+      "D118-E154": 7.23
+    },
+    "Mg_min_per_residue": {
+      "66": [
+        3.0,
+        3.06
+      ],
+      "118": [
+        3.15,
+        6.25
+      ],
+      "154": [
+        3.88,
+        6.23
+      ]
+    },
+    "E154_carboxylate_centroid": [
+      145.0845,
+      160.25900000000001,
+      175.251
+    ],
+    "E154_shift_from_holo_start_A": 2.96,
+    "E154_dist_to_apo_position_A": 5.58,
+    "mobile_atoms": 57,
+    "strain_trace": [
+      9.57,
+      9.29,
+      8.99,
+      8.57,
+      8.81,
+      8.85,
+      8.73,
+      8.68
+    ],
+    "loop143_148_bb_rmsd_vs_holo_start": 0.0
+  },
+  "D_no_metal": {
+    "triad": {
+      "D66-D118": 2.95,
+      "D66-E154": 3.36,
+      "D118-E154": 5.68
+    },
+    "Mg_min_per_residue": {
+      "66": [
+        2.1,
+        2.3
+      ],
+      "118": [
+        2.11,
+        4.83
+      ],
+      "154": [
+        1.19,
+        4.69
+      ]
+    },
+    "E154_carboxylate_centroid": [
+      146.7465,
+      161.647,
+      176.8275
+    ],
+    "E154_shift_from_holo_start_A": 2.06,
+    "E154_dist_to_apo_position_A": 5.88,
+    "mobile_atoms": 57,
+    "strain_trace": [
+      8.47,
+      8.3,
+      8.21,
+      8.15,
+      8.13,
+      8.1,
+      8.07,
+      8.04
+    ],
+    "loop143_148_bb_rmsd_vs_holo_start": 0.0
+  },
+  "E154_apo_to_holo_centroid_distance_A": 6.95
+}

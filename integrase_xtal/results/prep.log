@@ -1,0 +1,6 @@
+==============================
+*** Open Babel Warning  in PerceiveBondOrders
+  Failed to kekulize aromatic bonds in OBMol::PerceiveBondOrders (title is data/4PA1_in_6PUW_context.pdb)
+
+1 molecule converted
+1 molecule converted

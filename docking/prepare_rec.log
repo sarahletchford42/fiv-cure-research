@@ -1,0 +1,8 @@
+Template padding will be used.
+[32m gasteiger charges will be computed from scratch
+ [0m
+
+Files written:
+  fiv_rec.pdbqt <-- static (i.e., rigid) receptor input file
+   box_vina.txt <-- Vina-style box dimension file
+fiv_rec.box.pdb <-- PDB file to visualize the grid box

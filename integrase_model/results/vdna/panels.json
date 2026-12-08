@@ -1,0 +1,20 @@
+{
+ "xtal": {
+  "panel": "results/vdna/panel_xtal.png",
+  "title": "6PUW crystal start (restrained build)",
+  "d118_154": 4.356,
+  "Mg_Mg": 3.741
+ },
+ "rel": {
+  "panel": "results/vdna/panel_rel.png",
+  "title": "RELEASED, viral DNA present, no inhibitor (hivdna_s1)",
+  "d118_154": 6.456,
+  "Mg_Mg": 5.259
+ },
+ "relb": {
+  "panel": "results/vdna/panel_relb.png",
+  "title": "RELEASED, viral DNA + bictegravir (hivbic_s1)",
+  "d118_154": 5.919,
+  "Mg_Mg": 4.737
+ }
+}

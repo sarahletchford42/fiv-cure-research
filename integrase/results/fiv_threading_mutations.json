@@ -1,0 +1,304 @@
+{
+  "mutations": [
+    {
+      "chain": "A",
+      "resi": 50,
+      "hiv": "MET",
+      "fiv": "VAL",
+      "fiv_pos": 52,
+      "min_dist_to_lig": 10.56
+    },
+    {
+      "chain": "A",
+      "resi": 51,
+      "hiv": "HIS",
+      "fiv": "GLY",
+      "fiv_pos": 53,
+      "min_dist_to_lig": 6.41
+    },
+    {
+      "chain": "A",
+      "resi": 54,
+      "hiv": "VAL",
+      "fiv": "LEU",
+      "fiv_pos": 56,
+      "min_dist_to_lig": 9.52
+    },
+    {
+      "chain": "A",
+      "resi": 63,
+      "hiv": "LEU",
+      "fiv": "MET",
+      "fiv_pos": 65,
+      "min_dist_to_lig": 6.8
+    },
+    {
+      "chain": "A",
+      "resi": 68,
+      "hiv": "LEU",
+      "fiv": "PHE",
+      "fiv_pos": 70,
+      "min_dist_to_lig": 11.75
+    },
+    {
+      "chain": "A",
+      "resi": 72,
+      "hiv": "VAL",
+      "fiv": "ILE",
+      "fiv_pos": 74,
+      "min_dist_to_lig": 9.61
+    },
+    {
+      "chain": "A",
+      "resi": 76,
+      "hiv": "ALA",
+      "fiv": "GLY",
+      "fiv_pos": 78,
+      "min_dist_to_lig": 11.5
+    },
+    {
+      "chain": "A",
+      "resi": 77,
+      "hiv": "VAL",
+      "fiv": "ILE",
+      "fiv_pos": 79,
+      "min_dist_to_lig": 11.74
+    },
+    {
+      "chain": "A",
+      "resi": 114,
+      "hiv": "HIS",
+      "fiv": "GLN",
+      "fiv_pos": 116,
+      "min_dist_to_lig": 9.8
+    },
+    {
+      "chain": "A",
+      "resi": 119,
+      "hiv": "SER",
+      "fiv": "PRO",
+      "fiv_pos": 121,
+      "min_dist_to_lig": 5.46
+    },
+    {
+      "chain": "A",
+      "resi": 122,
+      "hiv": "THR",
+      "fiv": "LYS",
+      "fiv_pos": 124,
+      "min_dist_to_lig": 6.88
+    },
+    {
+      "chain": "A",
+      "resi": 138,
+      "hiv": "GLU",
+      "fiv": "LYS",
+      "fiv_pos": 140,
+      "min_dist_to_lig": 11.19
+    },
+    {
+      "chain": "A",
+      "resi": 143,
+      "hiv": "TYR",
+      "fiv": "GLY",
+      "fiv_pos": 145,
+      "min_dist_to_lig": 3.36
+    },
+    {
+      "chain": "A",
+      "resi": 149,
+      "hiv": "GLY",
+      "fiv": "ALA",
+      "fiv_pos": 151,
+      "min_dist_to_lig": 5.53
+    },
+    {
+      "chain": "A",
+      "resi": 150,
+      "hiv": "VAL",
+      "fiv": "LEU",
+      "fiv_pos": 152,
+      "min_dist_to_lig": 7.64
+    },
+    {
+      "chain": "A",
+      "resi": 153,
+      "hiv": "SER",
+      "fiv": "ASN",
+      "fiv_pos": 155,
+      "min_dist_to_lig": 5.48
+    },
+    {
+      "chain": "A",
+      "resi": 154,
+      "hiv": "MET",
+      "fiv": "VAL",
+      "fiv_pos": 156,
+      "min_dist_to_lig": 8.08
+    },
+    {
+      "chain": "A",
+      "resi": 156,
+      "hiv": "LYS",
+      "fiv": "HIS",
+      "fiv_pos": 158,
+      "min_dist_to_lig": 7.74
+    },
+    {
+      "chain": "A",
+      "resi": 157,
+      "hiv": "GLU",
+      "fiv": "THR",
+      "fiv_pos": 159,
+      "min_dist_to_lig": 10.23
+    }
+  ],
+  "unchanged": [
+    [
+      52,
+      "GLY"
+    ],
+    [
+      53,
+      "GLN"
+    ],
+    [
+      62,
+      "GLN"
+    ],
+    [
+      64,
+      "ASP"
+    ],
+    [
+      65,
+      "CYS"
+    ],
+    [
+      66,
+      "THR"
+    ],
+    [
+      67,
+      "HIS"
+    ],
+    [
+      73,
+      "ILE"
+    ],
+    [
+      74,
+      "LEU"
+    ],
+    [
+      75,
+      "VAL"
+    ],
+    [
+      89,
+      "ILE"
+    ],
+    [
+      92,
+      "GLU"
+    ],
+    [
+      93,
+      "THR"
+    ],
+    [
+      97,
+      "THR"
+    ],
+    [
+      115,
+      "THR"
+    ],
+    [
+      116,
+      "ASP"
+    ],
+    [
+      117,
+      "ASN"
+    ],
+    [
+      118,
+      "GLY"
+    ],
+    [
+      120,
+      "ASN"
+    ],
+    [
+      121,
+      "PHE"
+    ],
+    [
+      139,
+      "PHE"
+    ],
+    [
+      140,
+      "GLY"
+    ],
+    [
+      141,
+      "ILE"
+    ],
+    [
+      142,
+      "PRO"
+    ],
+    [
+      144,
+      "ASN"
+    ],
+    [
+      145,
+      "PRO"
+    ],
+    [
+      146,
+      "GLN"
+    ],
+    [
+      147,
+      "SER"
+    ],
+    [
+      148,
+      "GLN"
+    ],
+    [
+      152,
+      "GLU"
+    ],
+    [
+      155,
+      "ASN"
+    ],
+    [
+      158,
+      "LEU"
+    ],
+    [
+      159,
+      "LYS"
+    ]
+  ],
+  "skipped": [
+    [
+      "A",
+      123,
+      "SER",
+      "no/odd alignment map"
+    ],
+    [
+      "A",
+      151,
+      "ILE",
+      "no/odd alignment map"
+    ]
+  ]
+}

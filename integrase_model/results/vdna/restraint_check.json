@@ -1,0 +1,50 @@
+{
+ "hivbic_s1": {
+  "protein_bb_rmsd": 0.258,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.135,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.452,
+  "triad_sc_rmsd": 0.923
+ },
+ "hivbic_s2": {
+  "protein_bb_rmsd": 0.229,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.131,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.473,
+  "triad_sc_rmsd": 0.948
+ },
+ "hivbic_s3": {
+  "protein_bb_rmsd": 0.174,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.132,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.528,
+  "triad_sc_rmsd": 0.8
+ },
+ "hivdna_s1": {
+  "protein_bb_rmsd": 0.156,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.126,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.524,
+  "triad_sc_rmsd": 1.138
+ },
+ "hivdna_s2": {
+  "protein_bb_rmsd": 0.144,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.134,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.646,
+  "triad_sc_rmsd": 1.086
+ },
+ "hivdna_s3": {
+  "protein_bb_rmsd": 0.154,
+  "n_pbb": 652,
+  "dna_bb_rmsd": 0.129,
+  "n_dbb": 82,
+  "dna_all_rmsd": 0.514,
+  "triad_sc_rmsd": 1.115
+ }
+}

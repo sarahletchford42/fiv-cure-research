@@ -1,0 +1,13 @@
+from pymol import cmd
+cmd.load("_base.pdb","m")
+cmd.wizard("mutagenesis")
+wiz=cmd.get_wizard()
+wiz.set_mode("VAL")
+wiz.do_select("m and chain A and resi 37")
+cmd.refresh_wizard()
+wiz.apply()
+print("get_names():", cmd.get_names())
+print("get_names objects:", cmd.get_names("objects"))
+print("get_object_list:", cmd.get_object_list())
+print("atoms m:", cmd.count_atoms("m"))
+print("resn m/A/37:", cmd.get_model("m and chain A and resi 37 and name CA").atom[0].resn)

@@ -1,0 +1,199 @@
+{
+  "FIV_model_isolatedCCD:dolutegravir": {
+    "Mg_min_dists": [
+      5.23,
+      6.0
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ALA151",
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/GLN148",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/PRO121",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149"
+    ]
+  },
+  "FIV_model_isolatedCCD:bictegravir": {
+    "Mg_min_dists": [
+      4.01,
+      4.9
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ASN146",
+      "A/ASN157",
+      "A/ASP118",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY145",
+      "A/HIS158",
+      "A/ILE143",
+      "A/LYS161",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149",
+      "A/THR68"
+    ]
+  },
+  "FIV_model_isolatedCCD:raltegravir": {
+    "Mg_min_dists": [
+      2.2,
+      2.89
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/ASP66",
+      "A/CYS67",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLU94",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/HIS69",
+      "A/ILE143",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149"
+    ]
+  },
+  "FIV_model_isolatedCCD:cabotegravir": {
+    "Mg_min_dists": [
+      3.6,
+      4.68
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ALA151",
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/ASP66",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149"
+    ]
+  },
+  "FIV_model_composite:dolutegravir": {
+    "Mg_min_dists": [
+      5.23,
+      5.87
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ALA151",
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/GLN148",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/PRO121",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model_composite:bictegravir": {
+    "Mg_min_dists": [
+      4.61,
+      5.01
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ALA151",
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/GLN148",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149",
+      "E/DG18",
+      "F/DC20"
+    ]
+  },
+  "FIV_model_composite:raltegravir": {
+    "Mg_min_dists": [
+      4.06,
+      4.33
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/GLN148",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY142",
+      "A/ILE143",
+      "A/MG301",
+      "A/MG302",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model_composite:cabotegravir": {
+    "Mg_min_dists": [
+      4.61,
+      4.91
+    ],
+    "Mg_both_chelated_<2.6A": false,
+    "contacts_<4.5A": [
+      "A/ASN119",
+      "A/ASN146",
+      "A/ASP118",
+      "A/GLN150",
+      "A/GLU154",
+      "A/GLY120",
+      "A/GLY142",
+      "A/GLY145",
+      "A/ILE143",
+      "A/PRO144",
+      "A/PRO147",
+      "A/SER149",
+      "E/DG18",
+      "F/DC20"
+    ]
+  }
+}

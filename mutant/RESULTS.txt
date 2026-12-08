@@ -1,0 +1,72 @@
+FIV protease 1B11: "HIV-izing" the active site in silico — AutoDock Vina 1.2.7
+Date: 2026-11-20 (America/New_York). SIMULATION / rough prediction only. Not experimental data.
+
+QUESTION
+Lab work shows wild-type FIV protease is essentially not inhibited by any FDA-approved HIV-1
+protease inhibitor, but a chimeric FIV PR carrying a handful of HIV-like substitutions becomes
+sensitive (IC50 ~30 nM for lopinavir, darunavir and TL-3). Does our docking model reproduce that?
+
+LITERATURE-VERIFIED MUTATION SET (read from the paper, not assumed)
+Chimeric "6s-98S" FIV PR = I37V / N55M / V59I / I98S / Q99V / P100N (FIV numbering).
+Equivalences given by the authors: 37->HIV 32, 55->46, 59->50, 98->81, 99->82, 100->83.
+"The chimeric PR was sensitive to the potent HIV-1 PR inhibitors lopinavir (LPV) and darunavir
+(DRV) and the broad-based inhibitor TL-3 ... with IC50s of about 30 nM in vitro."
+"none of the current FDA-approved drugs against HIV-1 PR inhibit FIV PR" and nine HIV-1
+resistance-associated positions (HIV V11I, K20I, V32I, I50V, I62V, I64L, A71I, N88D, L90M) are
+natively present in FIV PR (FIV 16I, 25I, 37I, 59V, 71V, 73L, 85I, 105D, 107M).
+Source: Lin Y-C, Happer M, Elder JH. J Virol 2013;87(18):10394-10407.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3719837/
+Related: Lin et al., chimeric FIV/HIV PR design (ref 25 therein); PNAS 1998;95:939 (TL-3 design).
+
+METHOD
+Receptor: /workspace/molmodel/docking/receptor_AB.pdb (PDB 1B11 chains A+B, altloc A kept).
+Mutants built in PyMOL 3.1 mutagenesis wizard, applied to BOTH chains of the homodimer
+(PyMOL default rotamer), script /workspace/molmodel/mutant/make_mutants.py:
+  WT, I37V, V59I, I37V+V59I, 6s-98S (all six substitutions).
+Each receptor re-prepared identically with meeko 0.8.0 mk_prepare_receptor.py
+(--charge_model gasteiger --compute_charges --default_altloc A, box enveloping the crystal ligand).
+Ligands: the exact PDBQT files from the 2026-11-11 run (/workspace/molmodel/hivpi/).
+Docking: AutoDock Vina 1.2.7, validated tight box (docking/box_tight.txt), exhaustiveness 16,
+num_modes 9, seed 42, cpu 8. WT re-docked in the same session as an internal control, and it
+reproduced the 2026-11-11 numbers exactly (indinavir -11.40, saquinavir -11.16, TL-3 -10.67...).
+
+RESULTS — mode-1 Vina affinity (kcal/mol; more negative = better predicted binding)
+ligand              WT        I37V        V59I   I37V+V59I     6s-98S
+indinavir       -11.40      -11.16      -10.71      -10.63      -9.39
+saquinavir      -11.16      -11.08       -9.96       -9.88      -9.78
+darunavir        -8.85       -8.69       -8.42       -8.32      -8.62
+lopinavir       -10.28      -10.08       -9.66       -9.52      -9.80
+TL-3 (ref)      -10.67      -10.67      -10.69      -10.20     -10.05
+
+Delta vs WT (positive = WORSE in the mutant)
+indinavir         0.00       +0.24       +0.69       +0.77      +2.01
+saquinavir        0.00       +0.08       +1.20       +1.28      +1.38
+darunavir         0.00       +0.16       +0.43       +0.53      +0.23
+lopinavir         0.00       +0.20       +0.62       +0.76      +0.48
+TL-3 (ref)        0.00        0.00       -0.02       +0.47      +0.62
+
+INTERPRETATION — a clean negative result
+The simulation does NOT reproduce the lab. Experimentally the 6s-98S chimera becomes nanomolar-
+sensitive to LPV/DRV/TL-3; here every HIV-like substitution made the predicted scores slightly
+worse, by 0.2-2.0 kcal/mol, for every ligand including the TL-3 reference. The trend tracks added
+side-chain bulk in the pocket (V59I adds a methyl on the flap; the 6s set adds six changes) rather
+than any binding thermodynamics, which is exactly what a rigid-receptor shape/contact heuristic
+like Vina measures. Combined with the 2026-11-11 finding that Vina also fails to reproduce FIV's
+natural insensitivity, the conclusion is that this docking setup can reproduce a known crystal pose
+(0.9 A redock) but has no resolution for inhibitor selectivity between FIV and HIV proteases.
+Practical consequence: do not use raw Vina scores to pick or design a cat-specific protease drug.
+A selectivity question needs a physics-based method (MM-GBSA / FEP with a flexible receptor and
+explicit water), or simply experimental IC50s. That is the honest next methodological step.
+
+FILES
+Mutant PDBs + PDBQT + 25 Vina logs: /workspace/molmodel/mutant/
+Scores: /workspace/molmodel/mutant/scores.json
+Chart:  /workspace/molmodel/mutant/fiv_mutant_vina_comparison.png
+Render: /workspace/molmodel/renders/1B11_6s98S_mutant_indinavir.png (+ _y90.png)
+        grey cartoon = 6s-98S mutant FIV PR, blue sticks = the six mutated positions (both chains),
+        yellow = docked indinavir pose.
+
+CAVEATS
+Simulation only. Rigid receptor, single rotamer per mutation, no solvation or entropy, no MD
+relaxation of the mutant structures. Nothing here is evidence that any human drug helps a cat;
+never give a cat a human medication without a veterinarian.

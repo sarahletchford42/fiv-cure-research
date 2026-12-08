@@ -1,0 +1,37 @@
+tag	state	bb_rmsd_vs_own_start	triad_sc_rmsd_vs_own_start	d_118_154	d_66_118	d_66_154	Mg1_minO	Mg2_minO	Mg1_Mg2	triad_sc_rmsd_vs_holo	triad_sc_rmsd_vs_apo	bb_rmsd_vs_holo
+apo_mgfree_s1	md_final	0.207	0.522	6.295	3.016	2.953	1.905	1.897	4.255	1.413	0.522	0.532
+apo_mgfree_s1	quench	0.144	0.537	6.517	3.011	3.11	1.927	1.915	4.239	1.511	0.537	0.506
+apo_mgfree_s2	md_final	0.215	1.649	7.085	5.688	3.037	1.949	1.887	5.627	1.94	1.649	0.561
+apo_mgfree_s2	quench	0.139	1.672	7.088	5.76	3.023	1.964	1.929	5.681	2.058	1.672	0.54
+hivxtal_mgfree_s1	md_final	0.245	1.162	6.462	2.876	3.281	1.909	1.859	4.474	1.161	1.286	1.635
+hivxtal_mgfree_s1	quench	0.193	1.06	6.18	3.021	3.207	1.927	1.917	4.375	1.077	1.253	1.632
+hivxtal_mgfree_s2	md_final	0.29	0.994	6.347	3.016	3.145	1.847	1.913	4.408	1.047	1.312	1.636
+hivxtal_mgfree_s2	quench	0.258	0.964	6.196	3.057	3.109	1.926	1.922	4.402	0.997	1.139	1.642
+holo_mgfree_s1	md_final	0.458	1.675	8.113	3.167	4.144	1.934	2.077	7.647	1.675	1.228	0.458
+holo_mgfree_s1	quench	0.417	1.834	8.486	3.237	4.399	1.936	1.947	8.358	1.834	1.296	0.417
+holo_mgfree_s2	md_final	0.48	1.138	6.402	3.034	3.086	1.901	1.886	4.07	1.138	1.013	0.48
+holo_mgfree_s2	quench	0.448	1.167	6.465	3.021	3.157	1.927	1.915	4.243	1.167	0.968	0.448
+holo_mgfree_s3	md_final	0.488	1.301	6.066	2.903	3.264	1.97	1.863	4.303	1.301	1.021	0.488
+holo_mgfree_s3	quench	0.451	1.192	6.159	2.946	3.045	1.931	1.911	4.162	1.192	0.917	0.451
+holo_mglight_s1	md_final	0.449	1.084	6.708	2.749	2.862	1.941	1.952	4.33	1.084	1.027	0.449
+holo_mglight_s1	quench	0.404	1.183	6.577	3.054	3.263	1.923	1.913	4.215	1.183	1.012	0.404
+holo_mglight_s2	md_final	0.544	1.121	6.331	2.97	3.239	1.909	1.9	4.131	1.121	1.071	0.544
+holo_mglight_s2	quench	0.525	1.184	6.573	3.037	3.249	1.924	1.914	4.227	1.184	1.012	0.525
+holo_mgnone_s1	md_final	0.405	1.996	8.619	5.834	3.61	-	-	-	1.996	1.88	0.405
+holo_mgnone_s1	quench	0.366	1.94	7.58	5.64	3.978	-	-	-	1.94	1.863	0.366
+
+CHI DRIFT (deg, terminal carboxylate torsion treated as 180-degree degenerate)
+tag	state	dchi1_66_vs_holo	dchi1_66_vs_apo	dchi2_66_vs_holo	dchi2_66_vs_apo	dchi1_118_vs_holo	dchi1_118_vs_apo	dchi2_118_vs_holo	dchi2_118_vs_apo	dchi1_154_vs_holo	dchi1_154_vs_apo	dchi2_154_vs_holo	dchi2_154_vs_apo	dchi3_154_vs_holo	dchi3_154_vs_apo
+apo_mgfree_s1	quench	3.3	1.1	9.0	13.9	10.0	3.2	23.9	9.3	0.3	0.3	48.2	1.4	43.5	45.9
+apo_mgfree_s2	quench	0.2	4.2	9.1	14.0	139.0	132.2	44.8	11.6	2.2	1.6	52.3	5.5	51.0	53.4
+hivxtal_mgfree_s1	quench	4.9	0.5	4.4	9.3	10.4	3.6	38.4	5.2	5.6	6.2	71.0	24.2	39.1	36.7
+hivxtal_mgfree_s2	quench	7.0	2.6	0.1	5.0	9.8	3.0	36.8	3.6	0.1	0.7	72.4	25.6	60.2	57.8
+holo_mgfree_s1	quench	14.9	10.5	23.6	18.7	11.0	4.2	11.3	21.9	107.5	108.1	73.6	120.4	28.4	30.8
+holo_mgfree_s2	quench	6.1	1.7	1.0	5.9	14.8	8.0	16.1	17.1	8.2	8.8	53.5	6.7	11.6	14.0
+holo_mgfree_s3	quench	3.4	1.0	7.8	12.7	14.1	7.3	20.8	12.4	4.2	3.6	55.1	8.3	63.0	65.4
+holo_mglight_s1	quench	6.1	1.7	1.8	6.7	13.3	6.5	15.0	18.2	7.0	7.6	59.2	12.4	0.7	1.7
+holo_mglight_s2	quench	5.9	1.5	2.6	7.5	13.5	6.7	16.5	16.7	6.8	7.4	59.3	12.5	0.0	2.4
+holo_mgnone_s1	quench	4.3	0.1	0.8	5.7	136.7	129.9	41.0	7.8	5.2	5.8	65.6	18.8	76.7	74.3
+
+restrained HOLO start: d118_154=4.356 d66_118=2.760 d66_154=2.535 Mg-O 2.05/2.05 MgMg 3.741
+APO start:             d118_154=6.627 d66_118=3.369 d66_154=2.674 Mg-O 1.74/1.37 MgMg 3.741

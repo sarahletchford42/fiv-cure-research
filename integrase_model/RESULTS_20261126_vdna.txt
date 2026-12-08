@@ -1,0 +1,265 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-11-26
+RESTRAINT-RELEASE TEST **WITH THE VIRAL DNA END PRESENT**
+(the step that 2026-11-25 section 9 said had to come next)
+================================================================================
+EVERYTHING BELOW IS A COMPUTATIONAL PREDICTION / SIMULATION. It is not an
+experiment, not a measurement, and not veterinary advice. There is still no
+experimental FIV integrase structure of any kind. Never give a cat a human
+antiretroviral except under the care of a veterinarian.
+
+THE QUESTION (set in RESULTS_20261125_release.txt, section 9):
+  Yesterday's release test could not grade FIV because it had no positive
+  control: the REAL HIV-1 6PUW active site, stripped of viral DNA and inhibitor
+  and then released, opened just as far as the FIV model did (D118-E154 from
+  4.36 A to 6.18/6.20 A). The published explanation is that the IN active site
+  "is fully structured only upon engagement of the vDNA end in the context of
+  the intasome". So: put the viral DNA end back (and, second priority, the
+  inhibitor) and check FIRST that the real HIV-1 system now stays closed
+  (4.3-4.4 A). Only a control that stays closed makes a FIV number meaningful.
+
+THE ANSWER: NO - THE CONTROL STILL FAILS. A SECOND NEGATIVE.
+  With the viral DNA end present and restrained, the real HIV-1 intasome
+  catalytic site still opens from D118-E154 = 4.356 A to 5.91-6.46 A (3/3
+  seeds). Adding bictegravir on top of the DNA helps only marginally and does
+  not rescue it either: 5.40-6.03 A (3/3 seeds). The pre-registered gate
+  (<= 5.0 A mean over the last 10 ps AND <= 4.80 A quenched AND Mg-Mg 3.3-4.1 A)
+  FAILS for both control variants.
+  THEREFORE THE FIV LEG WAS NOT RUN TODAY. Running it would have produced a
+  number that cannot be interpreted, which is exactly the trap yesterday's
+  control exposed. The diagnosis below says what the missing ingredient almost
+  certainly is, and it is not the viral DNA.
+
+--------------------------------------------------------------------------------
+1. METHOD - EXACTLY WHAT WAS DONE
+--------------------------------------------------------------------------------
+Engine: OpenMM 8.6.1.dev-b399af4, CPU platform, 2 threads/run, 3 runs in
+  parallel per batch (micromamba env `omm`; PyMOL/Vina work still in env `mol`).
+  Support: PDBFixer 1.12.0, openmmforcefields 0.16.0, openff-toolkit 0.18.0,
+  RDKit 2026.9.2, PyMOL 3.1, matplotlib.
+Force field: AMBER ff14SB (amber14/protein.ff14SB.xml) + AMBER OL15 DNA
+  (amber14/DNA.OL15.xml) + ions from amber14/tip3p.xml (Mg2+ = standard 12-6
+  ion) + OBC2 implicit solvent (implicit/obc2.xml), soluteDielectric 1.0,
+  solventDielectric 78.5, CutoffNonPeriodic 1.2 nm, constraints HBonds, HMR to
+  2.0 amu, LangevinMiddleIntegrator 300 K, friction 1/ps, 4 fs.
+  Bictegravir (PDB ligand KLQ) parameterised with GAFF-2.11 / AM1-BCC through
+  openmmforcefields' GAFFTemplateGenerator, modelled with the metal-chelating
+  enol oxygen DEPROTONATED (net charge -1), built from the 6PUW crystal
+  coordinates with bond orders assigned from the RCSB component SMILES
+  (scripts/prep_klq_ligand.py -> data/vdna/KLQ_bictegravir.sdf).
+
+System (scripts/prep_vdna.py, all from the local 6PUW file downloaded earlier in
+  this project at /workspace/molmodel/integrase/data/6PUW.pdb):
+  * HIV-1 intasome CCD = 6PUW chain A residues 50-212, renumbered +2 so that FIV
+    IN-local numbering applies throughout. The triad 66/118/154 in this file IS
+    the crystal's D64/D116/E152.
+  * The viral DNA end: chains E and F, every nucleotide with any atom within
+    18 A of either Mg2+, extended to a contiguous stretch, whole residues ->
+    E16-E21 and F17-F21 (11 nt, 230 atoms). The 5'-most nucleotide of each chain
+    lost P/OP1/OP2 and PDBFixer capped it with HO5'.
+  * Both crystal Mg2+ from chain A.
+  * Hydrogens added by PDBFixer at pH 7.0 (triad carboxylates deprotonated).
+  * +bictegravir variant: the ligand added IN PROCESS from the SDF, so GAFF sees
+    real bond orders and formal charges. 2868 atoms without the ligand, 2917
+    with it.
+Restraints (the actual test, identical to 2026-11-25 plus the DNA):
+  * Protein backbone N,CA,C,O restrained k = 10 kcal/mol/A^2 (628 atoms), except
+    the grafted 140s loop resi 143-148, left free.
+  * DNA backbone P,OP1,OP2,O5',C5',C4',C3',O3' restrained k = 10 (82 atoms).
+  * ALL side chains free, including D66/D118/E154. Mg2+ free. Ligand free.
+  * minimise (tol 5 kJ/mol/nm, max 2000) -> 20 ps Langevin 300 K, metrics every
+    2 ps -> quench minimise. Seeds on integrator AND initial velocities.
+Runs (6 total, all completed; ~38 min wall clock for all six):
+  hivdna_s1/s2/s3   HIV-1 CCD + vDNA + 2 Mg                 seeds 1,2,3
+  hivbic_s1/s2/s3   HIV-1 CCD + vDNA + 2 Mg + bictegravir   seeds 1,2,3
+
+THE GATE, WRITTEN DOWN BEFORE ANY RUN FINISHED (scripts/analyze_vdna.py, and it
+  is the same criterion the 2026-11-25 note demanded - "stays closed (4.3-4.4 A)"):
+  a control variant PASSES only if EVERY seed satisfies
+    (i)   mean d(D118-E154) over the last 10 ps of MD  <= 5.00 A
+          (crystal 4.356 A + 0.65 A thermal allowance),
+    (ii)  quenched d(D118-E154)                        <= 4.80 A,
+    (iii) quenched Mg-Mg within 3.3-4.1 A (crystal 3.741 A), and both Mg
+          keeping a triad carboxylate O within 2.3 A.
+  Only a PASSING control makes a FIV number interpretable.
+
+--------------------------------------------------------------------------------
+2. RESULT - THE CONTROL (results/vdna/aggregate.json, aggregate_table.txt)
+--------------------------------------------------------------------------------
+Distances in A. "mean10" = mean over the last 10 ps of the 20 ps MD.
+
+  run          after-min  mean10  max    quench  Mg-Mg  Mg1-O  Mg2-O  Mg-lig
+  -----------  ---------  ------  -----  ------  -----  -----  -----  ------------
+  hivdna_s1      5.279     6.325  7.142   6.457  5.260  1.957  1.914   -      -
+  hivdna_s2      5.368     5.849  6.435   5.907  4.187  1.934  1.907   -      -
+  hivdna_s3      5.276     6.346  7.093   6.361  5.142  1.957  1.919   -      -
+  hivbic_s1      4.986     6.033  6.466   5.920  4.737  1.954  1.911  2.004  3.089
+  hivbic_s2      4.909     6.007  6.157   6.030  4.836  1.950  1.914  1.999  3.299
+  hivbic_s3      4.991     5.562  6.088   5.400  4.129  1.931  1.910  4.605  3.307
+  -----------------------------------------------------------------------------
+  6PUW start     4.356       -      -       -    3.741  2.047  2.050  1.907  1.770
+  (for scale: apo FIV OmegaFold model 6.627; yesterday's no-DNA HIV-1 control
+   quenched at 6.180 / 6.196)
+
+  GATE VERDICT:  hivdna  FAIL (3/3 seeds)      hivbic  FAIL (3/3 seeds)
+  Every seed misses all three criteria: mean10 5.56-6.35 (> 5.00), quench
+  5.40-6.46 (> 4.80), quenched Mg-Mg 4.13-5.26 (outside 3.3-4.1).
+
+READING THOSE NUMBERS:
+ (a) THE VIRAL DNA END DID NOT RESCUE THE SITE. No-DNA control yesterday:
+     6.180/6.196. With the DNA end: 5.907/6.361/6.457. That is the same place,
+     within seed noise. The one structural hypothesis yesterday's writeup
+     offered - "the geometry is held by the whole nucleoprotein complex, so put
+     the vDNA back" - is NOT supported by this test, at least not for the DNA
+     end alone at this level of theory.
+ (b) THE INHIBITOR HELPS, BUT NOWHERE NEAR ENOUGH. Bictegravir pulls the
+     after-minimisation value from 5.28 to 4.95 A (closer to the 4.356 A
+     crystal) and the quenched mean from 6.24 to 5.78 A, and it keeps the
+     Mg-Mg drift smaller (4.13-4.84 vs 4.19-5.26). Direction right, magnitude
+     far short of the gate.
+ (c) IT BREAKS BEFORE THE DYNAMICS EVEN START. Plain energy minimisation of the
+     crystal geometry - no heat, no sampling - already moves D118-E154 from
+     4.356 to 5.28 A (5.28/5.37/5.28 without ligand, 4.91-4.99 with it) and
+     Mg1-E154 from 4.30 to 5.50 A. A 0.9 A displacement at 0 K is a statement
+     about the potential energy surface, not about sampling. This is the single
+     most diagnostic number of the day.
+ (d) THE METALS STAY BOUND BUT STOP BRIDGING - same signature as yesterday.
+     Every Mg2+ keeps a short carboxylate contact (1.91-1.96 A quenched,
+     slightly shorter than the crystal 2.05 A, the known over-binding of 12-6
+     Mg parameters), while the shared/bridged arrangement decays: Mg-Mg 3.741 ->
+     4.13-5.26 A. With bictegravir, metal A keeps the ligand chelated
+     (Mg1-lig 2.00 A in s1/s2, crystal 1.91) but metal B loses it
+     (Mg2-lig 3.09-3.31 A, crystal 1.77); in s3 the roles swap (4.61 / 3.31).
+     So the INSTI ends up monodentate-ish to one metal instead of bridging both.
+ (e) THE RESTRAINTS DID HOLD - this is side-chain relaxation, not fold drift or
+     DNA drift (results/vdna/restraint_check.json, in-frame RMSD vs the run's
+     own starting structure, no superposition):
+       protein backbone N,CA,C,O : 0.144-0.258 A (652 atoms)
+       DNA restrained backbone   : 0.126-0.135 A (82 atoms)
+       DNA all heavy atoms       : 0.452-0.646 A
+       triad side chains         : 0.800-1.138 A   <- the whole effect
+ (f) THE DNA NEVER TOUCHED THE METALS, IN THE CRYSTAL EITHER. In the prepared
+     system the closest viral-DNA atom to either Mg2+ is 4.14 A (F21 DA C5'),
+     with the nearest oxygens at 4.57 A (F21 OP1) and 4.94 A (F20 O3'). That is
+     the crystal arrangement, not a prep artefact: in the bictegravir-bound
+     6PUW intasome the inhibitor has DISPLACED the processed 3'-end, so the
+     metal coordination sphere in that structure is completed by the drug and by
+     waters - not by the DNA. Which means the vDNA end could not possibly have
+     completed the metal shell here, and explains (a) exactly.
+
+--------------------------------------------------------------------------------
+3. DIAGNOSIS - WHAT IS ACTUALLY MISSING
+--------------------------------------------------------------------------------
+Combining (c), (d) and (f): the failure is not a missing macromolecular partner,
+it is the METAL COORDINATION MODEL. In the crystal each Mg2+ is octahedral,
+completed by ordered first-shell WATER molecules (and, for metal B, by the
+drug): 6PUW itself contains three waters within 2.2 A of a Mg2+ (A403 1.92 A,
+F101 2.04 A, A409 2.14 A), all of which were discarded by the prep used today.
+This box's protocol runs OBC2 implicit solvent with NO explicit waters and 12-6
+Lennard-Jones Mg2+ parameters, which cannot represent octahedral coordination or
+the water bridges, and which over-bind whichever carboxylate they already touch.
+With no water to complete the shell, each metal pulls its nearest carboxylate in
+(1.91-1.96 A, too short) and lets the shared bridge go - and E154, the residue
+that in the crystal is bridged to metal B through that shell, swings out. That is
+the 0 K minimisation signature in (c).
+Honest ranking of candidate explanations:
+  1. Missing explicit first-shell waters + 12-6 Mg2+ (strongly implicated by the
+     minimisation result and the too-short Mg-O distances). PRIMARY.
+  2. Single protomer: the intasome is a multimer; the partner subunit and the
+     target DNA are absent. Still plausible, not tested today.
+  3. Protonation states: triad modelled fully deprotonated at pH 7; a protonated
+     carboxylate would change the picture. Not tested.
+  4. 20 ps is short - but this direction is reproducible in 6/6 runs and starts
+     at 0 K, so run length is NOT the explanation.
+Note that 1 and 3 are cheap to test and 2 is expensive. That ordering is the
+reason for section 6.
+
+--------------------------------------------------------------------------------
+4. WHAT THIS DOES AND DOES NOT SAY ABOUT FIV
+--------------------------------------------------------------------------------
+It says NOTHING new about FIV, by construction - no FIV run was performed today.
+What it does is close off a wrong inference: after yesterday you could still have
+believed "FIV's triad opened because the vDNA was missing". Today the real HIV-1
+site, WITH the vDNA, still opens. So the restraint-release assay as built on this
+box cannot grade any integrase, feline or human, and no FIV claim should be based
+on it until a positive control passes the gate. The previously reported FIV
+numbers (docking scores, the holo rebuild, the pLDDT model) are unaffected; what
+remains unproven is whether FIV's own triad can hold a two-metal INSTI site.
+
+--------------------------------------------------------------------------------
+5. PROVENANCE
+--------------------------------------------------------------------------------
+No web pages were opened today. All structural input came from files downloaded
+on earlier days of this project:
+  * HIV-1 intasome (STC) with bictegravir, PDB 6PUW, local copy
+    /workspace/molmodel/integrase/data/6PUW.pdb (primary citation Passos et al.,
+    Science 2020;367:810-814). Chain A + chains E/F DNA + 2 Mg + ligand KLQ.
+  * Bictegravir crystal coordinates /workspace/molmodel/integrase/data/BIC_xtal.pdb
+    plus the RCSB chemical-component SMILES for KLQ (used for bond orders).
+  * The "active site is fully structured only upon engagement of the vDNA end"
+    statement and the metal A / metal B roles: Maertens, Engelman & Cherepanov,
+    Nat Rev Microbiol 2021;20:20-34, https://pmc.ncbi.nlm.nih.gov/articles/PMC8671357/
+    (read on 2026-11-25, not re-opened today).
+  * FIV IN boundaries from UniProt P16088 (established 2026-11-24, not re-opened).
+
+--------------------------------------------------------------------------------
+6. SUGGESTED NEXT STEP
+--------------------------------------------------------------------------------
+Before any further FIV release test, make the positive control pass - or prove it
+cannot on this hardware. In cost order:
+  1. CHEAPEST, DO FIRST: re-run hivdna/hivbic with explicit first-shell waters.
+     Keep the 6PUW waters within 3.0 A of either Mg2+ - there are exactly three
+     (A403 at 1.92 A, F101 at 2.04 A, A409 at 2.14 A), i.e. the crystal really
+     does complete the shells with water -
+     add TIP3P, and either stay implicit with those waters as part of the solute
+     or go to a small explicit box with PME. If D118-E154 then holds 4.3-4.6 A,
+     the gate passes and the FIV leg becomes meaningful the same day.
+  2. Also cheap: swap the 12-6 Mg2+ for a 12-6-4 / Li-Merz divalent set, or add
+     an explicit octahedral-coordination restraint as a control condition and
+     report it as such.
+  3. Only if 1 and 2 fail: build the two-protomer interface around the active
+     site from 6PUW rather than the single CCD, which is the expensive fix.
+  4. Keep the FIV leg's inputs ready - results/vdna/prep_fiv_dna.pdb (FIV CCD
+     model + the same vDNA end + both Mg) was built and parameterised today and
+     is waiting; the run command is one line, ~20 min of wall clock for 3 seeds
+     in parallel on this box.
+If after 1-3 no control passes, the honest conclusion is that this box cannot
+run this assay, and the project should pivot to assays that do not depend on
+holding a two-metal site in implicit solvent (e.g. conservation/sequence-based
+INSTI resistance-residue analysis, or docking with the metals held at crystal
+geometry and the result reported as template-dependent).
+
+--------------------------------------------------------------------------------
+7. OUTPUTS (absolute paths, each verified to exist)
+--------------------------------------------------------------------------------
+Figures:
+  /workspace/molmodel/renders/20261126_HIV1_vDNA_control_triad_opens.png
+      Three ray-traced PyMOL panels in one camera: 6PUW crystal start, released
+      with vDNA (hivdna_s1), released with vDNA + bictegravir (hivbic_s1), with
+      D118-E154 and Mg-Mg drawn in each.
+  /workspace/molmodel/renders/20261126_HIV1_vDNA_control_gate_chart.png
+      Six-panel matplotlib chart: D118-E154 vs time for all 6 runs with the gate
+      band drawn, per-run bars, Mg-Mg, Mg-carboxylate, Mg-bictegravir, and a
+      full gate/method/caveat panel.
+Data and models (/workspace/molmodel/integrase_model/):
+  results/vdna/hivdna_s1,s2,s3/ and results/vdna/hivbic_s1,s2,s3/
+      (min0.pdb, md_final.pdb, quench.pdb, traj_metrics.json, summary.json, md.log)
+  results/vdna/aggregate.json          gate definition + verdicts + per-run table
+  results/vdna/aggregate_table.txt
+  results/vdna/traj_all.json
+  results/vdna/restraint_check.json    in-frame RMSDs (restraints held)
+  results/vdna/panels.json, panel_{xtal,rel,relb}.png
+  results/vdna/prep_hiv_dna.pdb, prep_hiv_dna_bic.pdb, prep_hiv_nodna.pdb,
+  results/vdna/prep_fiv_dna.pdb        (FIV leg input, built, parameterised, NOT run)
+  data/vdna/hiv_dna_end.pdb, hiv_mg.pdb, klq.pdb, hiv_prot_renum.pdb,
+  data/vdna/KLQ_bictegravir.sdf, gaff_klq_cache.json, dna_endH_{hiv,fiv}.pdb
+Scripts (/workspace/molmodel/integrase_model/scripts/):
+  prep_vdna.py, prep_klq_ligand.py, prep_vdna_bic.py, run_vdna.py,
+  run_vdna_lig.py, analyze_vdna.py, diag_vdna.py, make_chart_vdna.py,
+  render_vdna.py, compose_vdna.py
+KNOWN ISSUE, recorded for audit: run_vdna.py --ligand-sdf fails
+  ("No template found for residue KLQ") when the ligand is read back from a PDB,
+  because the PDB round-trip loses bond orders and formal charges and GAFF
+  template matching then misses. scripts/run_vdna_lig.py fixes it by adding the
+  ligand to the topology in process from the SDF; the hivbic runs used that.
+================================================================================

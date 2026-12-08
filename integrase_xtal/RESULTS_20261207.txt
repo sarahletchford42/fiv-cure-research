@@ -1,0 +1,74 @@
+================================================================================
+FIV CURE DAILY STEP - 2026-12-07
+CONSENSUS CROSS-DOCK: HOW MUCH OF THE INSTI RANKING IS RECEPTOR NOISE?
+================================================================================
+Queued on Dec 4. Three receptor states had given three different drug orders, so
+today's job was to turn "the ranking means nothing" into a number.
+
+DESIGN (all simulation, no new experimental data)
+  4 ligands  : bictegravir, cabotegravir, dolutegravir, raltegravir
+  4 receptors: apo crystal 4PA1 (Nov 30), templated holo (Dec 1),
+               released MD replicas s1 and s2 (Dec 4) - all in the 6PUW context,
+               identical 24 A box centred 143.450 164.248 178.273
+  2 scoring functions: vina and vinardo
+  3 seeds (11 / 42 / 2718), exhaustiveness 16, 9 modes  =>  96 docking runs
+  scripts/consensus_crossdock.py, consensus_analysis.py, make_chart_consensus.py
+  results/consensus/{scores.json, ANALYSIS.txt, *.log, *.pdbqt}
+
+RESULT 1 - the sampling is essentially noiseless.
+  Mean seed-to-seed SD = 0.024 kcal/mol (vina) and 0.019 (vinardo). Vina is
+  converging; the instability we have been seeing is NOT a search artifact.
+
+RESULT 2 - receptor conformation, not chemistry, drives the vina ranking.
+  Two-way decomposition of the 16 receptor x drug means (vina):
+    receptor main effect 17%, drug main effect 17%, interaction 66%.
+  The interaction term - "which drug wins depends on which receptor" - is four
+  times either main effect. Receptor spread 0.55 kcal/mol, drug spread 0.56.
+  Under vinardo the drug term is bigger (44% drug / 31% receptor / 24% interaction),
+  but it picks a different winner.
+
+RESULT 3 - the rank orders genuinely contradict each other.
+  vina:    apo RAL>DTG>CAB>BIC | holo DTG>BIC>CAB>RAL | s1 and s2 BIC>CAB>DTG>RAL
+  vinardo: apo and holo RAL>BIC>DTG>CAB | s1 RAL>DTG>CAB>BIC | s2 RAL>DTG>BIC>CAB
+  Kendall tau, apo vs either released replica (vina) = -1.00 - a perfect reversal.
+  The two released MD replicas agree with each other perfectly (tau +1.00), so the
+  disagreement is between receptor STATES, not between runs.
+
+RESULT 4 - the two scoring functions disagree on the same receptor.
+  vina vs vinardo tau: apo +0.33, holo -0.33, released s1 -1.00, s2 -0.67.
+  On the released receptor the two functions rank the four drugs in exactly
+  opposite order. Vinardo likes raltegravir everywhere; vina almost never does.
+
+RESULT 5 - consensus over all 8 receptor x function combinations is flat.
+  mean rank (1 = best): raltegravir 2.12, bictegravir 2.38, dolutegravir 2.38,
+  cabotegravir 3.12. Every drug holds rank 1 somewhere and rank 3 or 4 somewhere.
+  Spread between best and worst mean rank is one rank unit over four drugs.
+
+CONCLUSION
+  Retract any drug preference from docking alone. Across 96 runs no INSTI is
+  reliably better than another against this FIV integrase CCD; the apparent winner
+  is a function of which receptor snapshot and which scoring function you pick.
+  What the whole arc DOES support is weaker and more durable: the FIV CCD builds a
+  two-metal site on its own coordinates after restraint release (Dec 3), and all
+  four INSTIs can chelate both magnesiums in it (Dec 4). Target engagement is
+  plausible; drug choice is not something docking can decide.
+  Deciding between these drugs needs wet-lab EC50s in feline cells - none are
+  published for DTG/BIC/CAB against FIV.
+
+LIMITATIONS (unchanged)
+  Rigid receptor, no metal coordination term in either scoring function, monomeric
+  CCD in an HIV-1 intasome scaffold, no viral DNA end, no partner protomer.
+  Nothing here is efficacy data. No cat should get a human antiretroviral except
+  on a veterinarian's call.
+
+FILES
+  results/consensus/ANALYSIS.txt (full tables)
+  /workspace/molmodel/renders/20261207_FIV_IN_consensus_crossdock.png
+
+NEXT STEP (tomorrow)
+  Switch arcs: write up a concrete, costed in-vitro proposal that would actually
+  settle this - INSTI dose-response in FIV-infected feline PBMC/CrFK-CD134 cells
+  with a p24/RT-activity readout - and identify which lab (CSU VandeWoude, UF
+  Yamamoto, UC Davis Murphy, Glasgow CVR) is best placed to run it and how a small
+  EveryCat-style grant could fund it.
+================================================================================

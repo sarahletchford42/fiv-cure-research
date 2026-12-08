@@ -1,0 +1,17 @@
+{
+ "apo": {
+  "panel": "results/release/panel_apo.png",
+  "title": "APO model (Nov 24)",
+  "d118_154_shortest": 6.627
+ },
+ "holo": {
+  "panel": "results/release/panel_holo.png",
+  "title": "RESTRAINED HOLO (Nov 25, am)",
+  "d118_154_shortest": 4.356
+ },
+ "rel": {
+  "panel": "results/release/panel_rel.png",
+  "title": "RELEASED (today, holo_mgfree_s2)",
+  "d118_154_shortest": 6.466
+ }
+}

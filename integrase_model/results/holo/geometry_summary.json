@@ -1,0 +1,187 @@
+{
+  "triad_carboxylate_min_dist_A": {
+    "columns": [
+      "D66-D118",
+      "D66-E154",
+      "D118-E154"
+    ],
+    "apo_Nov24_model": [
+      3.37,
+      2.67,
+      6.63
+    ],
+    "HOLO_today_refined": [
+      2.76,
+      2.53,
+      4.36
+    ],
+    "HIV1_6PUW_crystal_D64_D116_E152": [
+      2.76,
+      2.53,
+      4.36
+    ],
+    "PFV_3S3M_crystal_D128_D185_E221": [
+      3.04,
+      2.86,
+      4.4
+    ],
+    "note": "HOLO carboxylate O restrained to 6PUW holo template, so holo values match 6PUW BY CONSTRUCTION; this is a template-restrained rebuild, not an independent prediction of FIV metal geometry."
+  },
+  "Mg_carboxylate_coordination_A_per_ion": {
+    "D66": {
+      "apo_Nov24": [
+        1.74,
+        2.07
+      ],
+      "HOLO_today": [
+        2.05,
+        2.06
+      ],
+      "HIV_6PUW": [
+        2.05,
+        2.06
+      ]
+    },
+    "D118": {
+      "apo_Nov24": [
+        2.48,
+        5.9
+      ],
+      "HOLO_today": [
+        2.1,
+        4.78
+      ],
+      "HIV_6PUW": [
+        2.1,
+        4.78
+      ]
+    },
+    "E154": {
+      "apo_Nov24": [
+        1.37,
+        4.7
+      ],
+      "HOLO_today": [
+        2.05,
+        4.3
+      ],
+      "HIV_6PUW": [
+        4.3,
+        2.05
+      ]
+    },
+    "note": "apo had unphysically short 1.37 and 1.74 A contacts; HOLO minimum contact is 2.05 A (no contact <1.8 A)."
+  },
+  "rmsd_A": {
+    "refined_vs_apo_backbone_global": 0.51,
+    "refined_vs_apo_backbone_loop143_148": 2.56,
+    "refined_vs_apo_triad_sidechain": 0.91,
+    "refined_vs_6PUW_CCD_super": [
+      0.91,
+      "811 atoms"
+    ],
+    "refined_vs_6PUW_CCD_cealign": [
+      1.47,
+      "144 res"
+    ],
+    "refined_vs_3S3M_CCD_super": [
+      1.18,
+      "677 atoms"
+    ],
+    "refined_vs_3S3M_CCD_cealign": [
+      2.38,
+      "144 res"
+    ],
+    "apo_Nov24_vs_6PUW_super": 0.97,
+    "apo_Nov24_vs_3S3M_super": 1.23,
+    "note": "fold essentially unchanged by refinement; only triad side chains + 140s loop moved."
+  },
+  "cavity_clashes_lt_2.0A": 0,
+  "composite_interface_clashes_lt_2.0A": {
+    "HOLO": 31,
+    "apo_Nov24": 50
+  },
+  "docking_vina_top_pose_kcalmol": {
+    "DTG": {
+      "apo_Nov24_e32": -9.74,
+      "HOLO_e32": -10.06,
+      "HOLO_e16": -10.11
+    },
+    "BIC": {
+      "apo_Nov24_e32": -10.13,
+      "HOLO_e32": -11.14,
+      "HOLO_e16": -11.14
+    },
+    "CAB": {
+      "apo_Nov24_e32": -9.74,
+      "HOLO_e32": -10.53,
+      "HOLO_e16": -10.53
+    },
+    "RAL": {
+      "apo_Nov24_e32": -8.89,
+      "HOLO_e32": -10.61,
+      "HOLO_e16": -10.61
+    },
+    "ranking_HOLO": "BIC(-11.14) > RAL(-10.61) > CAB(-10.53) > DTG(-10.06)",
+    "ranking_apo_Nov24": "BIC(-10.13) > DTG=CAB(-9.74) > RAL(-8.89)"
+  },
+  "Mg_chelation_top_pose": {
+    "DTG": {
+      "HOLO": [
+        2.46,
+        2.54
+      ],
+      "both_<2.6": true,
+      "apo_Nov24": [
+        5.23,
+        5.87
+      ],
+      "apo_both": false
+    },
+    "BIC": {
+      "HOLO": [
+        2.35,
+        2.43
+      ],
+      "both_<2.6": true,
+      "apo_Nov24": [
+        4.61,
+        5.01
+      ],
+      "apo_both": false
+    },
+    "RAL": {
+      "HOLO": [
+        2.2,
+        2.56
+      ],
+      "both_<2.6": true,
+      "apo_Nov24": [
+        4.06,
+        4.33
+      ],
+      "apo_both": false
+    },
+    "CAB": {
+      "HOLO": [
+        2.4,
+        2.46
+      ],
+      "both_<2.6": true,
+      "apo_Nov24": [
+        4.61,
+        4.91
+      ],
+      "apo_both": false
+    }
+  },
+  "positive_control_DTG_into_3S3M": {
+    "score": -11.4,
+    "rmsd_to_crystal_obrms_A": 1.33,
+    "Mg_closest_approach_A": [
+      2.2,
+      2.26
+    ],
+    "verdict": "PASS - protocol reproduces two-metal chelation in a genuine holo crystal."
+  }
+}

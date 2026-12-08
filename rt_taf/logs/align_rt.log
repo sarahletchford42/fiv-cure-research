@@ -1,0 +1,15 @@
+global identity 254/530 aligned cols = 47.9% ; score 1201
+HIV M41   -> FIV L43   differs   M41 (AZT TAM)
+HIV K65   -> FIV K67   IDENTICAL  dNTP phosphate binding (K65R = TFV resistance)
+HIV K70   -> FIV K71   IDENTICAL  K70 (TAM/AZT resistance)
+HIV R72   -> FIV R73   IDENTICAL  R72 dNTP binding
+HIV D110  -> FIV D111   IDENTICAL  D110 catalytic
+HIV D113  -> FIV D114   IDENTICAL  D113 (near 3'-OH/TFV)
+HIV Y115  -> FIV Y116   IDENTICAL  Y115 dNTP sugar gate
+HIV Q151  -> FIV Q152   IDENTICAL  Q151 dNTP sugar/base
+HIV Y183  -> FIV Y184   IDENTICAL  Y183 YMDD
+HIV M184  -> FIV M185   IDENTICAL  M184 YMDD (3TC resistance)
+HIV D185  -> FIV D186   IDENTICAL  D185 catalytic
+HIV D186  -> FIV D187   IDENTICAL  D186 catalytic
+HIV T215  -> FIV E216   differs   T215 (AZT TAM)
+HIV K219  -> FIV D220   differs   K219 (AZT TAM)

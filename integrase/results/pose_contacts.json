@@ -1,0 +1,245 @@
+{
+  "PFV_3S3M|dolutegravir": {
+    "mg_min_dists": [
+      2.2,
+      2.26
+    ],
+    "n_contacts": 11,
+    "contacts": [
+      "A/ARG329",
+      "A/ASP128",
+      "A/ASP185",
+      "A/GLN215",
+      "A/GLU221",
+      "A/PRO214",
+      "A/TYR129",
+      "A/TYR212",
+      "C/DG4",
+      "D/DA17",
+      "D/DC16"
+    ]
+  },
+  "PFV_3S3M|raltegravir": {
+    "mg_min_dists": [
+      2.13,
+      2.57
+    ],
+    "n_contacts": 16,
+    "contacts": [
+      "A/ARG329",
+      "A/ASP128",
+      "A/ASP185",
+      "A/GLN186",
+      "A/GLN215",
+      "A/GLU221",
+      "A/HIS213",
+      "A/PRO211",
+      "A/PRO214",
+      "A/SER209",
+      "A/THR210",
+      "A/TYR129",
+      "A/TYR212",
+      "C/DG4",
+      "D/DA17",
+      "D/DC16"
+    ]
+  },
+  "PFV_3S3M|cabotegravir": {
+    "mg_min_dists": [
+      2.21,
+      2.41
+    ],
+    "n_contacts": 12,
+    "contacts": [
+      "A/ARG329",
+      "A/ASP128",
+      "A/ASP185",
+      "A/GLN186",
+      "A/GLN215",
+      "A/GLU221",
+      "A/GLY187",
+      "A/PRO214",
+      "A/TYR212",
+      "C/DG4",
+      "D/DA17",
+      "D/DC16"
+    ]
+  },
+  "PFV_3S3M|bictegravir": {
+    "mg_min_dists": [
+      2.3,
+      2.54
+    ],
+    "n_contacts": 13,
+    "contacts": [
+      "A/ARG329",
+      "A/ASP128",
+      "A/ASP185",
+      "A/GLN186",
+      "A/GLN215",
+      "A/GLU221",
+      "A/GLY187",
+      "A/PRO214",
+      "A/TYR129",
+      "A/TYR212",
+      "C/DG4",
+      "D/DA17",
+      "D/DC16"
+    ]
+  },
+  "HIV1_6PUW|dolutegravir": {
+    "mg_min_dists": [
+      1.95,
+      2.19
+    ],
+    "n_contacts": 12,
+    "contacts": [
+      "A/ASN117",
+      "A/ASP116",
+      "A/ASP64",
+      "A/CYS65",
+      "A/GLN146",
+      "A/GLU152",
+      "A/GLY118",
+      "A/PRO145",
+      "A/TYR143",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "HIV1_6PUW|raltegravir": {
+    "mg_min_dists": [
+      3.06,
+      3.32
+    ],
+    "n_contacts": 12,
+    "contacts": [
+      "A/ASN117",
+      "A/ASN144",
+      "A/ASP116",
+      "A/GLN146",
+      "A/GLU152",
+      "A/ILE141",
+      "A/PRO142",
+      "A/PRO145",
+      "A/TYR143",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "HIV1_6PUW|cabotegravir": {
+    "mg_min_dists": [
+      2.27,
+      2.44
+    ],
+    "n_contacts": 9,
+    "contacts": [
+      "A/ASP116",
+      "A/ASP64",
+      "A/GLN146",
+      "A/GLU152",
+      "A/PRO145",
+      "A/TYR143",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "HIV1_6PUW|bictegravir": {
+    "mg_min_dists": [
+      4.17,
+      4.26
+    ],
+    "n_contacts": 9,
+    "contacts": [
+      "A/ASP116",
+      "A/GLN146",
+      "A/GLU152",
+      "A/GLY118",
+      "A/PRO145",
+      "A/TYR143",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model|dolutegravir": {
+    "mg_min_dists": [
+      2.18,
+      2.3
+    ],
+    "n_contacts": 10,
+    "contacts": [
+      "A/ASN117",
+      "A/ASP116",
+      "A/ASP64",
+      "A/GLN146",
+      "A/GLU152",
+      "A/GLY143",
+      "A/PRO145",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model|raltegravir": {
+    "mg_min_dists": [
+      2.34,
+      3.37
+    ],
+    "n_contacts": 11,
+    "contacts": [
+      "A/ASP116",
+      "A/GLN146",
+      "A/GLN148",
+      "A/GLU152",
+      "A/GLY118",
+      "A/GLY143",
+      "A/PRO119",
+      "A/PRO145",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model|cabotegravir": {
+    "mg_min_dists": [
+      2.16,
+      2.41
+    ],
+    "n_contacts": 10,
+    "contacts": [
+      "A/ASN117",
+      "A/ASP116",
+      "A/GLN146",
+      "A/GLU152",
+      "A/GLY118",
+      "A/GLY143",
+      "A/PRO145",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  },
+  "FIV_model|bictegravir": {
+    "mg_min_dists": [
+      2.38,
+      2.45
+    ],
+    "n_contacts": 10,
+    "contacts": [
+      "A/ASN117",
+      "A/ASP116",
+      "A/ASP64",
+      "A/GLN146",
+      "A/GLU152",
+      "A/GLY118",
+      "A/PRO145",
+      "E/DG18",
+      "F/DA21",
+      "F/DC20"
+    ]
+  }
+}

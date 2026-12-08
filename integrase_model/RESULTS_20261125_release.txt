@@ -1,0 +1,315 @@
+================================================================================
+FIV CURE PROJECT - DAY 2026-11-25 (SECOND STEP OF THE DAY, run early at the
+user's request: "Can you just go ahead and see today? I'm curious")
+RESTRAINT-RELEASE TEST OF THE HOLO FIV INTEGRASE CATALYTIC-CORE (CCD) MODEL
+================================================================================
+EVERYTHING BELOW IS A COMPUTATIONAL PREDICTION / SIMULATION. It is not an
+experiment, not a measurement, and not veterinary advice. There is still no
+experimental FIV integrase structure of any kind. Never give a cat a human
+antiretroviral except under the care of a veterinarian.
+
+THE QUESTION (set yesterday evening in RESULTS_20261125.txt, section 8):
+  This morning's model reached holo (metal-bound) geometry only because the
+  catalytic carboxylate oxygens were RESTRAINED to the HIV-1 6PUW template.
+  Do FIV's OWN catalytic residues (D66, D118, E154) hold that geometry once the
+  template restraints are removed?
+
+THE ANSWER: NO - and the control says that is not a fact about FIV.
+  Released, the FIV triad opens from D118-E154 = 4.36 A back to 6.16-8.49 A
+  (10/10 runs, every restraint condition, reproducible across 3 seeds), i.e. to
+  at or past the apo value of 6.63 A, and the released side chains end up closer
+  to the APO rotamers than to the holo ones.
+  BUT the same protocol applied to the REAL HIV-1 crystal active site (6PUW
+  chain A + its own two Mg2+) opens just as far (6.18 / 6.20 A). So the collapse
+  is a property of an isolated intasome active site stripped of viral DNA and
+  inhibitor - not evidence that FIV's triad is defective. This test, as designed,
+  cannot distinguish FIV from HIV-1; that is the honest result, and the reason
+  the control was run.
+
+--------------------------------------------------------------------------------
+1. METHOD - EXACTLY WHAT WAS DONE
+--------------------------------------------------------------------------------
+Engine: OpenMM 8.6.1.dev-b399af4 (conda-forge), CPU platform, 1 thread/run.
+  NOTE: this is NEW on the box. The morning step said "no OpenMM available", so
+  OpenMM + PDBFixer were installed today into a SEPARATE micromamba env `omm`
+  (python 3.11). The `mol` env (PyMOL 3.1, AutoDock Vina 1.2.7, RDKit, Meeko,
+  Open Babel, Biopython) was deliberately left untouched and still does all the
+  PyMOL/Vina work. Activate with: source /workspace/molmodel/env.sh
+  MD/minimisation runs:   micromamba run -n omm python scripts/run_release.py ...
+
+Force field: AMBER ff14SB (amber14/protein.ff14SB.xml) + monovalent/divalent ion
+  parameters from amber14/tip3p.xml (Mg2+ as the standard 12-6 ion) + OBC2
+  implicit solvent (implicit/obc2.xml), soluteDielectric 1.0, solventDielectric
+  78.5, nonbondedMethod CutoffNonPeriodic, cutoff 1.2 nm, constraints HBonds,
+  hydrogen mass repartitioning to 2.0 amu, LangevinMiddleIntegrator 300 K,
+  friction 1/ps, timestep 4 fs.
+  (An initial attempt with the more accurate GBn2 solvent and no cutoff was
+  abandoned on benchmarking: ~0.02 ns/hour on this CPU box. Reported here
+  because it changes the accuracy of the result, not just the speed.)
+
+Structure prep (scripts/prep_release.py, scripts/prep_hiv_control.py): PDBFixer 1.12
+  (conda-forge, same env) - no missing residues built, nonstandard
+  residues replaced, missing heavy atoms added, hydrogens added at pH 7.0 (so
+  the triad carboxylates are deprotonated), then the two Mg2+ appended as a
+  HETATM pair. Residue numbering kept (FIV IN-local 56-206).
+
+Restraints (the actual experiment):
+  * Protein backbone N, CA, C, O: harmonic positional restraint, k = 10
+    kcal/mol/A^2, EXCEPT the grafted 140s loop (resi 143-148), which was left
+    completely free. 580 restrained atoms (FIV), 628 (HIV-1 control).
+  * ALL side chains free, including the D66/D118/E154 carboxylates. THIS IS THE
+    RELEASE: this morning those oxygens were pinned to the 6PUW template.
+  * Mg2+ in three conditions: (a) FREE, (b) LIGHT restraint k = 1 kcal/mol/A^2
+    to the 6PUW metal position, (c) ABSENT (metals deleted).
+Per run: energy minimise (tolerance 5 kJ/mol/nm, max 2000 iterations) -> 20 ps
+  Langevin MD at 300 K, frame metrics every 2 ps -> quench minimise (same
+  settings). Seeds set on BOTH the integrator and the initial velocities.
+
+HONEST NOTE ON THE MD LENGTH: the runs were first launched at 80 ps each and
+  were killed at 16 ps for wall-clock reasons (this box does ~0.2-0.3 ps/min per
+  run with 10 runs in parallel; 80 ps x 10 would have taken ~2.5 more hours).
+  They were relaunched at 20 ps with the SAME seeds, which reproduced the first
+  attempt's trajectories exactly (e.g. holo_mgfree_s1 at 6 ps: d(D118-E154) =
+  8.567 A in both attempts). The killed 80 ps partial output is kept for audit at
+  results/release_80ps_partial/. 20 ps is SHORT - see caveats, section 6.
+
+Runs (10 total, all completed):
+  holo_mgfree_s1/s2/s3     holo start, Mg free            seeds 1,2,3
+  holo_mglight_s1/s2       holo start, light Mg restraint seeds 1,2
+  holo_mgnone_s1           holo start, no Mg              seed 1
+  apo_mgfree_s1/s2         apo  start, Mg free            seeds 1,2  (control)
+  hivxtal_mgfree_s1/s2     REAL HIV-1 6PUW CCD, Mg free   seeds 1,2  (control)
+
+The HIV-1 control (scripts/prep_hiv_control.py): 6PUW chain A residues 50-212
+  plus its own two Mg2+, renumbered +2 so FIV numbering applies (the FIV
+  IN-local = HIV-1 6PUW resi + 2 correspondence was established in this morning's
+  step), prepped and run identically. Its triad D66/D118/E154 in this numbering
+  IS the crystal's D64/D116/E152.
+
+--------------------------------------------------------------------------------
+2. REFERENCE GEOMETRY (results/release/reference_geometry.json)
+--------------------------------------------------------------------------------
+Carboxylate-carboxylate minimum distances (A) and Mg2+-carboxylate contacts:
+
+                                        D66-D118  D66-E154  D118-E154  Mg-O (per ion)
+  restrained HOLO (this morning, start)   2.760     2.535     4.356     2.05 / 2.05
+  APO OmegaFold model (2026-11-24)        3.369     2.674     6.627     1.74 / 1.37
+  HIV-1 6PUW crystal (D64/D116/E152)      2.760     2.535     4.356     2.05 / 2.05
+  PFV  3S3M crystal (D128/D185/E221)      3.043     2.861     4.404     1.87 / 1.95
+  Mg-Mg distance: 3.741 A in BOTH crystals (independently computed from the two
+  files; the agreement to 0.001 A is a real coincidence, verified by hand).
+  The holo row equals the 6PUW row BY CONSTRUCTION - that is this morning's
+  restrained rebuild, and is exactly what today's test was built to probe.
+
+--------------------------------------------------------------------------------
+3. RESULT - TRIAD GEOMETRY AFTER RELEASE (results/release/aggregate.json,
+   results/release/aggregate_table.txt, per-run results/release/*/summary.json)
+--------------------------------------------------------------------------------
+Quenched (final) state of each run. Distances in A.
+
+  run                 D118-E154  D66-D118  D66-E154  Mg1-O  Mg2-O  Mg-Mg
+  ------------------- ---------  --------  --------  -----  -----  -----
+  holo_mgfree_s1        8.486      3.237     4.399    1.936  1.947  8.358
+  holo_mgfree_s2        6.465      3.021     3.157    1.927  1.915  4.243
+  holo_mgfree_s3        6.159      2.946     3.045    1.931  1.911  4.162
+  holo_mglight_s1       6.577      3.054     3.263    1.923  1.913  4.215
+  holo_mglight_s2       6.573      3.037     3.249    1.924  1.914  4.227
+  holo_mgnone_s1        7.580      5.640     3.978     -      -      -
+  apo_mgfree_s1         6.517      3.011     3.110    1.927  1.915  4.239
+  apo_mgfree_s2         7.088      5.760     3.023    1.964  1.929  5.681
+  hivxtal_mgfree_s1     6.180      3.021     3.207    1.927  1.917  4.375
+  hivxtal_mgfree_s2     6.196      3.057     3.109    1.926  1.922  4.402
+  (starting values: holo 4.356 / 2.760 / 2.535, 2.05 / 2.05, 3.741)
+
+READING THOSE NUMBERS:
+ (a) D118-E154 opens in 10/10 runs. From the holo start (4.36 A) the three
+     Mg-free FIV seeds land at 6.16 / 6.47 / 8.49 A - at or beyond the apo value
+     (6.63 A). Light Mg restraints do not prevent it (6.58 / 6.57). Removing the
+     metals makes it worse (7.58, and D66-D118 also breaks open to 5.64).
+     Reproducible: the direction is identical in every run; the spread (6.2-8.5)
+     is the seed-to-seed noise.
+ (b) THE METALS STAY BOUND, but to fewer ligands. Every Mg2+ keeps a short
+     carboxylate contact (1.85-2.08 A throughout; quenched 1.91-1.96 A, slightly
+     SHORTER than the crystal 2.05 A, which is a known over-binding tendency of
+     12-6 Mg parameters). What is lost is the shared, bridged arrangement: the
+     Mg-Mg distance drifts from 3.74 A to 4.16-4.40 A in most runs, and in
+     holo_mgfree_s1 one metal escapes entirely (8.36 A).
+ (c) ROTAMERS SPRING BACK TOWARD APO. Triad side-chain RMSD of the quenched
+     structures (direct, same frame, no superposition):
+                           vs restrained HOLO   vs APO model
+       holo_mgfree_s1           1.834              1.296
+       holo_mgfree_s2           1.167              0.968
+       holo_mgfree_s3           1.192              0.917
+       holo_mglight_s1/s2       1.183 / 1.184      1.012 / 1.012
+       holo_mgnone_s1           1.940              1.863
+     In every holo run the released triad finishes CLOSER to the apo rotamers
+     than to the holo ones. Chi-angle detail (terminal carboxylate torsion
+     treated as 180-degree degenerate, since OD1/OD2 and OE1/OE2 are equivalent):
+       E154 chi2 moves 53-59 deg away from holo but only 7-12 deg from apo in the
+         four well-behaved FIV runs; 73.6 deg in holo_mgfree_s1.
+       E154 chi1 flips 107.5 deg in holo_mgfree_s1 (the run that lost a metal).
+       D118 chi1 flips ~137 deg in holo_mgnone_s1 and in apo_mgfree_s2.
+       D66 is the stable one: chi1 moves 3-15 deg, chi2 1-24 deg.
+ (d) THE FOLD DID NOT MOVE (by design - the backbone was restrained). Backbone
+     N,CA,C,O RMSD of each quenched structure vs its own starting structure:
+     FIV holo runs 0.366-0.525 A, FIV apo runs 0.139-0.144, HIV-1 control
+     0.193-0.258. The largest per-residue backbone motion in the HIV control
+     (1.54 A at residue 145) sits in the deliberately-freed 140s loop; nothing
+     outside that loop moved more than 0.49 A. So what is reported above is
+     side-chain and loop relaxation, not fold drift.
+
+--------------------------------------------------------------------------------
+4. THE CONTROL THAT DECIDES THE INTERPRETATION
+--------------------------------------------------------------------------------
+The real HIV-1 intasome crystal active site, run identically (protein + its own
+two Mg2+, no viral DNA, no inhibitor), opens from 4.356 A to 6.180 / 6.196 A -
+indistinguishable from what FIV's model does, and its own triad side chains move
+0.96-1.06 A with the SAME E154 chi2 drift (71-72 deg).
+
+So the correct conclusion is NOT "FIV integrase cannot support two-metal
+inhibitor binding". It is: "an isolated integrase catalytic core - FIV model or
+real HIV-1 crystal - does not hold the two-metal geometry on its own in this
+force field, because the geometry is held by the whole nucleoprotein complex."
+That is consistent with the published mechanism: the integrase active site
+"is fully structured only upon engagement of the vDNA end in the context of the
+intasome", and the metal B site in particular is completed by the viral DNA
+3'-end (Maertens, Engelman & Cherepanov, Nat Rev Microbiol 2021;20:20-34,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8671357/ - opened today).
+Practical consequence: the restraint-release test as designed cannot grade FIV,
+because it has no positive control that stays closed. Any future version must
+keep the viral DNA end (and ideally the inhibitor) in the system.
+
+--------------------------------------------------------------------------------
+5. RE-DOCKING INTO THE RELEASED POCKET
+   (results/release/dock_holo_mgfree_s2_e32/, pose_contacts_holo_mgfree_s2.json)
+--------------------------------------------------------------------------------
+Because the released geometry IS materially different, the four INSTIs were
+re-docked with settings identical to this morning and to 2026-11-24: AutoDock
+Vina 1.2.7, same 24 A box (center 143.450 / 164.248 / 178.273,
+results/box_fiv_model.txt), exhaustiveness 32, num_modes 9, seed 42, same ligand
+PDBQT files, receptor built by the same recipe (scripts/build_composite_release.py:
+released FIV CCD substituted for HIV-1 chain A resi 50-212 inside the intact
+6PUW intasome, viral DNA chains E/F and partner protomers B/C/D retained, the
+crystal bictegravir removed) - except that the two Mg2+ are the RELEASED ones
+(they moved), not 6PUW's. Composite: 5294 atoms, 36 interface contacts < 2.0 A
+(apo model was 50, restrained holo 31), none in the drug cavity.
+Representative run: holo_mgfree_s2, the median of the three Mg-free seeds.
+
+  Drug          apo (11-24)  restrained holo (11-25 am)  RELEASED (today)
+  dolutegravir     -9.74            -10.06                  -9.31
+  bictegravir     -10.13            -11.14                  -9.70
+  raltegravir      -8.89            -10.61                  -8.94
+  cabotegravir     -9.74            -10.53                  -9.55
+  (kcal/mol, top pose. Vina has NO metal-coordination term - these are rank
+  hints at best, and all four sit inside Vina's ~1.5 kcal/mol error.)
+
+Two-metal chelation in the TOP pose (both Mg under 2.6 A):
+  dolutegravir  2.22 / 2.26 A  YES   (plus pose 4: 2.21 / 2.35)
+  bictegravir   2.80 / 4.65 A  no    (1 of 9 poses chelates: pose 4, 2.42/2.48)
+  raltegravir   2.28 / 3.13 A  no    (1 of 9 poses)
+  cabotegravir  3.84 / 4.63 A  no    (1 of 9 poses)
+This morning, with the restrained holo pocket, all four chelated both metals in
+their top pose (2.20-2.56 A). After release only dolutegravir does. Taken at
+face value that favours dolutegravir - the same drug the Colorado State cat trial
+found to be the only one of three to maintain blood levels in cats - but it rests
+on ONE relaxed snapshot and a scoring function with no metal physics, so it is a
+hypothesis to test, not a finding. The gain this morning was mostly installed
+geometry; the loss today is mostly the metals moving apart.
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS (read before quoting any number above)
+--------------------------------------------------------------------------------
+  1. No experimental FIV integrase structure exists. Everything here is a model
+     of a model.
+  2. 20 ps x 10 runs is short. This measures a fast local relaxation, not a free
+     energy: it shows the holo arrangement is not a deep local minimum for the
+     isolated core, not how much it costs. The first 80 ps attempt was killed
+     for time (reported above, partial data retained).
+  3. No viral DNA, no inhibitor, no explicit water. The HIV-1 control shows this
+     is the dominant problem, not a footnote: the thing that holds the metal
+     site together was left out of both systems.
+  4. Implicit solvent (OBC2) with a 1.2 nm cutoff, chosen for speed over the
+     better GBn2/no-cutoff setup, which was ~10x too slow here. Metal sites are
+     the known weak point of these force fields; the 12-6 Mg2+ model has no
+     charge transfer or polarisation and here binds carboxylate slightly too
+     tightly (1.91-1.96 A vs 2.05 A in the crystals).
+  5. The backbone was restrained, so only side-chain and 140s-loop relaxation was
+     tested. A fully free backbone might do something different.
+  6. Docking is a single relaxed snapshot inside a CHIMERA receptor (FIV CCD
+     inside the HIV-1 6PUW intasome with HIV-1 DNA and partner protomers), and
+     Vina has no metal term.
+  7. Nothing here is efficacy data. No INSTI EC50 against FIV has been published
+     for dolutegravir, bictegravir or cabotegravir. Nothing here justifies giving
+     a cat any human antiretroviral; that is a veterinarian's decision.
+
+--------------------------------------------------------------------------------
+7. SOURCES ACTUALLY OPENED FOR THIS STEP
+--------------------------------------------------------------------------------
+  * HIV-1 cleaved synaptic complex intasome with Mg2+ and bictegravir, PDB 6PUW,
+    2.90 A cryo-EM - https://www.rcsb.org/structure/6PUW (page opened today);
+    primary citation Passos et al., Science 2020;367:810-814,
+    https://doi.org/10.1126/science.aay8015
+    Local file (downloaded on an earlier day): https://files.rcsb.org/download/6PUW.pdb
+  * Maertens, Engelman & Cherepanov, "Structure and function of retroviral
+    integrase", Nat Rev Microbiol 2021;20:20-34 -
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC8671357/ (opened today) - source for
+    "the active site of retroviral IN is fully structured only upon engagement of
+    the vDNA end in the context of the intasome" and for the metal A / metal B
+    roles.
+  * PFV intasome with Mg2+ and dolutegravir, PDB 3S3M - local file downloaded on
+    an earlier day from https://files.rcsb.org/download/3S3M.pdb; its geometry was
+    re-measured today from that file. The RCSB page was NOT re-opened today.
+  * UniProt P16088 (FIV Petaluma Pol) - used for the integrase boundaries
+    (844-1124; catalytic core 899-1049) established on 2026-11-24,
+    https://www.uniprot.org/uniprotkb/P16088 - not re-opened today.
+  * Colorado State feline cART trial (dolutegravir / tenofovir / emtricitabine in
+    FIV cats), https://www.mdpi.com/1999-4915/15/4/822 - cited from the 2026-11-22
+    step, not re-opened today.
+  Software: OpenMM 8.6.1 (https://openmm.org), PDBFixer 1.12, AutoDock Vina 1.2.7
+  (https://github.com/ccsb-scripps/AutoDock-Vina), PyMOL 3.1, Open Babel.
+
+--------------------------------------------------------------------------------
+8. OUTPUTS (absolute paths, each verified to exist)
+--------------------------------------------------------------------------------
+Figures:
+  /workspace/molmodel/renders/20261125_FIV_IN_CCD_apo_vs_holo_vs_released_triad.png
+      Three ray-traced panels in one camera: apo, restrained holo, released
+      triad + both Mg2+, with the D118-E154 distance drawn in each.
+  /workspace/molmodel/renders/20261125_FIV_IN_CCD_release_test_triad_drift.png
+      Six-panel chart: D118-E154 vs time for all 10 runs, final state per run,
+      Mg-Mg distance vs time, Mg-O coordination, re-docking comparison, and a
+      full method/caveat panel.
+Models and data:
+  /workspace/molmodel/integrase_model/results/release/              (10 run dirs:
+      min0.pdb, md_final.pdb, quench.pdb, traj_metrics.json, summary.json, md.log)
+  /workspace/molmodel/integrase_model/results/release/aggregate.json
+  /workspace/molmodel/integrase_model/results/release/aggregate_table.txt
+  /workspace/molmodel/integrase_model/results/release/reference_geometry.json
+  /workspace/molmodel/integrase_model/results/release/prep_{holo_mg,holo_nomg,apo_mg,hiv_mg}.pdb
+  /workspace/molmodel/integrase_model/results/release/dock_holo_mgfree_s2_e32/*.{pdbqt,log}
+  /workspace/molmodel/integrase_model/results/release/pose_contacts_holo_mgfree_s2.json
+  /workspace/molmodel/integrase_model/data/release/FIV_CCD_holo_mgfree_s2_in_6PUW_context.pdb
+  /workspace/molmodel/integrase_model/data/release/receptor_composite_holo_mgfree_s2.pdbqt
+  /workspace/molmodel/integrase_model/results/release_80ps_partial/   (killed attempt)
+Scripts (/workspace/molmodel/integrase_model/scripts/):
+  prep_release.py, prep_hiv_control.py, run_release.py, ref_metrics_release.py,
+  analyze_release.py, build_composite_release.py, dock_release.sh,
+  pose_analysis_release.py, make_chart_release.py, render_release.py,
+  compose_release.py
+
+--------------------------------------------------------------------------------
+9. SUGGESTED NEXT STEP
+--------------------------------------------------------------------------------
+Re-run this exact release test with the viral DNA end included, because today's
+control proved the test has no valid positive control without it. Concretely:
+take the 6PUW intasome, keep chain A (FIV CCD substituted) plus viral DNA chains
+E/F and both Mg2+, parameterise the DNA with amber14/DNA.OL15.xml, restrain the
+DNA and the protein backbone, free the triad side chains exactly as today, and
+check first that the REAL HIV-1 system now stays closed (4.3-4.4 A). Only if the
+HIV-1 system holds is the FIV number interpretable; then the same run on the FIV
+model becomes the first genuinely non-templated statement about whether FIV's own
+active site can hold a two-metal INSTI site. Second priority, cheap: repeat with
+the inhibitor present, since INSTIs themselves complete the metal coordination.
+If the DNA parameterisation fails on this box, say so and fall back to reporting
+today's negative result as bounded by its missing context.
+================================================================================

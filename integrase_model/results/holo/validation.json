@@ -1,0 +1,45 @@
+{
+  "rmsd_refined_vs_apo_global_bb": 0.518,
+  "rmsd_refined_vs_apo_loop143_148_bb": 2.563,
+  "rmsd_refined_vs_apo_triad_sc": 1.326,
+  "super_refined_vs_6PUW_CCD": {
+    "rmsd": 0.914,
+    "atoms": 811
+  },
+  "super_refined_vs_3S3M_CCD": {
+    "rmsd": 1.183,
+    "atoms": 677
+  },
+  "cealign_refined_vs_6PUW_CCD": {
+    "rmsd": 1.465,
+    "res": 144
+  },
+  "cealign_refined_vs_3S3M_CCD": {
+    "rmsd": 2.375,
+    "res": 144
+  },
+  "rebuilt_sidechain_bond_lengths_A": {
+    "D66": {
+      "CA-CB": 1.536,
+      "CB-CG": 1.5,
+      "CG-OD1": 1.25,
+      "CG-OD2": 1.248
+    },
+    "D118": {
+      "CA-CB": 1.521,
+      "CB-CG": 1.492,
+      "CG-OD1": 1.244,
+      "CG-OD2": 1.278
+    },
+    "E154": {
+      "CA-CB": 1.541,
+      "CB-CG": 1.529,
+      "CG-CD": 1.412,
+      "CD-OE1": 1.225,
+      "CD-OE2": 1.305
+    }
+  },
+  "nonbonded_clashes_<2.0A_interres": 0,
+  "nonbonded_clashes_<2.0A_within12A_of_triad": 0,
+  "clash_examples": []
+}

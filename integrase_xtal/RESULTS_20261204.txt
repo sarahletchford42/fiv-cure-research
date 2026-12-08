@@ -1,0 +1,80 @@
+================================================================================
+FIV CURE DAILY STEP - 2026-12-04
+RE-DOCKING THE FOUR INSTIs INTO THE *RELEASED* FIV INTEGRASE POCKET (PDB 4PA1)
+================================================================================
+Question (queued Dec 3): the Dec-1 holo receptor had its catalytic oxygens and both
+Mg2+ restrained to the HIV-1 intasome 6PUW at the moment of docking. After the Dec-3
+restraint-release MD, we have an FIV pocket that holds a two-metal shape on its OWN
+coordinates. Do the INSTIs still dock, and do their top poses still bridge both Mg?
+
+RECEPTORS (new today)
+  results/release/xholo_mglight_s1/quench.pdb  (released replica 1, D118-E154 6.79 A, Mg-Mg 4.30)
+  results/release/xholo_mglight_s2/quench.pdb  (released replica 2, 6.69 A, Mg-Mg 4.21)
+  Each placed in the 6PUW intasome context (HIV CCD polymer 50-212 and crystal
+  bictegravir removed) by scripts/build_composite_released_xtal.py. IMPORTANT
+  DIFFERENCE from Dec 1: the two Mg2+ are the RELEASED structure's own metals, not
+  6PUW's. Hydrogens by Open Babel -h, receptor typing by obabel -xr (same as Dec 1).
+  FIV-vs-rest clashes < 2.0 A: 38 (s1) / 36 (s2), vs 23 for the Dec-1 holo composite.
+
+DOCKING (identical to Dec 1: same box, same ligand pdbqt, exh 32, seed 42, 9 modes)
+  box center 143.450 164.248 178.273, size 24^3 (results/holo/box.txt)
+
+VINA TOP-POSE SCORES (kcal/mol)
+  drug            apo xtal (Nov30)  templated holo (Dec1)  released s1   released s2
+  bictegravir          -8.51              -10.00             -10.31        -9.99
+  cabotegravir         -8.87               -9.73              -9.68        -9.63
+  dolutegravir         -9.38              -10.01              -9.36        -9.38
+  raltegravir          -9.70               -9.10              -8.80        -8.98
+
+TOP-POSE Mg2+ DISTANCES (A, both < 2.6 = two-metal bridge)
+  drug           released s1        released s2        templated holo (Dec 1)
+  bictegravir    2.33 / 2.62        2.50 / 2.52  BOTH   2.28 / 2.46  BOTH
+  cabotegravir   2.29 / 2.62        2.43 / 2.44  BOTH   one metal only
+  dolutegravir   3.82 / 4.58        2.39 / 2.57  BOTH   one metal only
+  raltegravir    2.35 / 2.46 BOTH   2.29 / 2.55  BOTH   one metal only
+
+READING
+1. The pocket is still dockable after release. Every drug scores within ~0.7 kcal/mol
+   of its templated-holo value; nothing collapsed. The released receptor is not an
+   artifact-dependent construct.
+2. Chelation got BETTER, not worse. On the templated Dec-1 receptor only bictegravir's
+   top pose bridged both magnesiums. In released replica 2 all four do, and in replica
+   1 three of four are at 2.29-2.35 / 2.46-2.62 (two marginally over the 2.6 cutoff).
+   The 2.4 A loosening measured on Dec 3 does not cost two-metal binding; if anything
+   the slightly wider, non-templated site accommodates the INSTI pharmacophore better.
+3. Ranking is replicate-stable in ORDER but still meaningless in SIZE.
+   s1 and s2 agree: BIC > CAB > DTG > RAL, scores within 0.32 kcal/mol of each other
+   across two independent MD replicas. But this order differs from both the apo
+   crystal (RAL first) and the templated holo (DTG first), and the whole spread is
+   ~1.5 kcal/mol, inside Vina's error. Receptor conformation, not chemistry, is
+   driving the ranking. Three receptors, three orders: do not read drug preference
+   out of any of them.
+4. Dolutegravir is the one real discrepancy between replicas: its top pose in s1 sits
+   3.8-4.6 A off the metals (bridging only in pose 8), but chelates cleanly in s2.
+   A 0.1 A difference in Mg-Mg spacing between the two released receptors flips it,
+   which is itself the honest summary of how soft these poses are.
+
+LIMITATIONS (unchanged, and they matter)
+  - Rigid-receptor docking, no metal term in the Vina scoring function, so Mg-ligand
+    distances are geometry, not coordination energy.
+  - The released receptors descend from a Dec-1 starting shape that WAS built against
+    6PUW. Release tests survival, not de novo prediction.
+  - Monomeric CCD in an HIV intasome scaffold, no viral DNA end, no partner protomer.
+  - Still no published INSTI EC50 against FIV for DTG/BIC/CAB. Nothing here is
+    efficacy data, and giving a cat a human antiretroviral is a veterinarian's call.
+
+FILES
+  results/released/{xholo_mglight_s1,xholo_mglight_s2}/*.log, POSE_*.pdbqt
+  results/released/pose_contacts_released.json
+  scripts/build_composite_released_xtal.py, pose_analysis_released_xtal.py,
+  make_chart_released_xtal.py, render_released_xtal.pml
+  /workspace/molmodel/renders/20261204_4PA1_released_INSTI_docking.png   (chart)
+  /workspace/molmodel/renders/20261204_4PA1_released_BIC_activesite.png  (render)
+
+NEXT STEP (tomorrow)
+  Step away from the integrase arc and do a literature/news sweep (PubMed, bioRxiv,
+  EveryCat, End FIV, Ghent NanoClaws, UF Yamamoto, CSU VandeWoude, UC Davis Murphy,
+  Glasgow CVR) - last sweep was Nov 29, and five straight structural days is enough.
+  Alternative if a sweep is quiet: cross-dock the four INSTIs into all three receptor
+  states with consensus scoring to quantify how much of the ranking is receptor noise.
+================================================================================

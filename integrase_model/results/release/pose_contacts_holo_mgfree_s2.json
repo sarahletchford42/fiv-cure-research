@@ -1,0 +1,137 @@
+{
+ "receptor": "data/release/FIV_CCD_holo_mgfree_s2_in_6PUW_context.pdb",
+ "n_Mg": 2,
+ "dolutegravir": {
+  "top_pose_Mg_min_dists": [
+   2.22,
+   2.26
+  ],
+  "top_pose_both_chelated_<2.6A": true,
+  "poses_with_both_Mg_<2.6A": [
+   {
+    "pose": 1,
+    "mg": [
+     2.22,
+     2.26
+    ]
+   },
+   {
+    "pose": 4,
+    "mg": [
+     2.21,
+     2.35
+    ]
+   }
+  ],
+  "contacts_<4.5A": [
+   "A/ALA151",
+   "A/ASN146",
+   "A/ASP118",
+   "A/ASP66",
+   "A/GLN150",
+   "A/GLU154",
+   "A/MG301",
+   "A/MG302",
+   "A/PRO147",
+   "E/DG18",
+   "F/DA21",
+   "F/DC20"
+  ]
+ },
+ "bictegravir": {
+  "top_pose_Mg_min_dists": [
+   2.8,
+   4.65
+  ],
+  "top_pose_both_chelated_<2.6A": false,
+  "poses_with_both_Mg_<2.6A": [
+   {
+    "pose": 4,
+    "mg": [
+     2.42,
+     2.48
+    ]
+   }
+  ],
+  "contacts_<4.5A": [
+   "A/ASN119",
+   "A/ASN146",
+   "A/ASP118",
+   "A/ASP66",
+   "A/GLN150",
+   "A/GLU154",
+   "A/GLY142",
+   "A/GLY145",
+   "A/ILE143",
+   "A/MG302",
+   "A/PRO144",
+   "A/PRO147",
+   "A/SER149",
+   "E/DG18",
+   "F/DA21",
+   "F/DC20"
+  ]
+ },
+ "raltegravir": {
+  "top_pose_Mg_min_dists": [
+   2.28,
+   3.13
+  ],
+  "top_pose_both_chelated_<2.6A": false,
+  "poses_with_both_Mg_<2.6A": [
+   {
+    "pose": 4,
+    "mg": [
+     2.31,
+     2.53
+    ]
+   }
+  ],
+  "contacts_<4.5A": [
+   "A/ASN146",
+   "A/ASP118",
+   "A/ASP66",
+   "A/GLU154",
+   "A/GLY145",
+   "A/MG301",
+   "A/MG302",
+   "A/PRO144",
+   "A/PRO147",
+   "D/LYS264",
+   "E/DG18",
+   "F/DA21",
+   "F/DC20"
+  ]
+ },
+ "cabotegravir": {
+  "top_pose_Mg_min_dists": [
+   3.84,
+   4.63
+  ],
+  "top_pose_both_chelated_<2.6A": false,
+  "poses_with_both_Mg_<2.6A": [
+   {
+    "pose": 3,
+    "mg": [
+     2.35,
+     2.48
+    ]
+   }
+  ],
+  "contacts_<4.5A": [
+   "A/ASN119",
+   "A/ASN146",
+   "A/ASP118",
+   "A/GLN150",
+   "A/GLU154",
+   "A/GLY120",
+   "A/GLY145",
+   "A/ILE143",
+   "A/MG301",
+   "A/PRO147",
+   "E/DG18",
+   "F/DA21",
+   "F/DC20"
+  ]
+ }
+}

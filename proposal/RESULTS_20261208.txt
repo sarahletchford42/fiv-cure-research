@@ -1,0 +1,101 @@
+================================================================================
+FIV CURE DAILY STEP - 2026-12-08
+HYPOTHETICAL PROPOSAL: IN-VITRO INSTI DOSE-RESPONSE IN FIV-INFECTED FELINE CELLS
+(Everything below is a study design. No wet-lab work was performed.)
+================================================================================
+
+WHY
+  The Nov 23 - Dec 7 docking arc ended in a retraction: across 96 runs no INSTI
+  was reliably better than another against the FIV integrase CCD. The decision
+  needs cell-based EC50s, and none are published for dolutegravir, bictegravir
+  or cabotegravir against FIV.
+
+PRIOR ART (real, opened)
+  Savarino et al., Retrovirology 4:79 (2007), PMC2244644 - the only published
+  INSTI-vs-FIV cell assay. Feline lymphoblastoid MBM cells (CD3+, CD4-, CD8-,
+  Matteucci 1995) acutely infected with FIV-Petaluma, 10^5 cells + 200
+  infectious doses/well in 96-well plates, p25 core antigen in supernatant at
+  day 7 as the readout; CC50 by trypan blue / MTT / propidium iodide.
+  Results: L-870,810 (naphthyridine carboxamide, Merck) EC50 = 2.4 nM
+  (95% CL 1.0-4.5 nM), selectivity index ~10^4, no toxicity to 10 uM; diketo
+  acid CHI1019 SI 13.4; abacavir control EC50 < 0.625 uM. Real-time PCR showed
+  total provirus unchanged but 2-LTR circles accumulating -> integration block.
+  Note the paper also records that FIV is NOT inhibited by HIV NNRTIs or by HIV
+  protease inhibitors, which is why the integrase class is the interesting one.
+  Savarino's FIV IN model was homology-based; we now have the real crystal,
+  4PA1 (Galilee & Alian, Structure 2014), which is what this arc has been using.
+
+DESIGN
+  Cells   : (a) MBM feline T-lymphoblastoid line - direct comparability to
+            Savarino; (b) primary SPF-cat PBMC, ConA/IL-2 stimulated, as the
+            physiological arm (CD134+CXCR4 route; Shimojima 2004 Science /
+            de Parseval 2004 PNAS).
+  Virus   : FIV-Petaluma (clade A, from chronically infected FL-4 cells) plus
+            one clade B field isolate, so the answer is not strain-of-one.
+  Arms    : dolutegravir, bictegravir, cabotegravir, raltegravir, with
+            L-870,810 as the positive INSTI reference and zidovudine/abacavir
+            as the NRTI reference. 7 concentrations (0 to 10 uM, half-log),
+            triplicate, 2 independent cat donors = 252 wells per cell system.
+  Readout : day 3 and day 7 p25 ELISA -> EC50; MTT + propidium iodide -> CC50
+            and selectivity index; qPCR at 12 and 24 h for total provirus and
+            2-LTR circle junction -> confirms the block is at integration and
+            not upstream.
+  Pre-registered decision rule:
+            EC50 < 50 nM and SI > 1000  -> advance to a cat PK/safety study
+            EC50 50-500 nM              -> combination partner only
+            EC50 > 500 nM or SI < 100   -> drop
+  Power   : with the n=3 x 2-donor layout, a 4-point half-log curve resolves a
+            3-fold EC50 difference between drugs; smaller differences are not
+            claimed.
+
+BUDGET (12 months, 48,600 USD - under EveryCat's 50,000 USD cap)
+  Personnel, 0.4 FTE technician              24,000
+  SPF cat PBMC + cell culture                 6,500
+  Compounds and reference standards           3,200
+  p24/p25 ELISA + RT-activity kits            6,400
+  qPCR (2-LTR, total provirus)                4,800
+  Cytotoxicity (MTT / PI)                     1,700
+  Publication and data deposit                2,000
+
+FUNDER
+  EveryCat Health Foundation, 2027 Spring cycle. RFP opened 11 Nov 2026,
+  closes 15 Jan 2027 23:59 EST; maximum request 50,000 USD; eligible PIs
+  include veterinary faculty and PhDs in related fields collaborating with
+  veterinary researchers.
+  https://everycat.org/wp-content/uploads/2026/11/2027-Spring-EveryCat-RFP.pdf
+  https://everycat.org/the-latest/grants/open-grant-rfps/
+
+WHICH LAB
+  1. CSU, Susan VandeWoude - best fit. The only group currently running cART
+     in FIV-infected cats (Bashor et al., Viruses 17:257, 2025, PMC11861066:
+     8-month cART vs placebo, oral disease and microbiome endpoints). They have
+     the cat colony, the drug-handling experience and the HIV-model framing a
+     funder wants. https://labs.vetmedbiosci.colostate.edu/vandewoude/
+  2. Glasgow CVR, Hosie/Willett - strongest on receptor biology and primary
+     isolates (CD134 use, phenotype shifts with disease stage); ideal for the
+     PBMC arm and the clade B field isolate.
+     https://www.gla.ac.uk/research/az/cvr/research/viruseswestudya-z/fiv/
+  3. UC Davis, Brian Murphy - the FIV latency group (SAHA reactivation in cats,
+     PMID 24954265; Retrovirology 10:69, 2013). Now Professor Emeritus, so a
+     collaborator rather than PI, but the right partner for the reservoir
+     follow-on. https://profiles.ucdavis.edu/brian.murphy
+  4. UF, Janet Yamamoto - the FL-4 cell line and vaccine lineage (Yamamoto
+     1991); the source for reagents more than the host for a drug-potency study.
+
+LIMITATIONS
+  Acute-infection assay only: it says nothing about an established reservoir.
+  Feline PBMC donors vary. Cat plasma protein binding is not modelled, so an
+  in-vitro EC50 does not translate directly into a dose. Nothing here is
+  efficacy data, and no cat should receive a human antiretroviral except on a
+  veterinarian's call.
+
+FILES
+  /workspace/molmodel/renders/20261208_FIV_INSTI_invitro_proposal.png
+  /workspace/molmodel/proposal/make_chart.py
+
+NEXT STEP (tomorrow)
+  Back to the literature sweep: scan PubMed / bioRxiv / EveryCat / Ghent
+  (Van Cleemput NanoClaws) / CSU / Glasgow for anything new since Nov 29, and
+  check whether the Ghent CD4-nanoblade platform has a published CD134-directed
+  feline version yet.
+================================================================================

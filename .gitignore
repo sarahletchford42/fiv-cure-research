@@ -1,0 +1,29 @@
+# Software environments (re-installable; large)
+venv/
+.venv/
+env/
+envs/
+micromamba/
+micromamba-root/
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Molecular-dynamics trajectory dumps (the simulations here saved only
+# min0 / md_final / quench snapshots, which ARE tracked)
+*.dcd
+*.xtc
+*.trr
+*.nc
+*.netcdf
+*.chk
+*.cpt
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,24 @@
+FIV protease 1B11 + TL-3 (ligand ID 3TL) — AutoDock Vina redock sanity test
+Date: 2026-11-09 (America/New_York)
+
+Structure: https://www.rcsb.org/structure/1B11
+Title: STRUCTURE OF FELINE IMMUNODEFICIENCY VIRUS PROTEASE COMPLEXED WITH TL-3-093
+Ligand: 3TL (TL-3 / TL-3-093)
+
+Receptor: fiv_rec.pdbqt (meeko mk_prepare_receptor, gasteiger charges, default_altloc A)
+Ligand: ligand.pdbqt (meeko MoleculePreparation from crystal 3TL)
+
+Run A — wide box (box_vina.txt from meeko --padding 8; volume > 27000 A^3 warning)
+  exhaustiveness=8 seed=42
+  Top score (mode 1): -10.49 kcal/mol
+  Mode 1 symmetry-corrected heavy-atom RMSD vs crystal: 3.356 A
+  Best RMSD among modes: mode 5, 3.192 A (affinity -9.805 kcal/mol)
+
+Run B — tighter box (box_tight.txt; exhaustiveness=16 seed=42)
+  Top score (mode 1): -10.67 kcal/mol
+  Mode 1 symmetry-corrected heavy-atom RMSD vs crystal: 4.599 A
+  Best near-native among modes: mode 3, 0.921 A (affinity -10.58 kcal/mol)
+
+Note: vina --score_only on the crystal ligand PDBQT crashed (Vina bug/report prompt); not reported.
+RMSD = min over RDKit substructure automorphisms (C2-symmetric peptidomimetic), heavy atoms only.
+This is a toolkit sanity check, not a publication-quality redock.

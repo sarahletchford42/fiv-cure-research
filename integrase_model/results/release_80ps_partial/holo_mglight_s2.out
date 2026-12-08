@@ -1,0 +1,6 @@
+error    libmamba Could not set lock (Resource temporarily unavailable)
+warning  libmamba Cannot lock '/home/box/.cache/mamba/proc'
+    Waiting for other mamba process to finish
+[holo_mglight_s2] restrained backbone atoms=580 Mg restrained=2
+[holo_mglight_s2] min done E=-25166.0
+Interrupted system call ; error code 4

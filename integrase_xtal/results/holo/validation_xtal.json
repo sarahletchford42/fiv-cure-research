@@ -1,0 +1,38 @@
+{
+  "super_refined_vs_6PUW_CCD": {
+    "rmsd": 0.993,
+    "atoms": 727
+  },
+  "super_refined_vs_3S3M_CCD": {
+    "rmsd": 1.285,
+    "atoms": 587
+  },
+  "super_refined_vs_apo_4PA1": {
+    "rmsd": 0.0,
+    "atoms": 1119
+  },
+  "rebuilt_sidechain_bond_lengths_A": {
+    "D66": {
+      "CA-CB": 1.549,
+      "CB-CG": 1.579,
+      "CG-OD1": 1.247,
+      "CG-OD2": 1.238
+    },
+    "D118": {
+      "CA-CB": 1.545,
+      "CB-CG": 1.497,
+      "CG-OD1": 1.238,
+      "CG-OD2": 1.241
+    },
+    "E154": {
+      "CA-CB": 1.48,
+      "CB-CG": 1.547,
+      "CG-CD": 1.523,
+      "CD-OE1": 1.201,
+      "CD-OE2": 1.724
+    }
+  },
+  "nonbonded_clashes_<2.0A_interres": 0,
+  "nonbonded_clashes_<2.0A_within12A_of_triad": 0,
+  "cavity_clash_examples": []
+}

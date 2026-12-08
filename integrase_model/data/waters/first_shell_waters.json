@@ -1,0 +1,34 @@
+{
+ "source": "/workspace/molmodel/integrase/data/6PUW.pdb",
+ "cutoff_A": 3.0,
+ "waters": [
+  {
+   "chain": "A",
+   "resseq": "403",
+   "atom": "O",
+   "d_Mg301": 1.917,
+   "d_Mg302": 5.655,
+   "nearest_Mg": "301",
+   "d_min": 1.917
+  },
+  {
+   "chain": "A",
+   "resseq": "409",
+   "atom": "O",
+   "d_Mg301": 2.141,
+   "d_Mg302": 4.4,
+   "nearest_Mg": "301",
+   "d_min": 2.141
+  },
+  {
+   "chain": "F",
+   "resseq": "101",
+   "atom": "O",
+   "d_Mg301": 4.254,
+   "d_Mg302": 2.043,
+   "nearest_Mg": "302",
+   "d_min": 2.043
+  }
+ ],
+ "MgMg_A": 3.741
+}

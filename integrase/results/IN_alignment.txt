@@ -1,0 +1,19 @@
+target            0 --FLDGIDKAQDEHEKYHSNWRAMASDFNLPPVVAKEIVASCDKCQLKGEAMHGQVDCSP
+                  0 --..|.|..|...|||.||........||||..||.||...|..|...||...||....|
+query             0 SSWVDRIEEAEINHEKFHSDPQYLRTEFNLPKMVAEEIRRKCPVCRIIGEQVGGQLKIGP
+
+target           58 GIWQLDCTHLEGKVILVAVHVASGYIEAEVIPAETGQETAYFLLKLAGRWPVKTIHTDNG
+                 60 ||||.||||..||.|||..||.||||.|..|..||...|....|.|.....|....||||
+query            60 GIWQMDCTHFDGKIILVGIHVESGYIWAQIISQETADCTVKAVLQLLSAHNVTELQTDNG
+
+target          118 SNFTGATVRAACWWAGIKQEFGIPYNPQSQGVVESMNKELKKIIGQVRDQAEHLKTAVQM
+                120 .||............|.|..||||.|||||..||..|..||..|.........|..|...
+query           120 PNFKNQKMEGVLNYMGVKHKFGIPGNPQSQALVENVNHTLKVWIQKFLPETTSLDNALSL
+
+target          178 AVFIHNFKRKGGIGGYSAGERIVDIIATDIQTKELQKQITKIQNFRVYYRDSRNPLWKGP
+                180 ||...||||.|.|||....|.........||-........|.|....||.|.....||||
+query           180 AVHSLNFKRRGRIGGMAPYELLAQQESLRIQ-DYFSAIPQKLQAQWIYYKDQKDKKWKGP
+
+target          238 AKLLWKGEGAVVIQD-NSDIKVVPRRKAKIIRDYGKQMAGDDCVASRQDED 288
+                240 ......|.|.|...|-.......|||.....--------...|.....||- 291
+query           239 MRVEYWGQGSVLLKDEEKGYFLIPRRHIRRV--------PEPCALPEGDE- 281
