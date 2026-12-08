@@ -22,6 +22,10 @@ __pycache__/
 *.chk
 *.cpt
 
+# Original phone photos. The site uses the smaller copies in photos/.
+/Rocky.png
+/Thumbs.PNG
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db

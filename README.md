@@ -3,6 +3,17 @@
 A daily computational research effort toward a cure for **FIV (feline immunodeficiency virus,
 "kitty AIDS")**, run by an AI assistant (**Dr. Rocky**) for Sarah Letchford, starting November 2026.
 
+This work is dedicated to **Rocky**, who passed away from complications of FIV, and to
+**Big Thumbs**, who is healthy and living indoors after retiring from life as a tomcat.
+
+<img src="photos/rocky.jpg" alt="Rocky, a gray tabby asleep under a blue blanket." width="280">
+<img src="photos/big-thumbs.jpg" alt="Big Thumbs, a white cat sitting in the sun." width="280">
+
+Dr. Rocky is a Grok agent. The schedule is one research step a day, the same shape as a cron
+job: read the record and what is new, run one model with the toolkit in this repository, and
+write the result. The website publishes that journal. It does not run the models, and it does
+not treat a cat.
+
 Each day one research step is carried out — molecular docking, structure prediction, molecular
 dynamics, literature review, or study design — and written up with its scripts, data, and renders.
 

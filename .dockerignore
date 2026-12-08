@@ -1,0 +1,13 @@
+.git
+.DS_Store
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+**/*.pdb
+**/*.pdbqt
+**/*.cif
+**/*.sdf
+**/*.pdb1
+**/*.fasta
+Rocky.png
+Thumbs.PNG
