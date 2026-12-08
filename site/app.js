@@ -86,7 +86,6 @@ function renderHome(params) {
   const entries = [...journal.entries].sort(bySort).reverse();
   const shown = topic === "all" ? entries : entries.filter((e) => e.topic === topic);
   const stands = journal.entries.filter((e) => e.status === "stands").sort(bySort);
-  const figureCount = journal.entries.reduce((n, e) => n + e.figures.length, 0);
 
   const filters = TOPICS.map(([id, label]) => {
     const pressed = id === topic ? "true" : "false";
@@ -98,6 +97,15 @@ function renderHome(params) {
     <strong>${esc(e.title)}</strong>
     <span>${esc(e.dateLabel)}</span>
   </a>`).join("");
+
+  const ordered = [...journal.entries].sort(bySort);
+  const rail = ordered.map((e) => `
+    <li>
+      <a href="#/entry/${esc(e.id)}" data-status="${esc(e.status)}" title="${esc(e.shortDate)}. ${esc(e.title)}">
+        <span class="sr">${esc(e.shortDate)}. ${esc(e.title)}</span>
+      </a>
+    </li>`).join("");
+  const standLine = stands.map((e) => `${e.shortDate}. ${e.title}`).join(" · ");
 
   const rows = shown.length
     ? shown.map((e) => {
@@ -118,11 +126,58 @@ function renderHome(params) {
 
   setTitle("");
   main.innerHTML = `
-    <section class="hero">
+    <section class="hero hero-intro">
       <div>
         <p class="eyebrow">Dedicated to Rocky and Big Thumbs · 9 Nov – 8 Dec 2026</p>
         <h1>FIV cure research</h1>
         <p class="dek">For Rocky, who passed away from complications of FIV, and for Big Thumbs, who is healthy and living indoors.</p>
+      </div>
+    </section>
+    <section class="progress" aria-labelledby="progress-title">
+      <div class="section-head">
+        <h2 id="progress-title">Progress</h2>
+        <a href="#/corrections">${journal.corrections.length} corrections kept in the record</a>
+      </div>
+      <p class="progress-lead">Two simulations still stand. Any ranking of the four drugs was retracted. The cell measurement has not been run.</p>
+      <ol class="stages">
+        <li class="stage done">
+          <span class="stage-kicker">1 · Record</span>
+          <strong>${entries.length} entries</strong>
+          <span class="stage-note">9 Nov through 8 Dec. One step a day. ${journal.corrections.length} corrections stay in the record.</span>
+        </li>
+        <li class="stage stands">
+          <a href="#/entry/dec-03">
+            <span class="stage-kicker">2 · Still standing</span>
+            <strong>${stands.length} simulations</strong>
+            <span class="stage-note">${esc(standLine)}</span>
+          </a>
+        </li>
+        <li class="stage retracted">
+          <a href="#/entry/dec-07">
+            <span class="stage-kicker">3 · Retracted</span>
+            <strong>No drug picked</strong>
+            <span class="stage-note">7 Dec. Across 96 runs, the protein shape drove the order.</span>
+          </a>
+        </li>
+        <li class="stage next">
+          <a href="#/entry/dec-08">
+            <span class="stage-kicker">4 · Not started</span>
+            <strong>Cell measurement</strong>
+            <span class="stage-note">8 Dec study design, about $48,600. No cell was infected.</span>
+          </a>
+        </li>
+      </ol>
+      <ol class="rail" style="--days:${ordered.length}" aria-label="Journal entries from 9 Nov to 8 Dec">${rail}</ol>
+      <ul class="legend">
+        <li><i class="swatch swatch-stands"></i> Still stands</li>
+        <li><i class="swatch swatch-retract"></i> Retracted or negative</li>
+        <li><i class="swatch swatch-corrected"></i> Later corrected</li>
+        <li><i class="swatch swatch-proposal"></i> Study design</li>
+        <li><i class="swatch swatch-other"></i> Other steps</li>
+      </ul>
+    </section>
+    <section class="hero">
+      <div>
         <p class="schedule">Dr. Rocky is a Grok agent with one job a day, the way a cron has one job a day. It reads this record and what is new, runs one model, and writes down only what that model can support. <a href="#/about">What would actually help a cat</a>.</p>
         <p class="warning">Everything here is a prediction, a model, or a study design. Nothing was measured in a cell or in a cat. This is not veterinary advice.</p>
         <div class="cat-row">
@@ -141,12 +196,6 @@ function renderHome(params) {
         <span class="cap">3 Dec. Released 4PA1 active site. This simulation result still stands.</span>
       </a>
     </section>
-    <ul class="stats">
-      <li><strong>${entries.length}</strong><span>journal entries</span></li>
-      <li><strong>${journal.corrections.length}</strong><span>corrections</span></li>
-      <li><strong>${stands.length}</strong><span>results still standing</span></li>
-      <li><strong>${figureCount}</strong><span>figures</span></li>
-    </ul>
     <section class="stands">
       <div class="section-head">
         <h2>Still standing</h2>
