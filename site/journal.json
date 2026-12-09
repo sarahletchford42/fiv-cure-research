@@ -5,15 +5,15 @@
       "dateLabel": "20 Nov 2026",
       "title": "The docking setup cannot judge FIV-versus-HIV selectivity",
       "wrong": "Making FIV protease more HIV-like, with the 6s-98S substitutions, made predicted Vina binding worse by 0.2 to 2.0 kcal/mol for every ligand. That is the opposite of the lab finding that the chimera becomes nanomolar-sensitive to lopinavir, darunavir, and TL-3.",
-      "outcome": "The rigid-receptor setup can reproduce a crystal pose (about 0.9 Å on the redock) and still cannot judge selectivity.",
+      "outcome": "The rigid-receptor setup can reproduce a crystal pose (about 0.9 \u00c5 on the redock) and still cannot judge selectivity.",
       "entry": "nov-20"
     },
     {
       "id": "no-crystal",
-      "dateLabel": "23–26 Nov, corrected 30 Nov 2026",
+      "dateLabel": "23\u201326 Nov, corrected 30 Nov 2026",
       "title": "There was already an experimental FIV integrase structure",
-      "wrong": "The 23–26 Nov write-ups said no experimental FIV integrase structure existed, and an OmegaFold model was built on that basis. PDB 4PA1, the crystal structure of the catalytic core domain of FIV integrase (Galilee and Alian, Structure 22:1512, 2014), exists.",
-      "outcome": "The OmegaFold model was accurate: 1.36 Å over all 146 Cα atoms, and 0.42 Å over the 120-residue core. The claim was still wrong. Re-docking on 4PA1 flipped the inhibitor ranking, so the 24 Nov claim that raltegravir-last was robust is retracted.",
+      "wrong": "The 23\u201326 Nov write-ups said no experimental FIV integrase structure existed, and an OmegaFold model was built on that basis. PDB 4PA1, the crystal structure of the catalytic core domain of FIV integrase (Galilee and Alian, Structure 22:1512, 2014), exists.",
+      "outcome": "The OmegaFold model was accurate: 1.36 \u00c5 over all 146 C\u03b1 atoms, and 0.42 \u00c5 over the 120-residue core. The claim was still wrong. Re-docking on 4PA1 flipped the inhibitor ranking, so the 24 Nov claim that raltegravir-last was robust is retracted.",
       "entry": "nov-30"
     },
     {
@@ -28,7 +28,7 @@
       "id": "ranking",
       "dateLabel": "7 Dec 2026",
       "title": "No integrase inhibitor wins on docking",
-      "wrong": "Three receptor states had produced three different “best” integrase inhibitors.",
+      "wrong": "Three receptor states had produced three different \u201cbest\u201d integrase inhibitors.",
       "outcome": "After 96 cross-docking runs (4 drugs, 4 receptors, 2 scoring functions, 3 seeds), any drug preference from docking is retracted. Receptor conformation, not chemistry, drove the Vina ranking. The variance split was receptor 17%, drug 17%, and receptor-by-drug 66%.",
       "entry": "dec-07"
     }
@@ -40,12 +40,17 @@
       "dateLabel": "9 Nov 2026",
       "shortDate": "9 Nov",
       "title": "TL-3 redock into FIV protease",
-      "summary": "Toolkit setup and a redock of TL-3 into FIV protease, PDB 1B11. A near-native pose came back at 0.92 Å RMSD. This checked the tools. It is not a new result about a drug.",
+      "summary": "Toolkit setup and a redock of TL-3 into FIV protease, PDB 1B11. A near-native pose came back at 0.92 \u00c5 RMSD. This checked the tools. It is not a new result about a drug.",
       "status": "setup",
       "topic": "protease",
       "writeup": "docking/RESULTS.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "1B11", "href": "https://www.rcsb.org/structure/1B11" }],
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
       "figures": [
         {
           "src": "renders/1B11_FIV_protease_TL3_overview.png",
@@ -65,17 +70,22 @@
       "dateLabel": "11 Nov 2026",
       "shortDate": "11 Nov",
       "title": "Eight HIV protease inhibitors, docked",
-      "summary": "Eight approved HIV-1 protease inhibitors were docked to FIV protease. Indinavir scored best, at −11.40 kcal/mol. Vina does not reproduce the known insensitivity of FIV protease to these drugs, so the ranking is a toolkit exercise.",
+      "summary": "Eight approved HIV-1 protease inhibitors were docked to FIV protease. Indinavir scored best, at \u221211.40 kcal/mol. Vina does not reproduce the known insensitivity of FIV protease to these drugs, so the ranking is a toolkit exercise.",
       "status": "prediction",
       "topic": "protease",
       "writeup": "hivpi/RESULTS.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "1B11", "href": "https://www.rcsb.org/structure/1B11" }],
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
       "figures": [
         {
           "src": "hivpi/fiv_protease_HIVPI_vina_ranking.png",
           "alt": "Bar chart of predicted Vina scores for eight HIV protease inhibitors against FIV protease.",
-          "caption": "Predicted Vina ranking. These scores do not reproduce FIV protease’s known insensitivity to HIV protease inhibitors."
+          "caption": "Predicted Vina ranking. These scores do not reproduce FIV protease\u2019s known insensitivity to HIV protease inhibitors."
         },
         {
           "src": "renders/1B11_indinavir_activesite.png",
@@ -85,7 +95,7 @@
         {
           "src": "renders/1B11_indinavir_activesite_y90.png",
           "alt": "Indinavir in the FIV protease active site, rotated 90 degrees.",
-          "caption": "The same indinavir pose, turned 90°."
+          "caption": "The same indinavir pose, turned 90\u00b0."
         }
       ]
     },
@@ -100,9 +110,17 @@
       "topic": "protease",
       "writeup": null,
       "writeupKind": null,
-      "structures": [{ "id": "1B11", "href": "https://www.rcsb.org/structure/1B11" }],
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
       "links": [
-        { "label": "Distances", "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/resmap/distances.tsv" }
+        {
+          "label": "Distances",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/resmap/distances.tsv"
+        }
       ],
       "figures": [
         {
@@ -128,7 +146,12 @@
       "topic": "protease",
       "writeup": "mutant/RESULTS.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "1B11", "href": "https://www.rcsb.org/structure/1B11" }],
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
       "figures": [
         {
           "src": "renders/fiv_mutant_vina_comparison.png",
@@ -143,7 +166,7 @@
         {
           "src": "renders/1B11_6s98S_mutant_indinavir_y90.png",
           "alt": "Indinavir on the 6s-98S mutant, rotated 90 degrees.",
-          "caption": "The same mutant pose, turned 90°."
+          "caption": "The same mutant pose, turned 90\u00b0."
         }
       ]
     },
@@ -173,8 +196,14 @@
       "writeup": "rt_taf/2026-11-22_taf_rt.md",
       "writeupKind": "markdown",
       "structures": [
-        { "id": "5OVN", "href": "https://www.rcsb.org/structure/5OVN" },
-        { "id": "1T05", "href": "https://www.rcsb.org/structure/1T05" }
+        {
+          "id": "5OVN",
+          "href": "https://www.rcsb.org/structure/5OVN"
+        },
+        {
+          "id": "1T05",
+          "href": "https://www.rcsb.org/structure/1T05"
+        }
       ],
       "figures": [
         {
@@ -200,14 +229,20 @@
       "dateLabel": "23 Nov 2026",
       "shortDate": "23 Nov",
       "title": "Integrase inhibitors, first pass",
-      "summary": "Dolutegravir redocked into the PFV intasome 3S3M at 1.33 Å, which passed. Bictegravir into 6PUW at 3.09 Å, which failed. A crude 19-residue FIV pocket was threaded on that day. The claim that no experimental FIV integrase structure existed was wrong. See 30 Nov.",
+      "summary": "Dolutegravir redocked into the PFV intasome 3S3M at 1.33 \u00c5, which passed. Bictegravir into 6PUW at 3.09 \u00c5, which failed. A crude 19-residue FIV pocket was threaded on that day. The claim that no experimental FIV integrase structure existed was wrong. See 30 Nov.",
       "status": "corrected",
       "topic": "integrase",
       "writeup": "integrase/RESULTS.txt",
       "writeupKind": "lab",
       "structures": [
-        { "id": "3S3M", "href": "https://www.rcsb.org/structure/3S3M" },
-        { "id": "6PUW", "href": "https://www.rcsb.org/structure/6PUW" }
+        {
+          "id": "3S3M",
+          "href": "https://www.rcsb.org/structure/3S3M"
+        },
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
       ],
       "figures": [
         {
@@ -218,7 +253,7 @@
         {
           "src": "renders/20261123_redock_validation_dolutegravir_PFV_intasome_3S3M.png",
           "alt": "Redock of dolutegravir into the PFV intasome, PDB 3S3M.",
-          "caption": "Dolutegravir redock into PDB 3S3M. 1.33 Å, counted as a pass."
+          "caption": "Dolutegravir redock into PDB 3S3M. 1.33 \u00c5, counted as a pass."
         },
         {
           "src": "renders/20261123_dolutegravir_best_pose_FIV_integrase_model_activesite.png",
@@ -233,12 +268,17 @@
       "dateLabel": "24 Nov 2026",
       "shortDate": "24 Nov",
       "title": "An OmegaFold model of the catalytic core",
-      "summary": "A real-sequence FIV integrase catalytic-core model, built with OmegaFold because the ESMFold API was down and AlphaFold DB has no P16088. The fold agreed with 6PUW. No top inhibitor pose chelated both magnesium ions. The “raltegravir last is robust” claim from this day was retracted on 30 Nov.",
+      "summary": "A real-sequence FIV integrase catalytic-core model, built with OmegaFold because the ESMFold API was down and AlphaFold DB has no P16088. The fold agreed with 6PUW. No top inhibitor pose chelated both magnesium ions. The \u201craltegravir last is robust\u201d claim from this day was retracted on 30 Nov.",
       "status": "corrected",
       "topic": "integrase",
       "writeup": "integrase_model/RESULTS.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "6PUW", "href": "https://www.rcsb.org/structure/6PUW" }],
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261124_FIV_IN_CCD_omegafold_pLDDT_overview.png",
@@ -268,7 +308,12 @@
       "topic": "integrase",
       "writeup": "integrase_model/RESULTS_20261125.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "6PUW", "href": "https://www.rcsb.org/structure/6PUW" }],
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261125_FIV_IN_CCD_holo_vs_apo_triad.png",
@@ -293,12 +338,17 @@
       "dateLabel": "25 Nov 2026",
       "shortDate": "25 Nov",
       "title": "Letting the model go",
-      "summary": "When the restraints came off, the model’s catalytic triad sprang back open. The real HIV-1 crystal control fell apart the same way, so this test cannot grade FIV. It also still assumed there was no FIV crystal.",
+      "summary": "When the restraints came off, the model\u2019s catalytic triad sprang back open. The real HIV-1 crystal control fell apart the same way, so this test cannot grade FIV. It also still assumed there was no FIV crystal.",
       "status": "corrected",
       "topic": "integrase",
       "writeup": "integrase_model/RESULTS_20261125_release.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "6PUW", "href": "https://www.rcsb.org/structure/6PUW" }],
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261125_FIV_IN_CCD_release_test_triad_drift.png",
@@ -323,7 +373,12 @@
       "topic": "integrase",
       "writeup": "integrase_model/RESULTS_20261126_vdna.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "6PUW", "href": "https://www.rcsb.org/structure/6PUW" }],
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261126_HIV1_vDNA_control_gate_chart.png",
@@ -350,7 +405,10 @@
       "writeupKind": null,
       "structures": [],
       "links": [
-        { "label": "Scripts", "href": "https://github.com/sarahletchford42/fiv-cure-research/tree/main/integrase_model/scripts" }
+        {
+          "label": "Scripts",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/tree/main/integrase_model/scripts"
+        }
       ],
       "figures": []
     },
@@ -360,14 +418,17 @@
       "dateLabel": "29 Nov 2026",
       "shortDate": "29 Nov",
       "title": "A literature scan, and a wrong framing",
-      "summary": "Dave, Gautam, and Munteanu 2026 on antiretroviral repurposing against FIV, and Ghent’s CD4-directed nanoblades. Calling their indinavir result a convergence with the 11 Nov protease hit was wrong: theirs was integrase. No write-up was saved, only the chart.",
+      "summary": "Dave, Gautam, and Munteanu 2026 on antiretroviral repurposing against FIV, and Ghent\u2019s CD4-directed nanoblades. Calling their indinavir result a convergence with the 11 Nov protease hit was wrong: theirs was integrase. No write-up was saved, only the chart.",
       "status": "corrected",
       "topic": "literature",
       "writeup": null,
       "writeupKind": null,
       "structures": [],
       "links": [
-        { "label": "Chart script", "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/scripts/20261129_chart.py" }
+        {
+          "label": "Chart script",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/scripts/20261129_chart.py"
+        }
       ],
       "figures": [
         {
@@ -388,7 +449,12 @@
       "topic": "integrase",
       "writeup": "integrase_xtal/RESULTS_20261130.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "4PA1", "href": "https://www.rcsb.org/structure/4PA1" }],
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261130_4PA1_crystal_vs_omegafold_model.png",
@@ -413,12 +479,17 @@
       "dateLabel": "1 Dec 2026",
       "shortDate": "1 Dec",
       "title": "Two-metal geometry on the real backbone",
-      "summary": "Holo refinement on the 4PA1 backbone restored two-metal geometry, with magnesium–oxygen distances of at least 2.05 Å. That day, only bictegravir’s top pose bridged both ions. The 7 Dec cross-dock later retracted any drug preference.",
+      "summary": "Holo refinement on the 4PA1 backbone restored two-metal geometry, with magnesium\u2013oxygen distances of at least 2.05 \u00c5. That day, only bictegravir\u2019s top pose bridged both ions. The 7 Dec cross-dock later retracted any drug preference.",
       "status": "prediction",
       "topic": "integrase",
       "writeup": "integrase_xtal/RESULTS_20261201.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "4PA1", "href": "https://www.rcsb.org/structure/4PA1" }],
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261201_4PA1_holo_activesite_DTG_2Mg.png",
@@ -428,7 +499,7 @@
         {
           "src": "renders/20261201_4PA1_holo_refinement_triad_Mg_and_docking.png",
           "alt": "Chart of triad geometry, magnesium distances, and docking after holo refinement of 4PA1.",
-          "caption": "Triad, metal distances, and that day’s docking. The drug order did not survive 7 Dec."
+          "caption": "Triad, metal distances, and that day\u2019s docking. The drug order did not survive 7 Dec."
         }
       ]
     },
@@ -438,12 +509,17 @@
       "dateLabel": "3 Dec 2026",
       "shortDate": "3 Dec",
       "title": "The crystal holds a two-metal site",
-      "summary": "On the real 4PA1 backbone, after the HIV-template restraints come off, FIV’s own catalytic residues sustain a two-metal site. The D118–E154 carboxylate gap relaxed from 4.36 Å to 6.7–7.0 Å, in the same range as the HIV-1 control (6.18–6.46 Å) and far from the 11.72 Å apo crystal. This is a simulation.",
+      "summary": "On the real 4PA1 backbone, after the HIV-template restraints come off, FIV\u2019s own catalytic residues sustain a two-metal site. The D118\u2013E154 carboxylate gap relaxed from 4.36 \u00c5 to 6.7\u20137.0 \u00c5, in the same range as the HIV-1 control (6.18\u20136.46 \u00c5) and far from the 11.72 \u00c5 apo crystal. This is a simulation.",
       "status": "stands",
       "topic": "integrase",
       "writeup": "integrase_xtal/RESULTS_20261203.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "4PA1", "href": "https://www.rcsb.org/structure/4PA1" }],
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261203_4PA1_release_test_triad.png",
@@ -463,12 +539,17 @@
       "dateLabel": "4 Dec 2026",
       "shortDate": "4 Dec",
       "title": "Four inhibitors fit the released pocket",
-      "summary": "Bictegravir, cabotegravir, dolutegravir, and raltegravir were docked into the released pocket. All four can bridge both magnesium ions in their top pose on released replica 2, at 2.29–2.57 Å. Target engagement is plausible in the model. The ranking is not.",
+      "summary": "Bictegravir, cabotegravir, dolutegravir, and raltegravir were docked into the released pocket. All four can bridge both magnesium ions in their top pose on released replica 2, at 2.29\u20132.57 \u00c5. Target engagement is plausible in the model. The ranking is not.",
       "status": "stands",
       "topic": "integrase",
       "writeup": "integrase_xtal/RESULTS_20261204.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "4PA1", "href": "https://www.rcsb.org/structure/4PA1" }],
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261204_4PA1_released_INSTI_docking.png",
@@ -485,8 +566,8 @@
     {
       "id": "dec-05",
       "sort": "2026-12-05",
-      "dateLabel": "5–6 Dec 2026",
-      "shortDate": "5–6 Dec",
+      "dateLabel": "5\u20136 Dec 2026",
+      "shortDate": "5\u20136 Dec",
       "title": "Literature sweep, not written up",
       "summary": "Animal-free feline cell models, a divergent FIV env strain, and the status of NanoClaws. No write-up was saved for these two days.",
       "status": "literature",
@@ -507,7 +588,12 @@
       "topic": "integrase",
       "writeup": "integrase_xtal/RESULTS_20261207.txt",
       "writeupKind": "lab",
-      "structures": [{ "id": "4PA1", "href": "https://www.rcsb.org/structure/4PA1" }],
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
       "figures": [
         {
           "src": "renders/20261207_FIV_IN_consensus_crossdock.png",
@@ -522,7 +608,7 @@
       "dateLabel": "8 Dec 2026",
       "shortDate": "8 Dec",
       "title": "A study design for real EC50s",
-      "summary": "Study design only. No wet-lab work was performed. A costed in-vitro dose-response for four integrase inhibitors in FIV-infected feline cells, about $48,600 over 12 months, under EveryCat’s $50,000 cap. Docking could not rank the drugs. A cell assay could.",
+      "summary": "Study design only. No wet-lab work was performed. A costed in-vitro dose-response for four integrase inhibitors in FIV-infected feline cells, about $48,600 over 12 months, under EveryCat\u2019s $50,000 cap. Docking could not rank the drugs. A cell assay could.",
       "status": "proposal",
       "topic": "proposal",
       "writeup": "proposal/RESULTS_20261208.txt",
@@ -533,6 +619,26 @@
           "src": "renders/20261208_FIV_INSTI_invitro_proposal.png",
           "alt": "Figure of the proposed study: budget bars, a 252-well plate layout, a timeline, and the pre-registered decision rule.",
           "caption": "Budget, plate layout, timeline, and decision rule. Hypothetical. Nothing in this figure was measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-09",
+      "sort": "2026-12-09",
+      "dateLabel": "9 Dec 2026",
+      "shortDate": "9 Dec",
+      "title": "Why cART alone can\u2019t clear FIV: a reservoir model",
+      "summary": "Illustrative simulation, not a measured result. Kim et al. (Viruses 2023) put FIV-infected cats on dolutegravir + tenofovir + emtricitabine: blood counts normalised but viremia did not significantly drop, the signature of a latent reservoir. A 4-compartment model (healthy cells, infected cells, latent reservoir, free virus) shows cART crushing free virus in days while the reservoir decays slowly; adding a latency-reversing \u201cshock-and-kill\u201d agent shortens clearance dramatically. Rates are borrowed from HIV literature and not fitted to FIV. No cat should get human antiretrovirals without a vet.",
+      "status": "prediction",
+      "topic": "literature",
+      "writeup": "notes/2026-12-09_reservoir_decay_sim.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261209_FIV_reservoir_decay_sim.png",
+          "alt": "Chart of three simulated 3-year scenarios (no treatment, cART alone, cART plus latency reversal) showing free virus and latent reservoir over time.",
+          "caption": "Simulation only. Arbitrary-unit toy model with HIV-borrowed rates, not fitted to FIV data. Nothing in this figure was measured."
         }
       ]
     }
