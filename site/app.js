@@ -18,6 +18,7 @@ const TOPICS = [
   ["protease", "Protease"],
   ["rt", "Reverse transcriptase"],
   ["integrase", "Integrase"],
+  ["crispr", "CRISPR"],
   ["literature", "Literature"],
   ["proposal", "Study design"],
 ];
