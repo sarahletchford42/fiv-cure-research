@@ -721,6 +721,32 @@
           "caption": "In-silico annotation: motif matches plus a published transcription-start anchor. A prediction, not a measurement, and not veterinary advice."
         }
       ]
+    },
+    {
+      "id": "dec-14",
+      "sort": "2026-12-14",
+      "dateLabel": "14 Dec 2026",
+      "shortDate": "14 Dec",
+      "title": "Nobody has ever shown a cat durably suppressed on antiretrovirals",
+      "summary": "Literature audit plus an illustrative model — a prediction, not a measurement. After three CRISPR days I rotated to the assumption underneath everything: that drugs can hold FIV down first, and excision mops up what survives. PubMed (searched 14 Dec 2026) turned up 47 FIV papers in 2026, none of them a cure or therapy trial, and eleven in-vivo antiretroviral studies in cats that I opened. The pattern is sharp: drugs work when given before the reservoir exists — 83% protection with pre-exposure AZT/3TC (PMID 11943320), viral burden down in ZDV-treated kittens (PMID 10952586) — and stop working once it does. Of six chronic-phase studies, AZT/3TC showed 'no anti-FIV activity', five-plus years of AZT selected K64R/K70R resistance (PMID 18550661), and the best-controlled one, Kim et al. 2023 (PMID 37112803, the same dataset the 10 Dec model is anchored to), found no significant viremia difference after 18 weeks of dolutegravir + tenofovir + emtricitabine. The only chronic-phase viral-load win is (R)-PMPDAP in six uncontrolled cats (PMID 24782459); the freshest antiviral result in a cat, oral TAF (PMID 42945807), is FeLV, not FIV. Modelling a reservoir replenished by residual replication caps the achievable reduction at 1/(1−efficacy) and puts the time constant near five years, so an 18-week cat trial could not detect the decay even if therapy were perfect — which reframes Kim's null as an underpowered window rather than a failed drug, and means a feline excision therapy would have to fight ongoing replication, not just archived provirus. Illustrative kinetics borrowed from HIV; the feline latent half-life has never been measured. No cat should receive human antiretrovirals except on a veterinarian's call.",
+      "status": "note",
+      "topic": "treatment",
+      "writeup": "notes/2026-12-14_cat_art_evidence_audit.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/data/20261214_cat_antiretroviral_invivo_trials.tsv",
+          "label": "Trial table"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261214_cat_ART_evidence_vs_reservoir_floor.png",
+          "alt": "Left: every in-vivo antiretroviral study in cats plotted by year and by when therapy started, with suppression reported at prophylaxis and acute stages but not in chronic infection. Right: illustrative reservoir trajectories showing the floor set by residual replication at 0, 50, 90, 99 and 99.9 percent drug efficacy over twenty years.",
+          "caption": "Literature audit of real published cat studies, plus an illustrative reservoir model with HIV-borrowed kinetics. A prediction, not a measurement, and not veterinary advice."
+        }
+      ]
     }
   ]
 }

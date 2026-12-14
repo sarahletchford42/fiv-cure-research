@@ -1,0 +1,12 @@
+year	intervention	phase	n_treated	outcome	suppression_reported	pmid	url
+1993	ZDV (AZT), prophylactic	prophylaxis	0	prevents early viremia and CD4 decline, not primary infection	1	8381867	https://pubmed.ncbi.nlm.nih.gov/8381867/
+1995	AZT, field cats, 5 mg/kg TID	chronic	9	clinical recovery 6/9; no viral load measured; anemia/Heinz bodies	0	7495172	https://pubmed.ncbi.nlm.nih.gov/7495172/
+1995	ZDV, early	acute	NR	early suppression of viremia does not alter spread of infection	1	7749786	https://pubmed.ncbi.nlm.nih.gov/7749786/
+2000	ZDV monotherapy, 8-wk-old cats	acute	NR	viral burden significantly reduced in PBMC, plasma, thymus; thymic lesions and CD4 decline unchanged	1	10952586	https://pubmed.ncbi.nlm.nih.gov/10952586/
+2002	AZT/3TC, pre/at inoculation	prophylaxis	12	83% fully protected when started 3 d pre-inoculation; 33% at inoculation	1	11943320	https://pubmed.ncbi.nlm.nih.gov/11943320/
+2002	AZT/3TC, chronically infected	chronic	NR	no anti-FIV activity; severe adverse reactions in some cats	0	11943320	https://pubmed.ncbi.nlm.nih.gov/11943320/
+2008	AZT >5 yr, naturally infected	chronic	8	K64R / K70R RT substitutions in 25% / 37.5% of treated cats (resistance signature)	0	18550661	https://pubmed.ncbi.nlm.nih.gov/18550661/
+2011	Fozivudine tidoxil 45 mg/kg q12h	acute	6	plasma and cell-associated viremia down for first 2 wk only; all cats infected by wk 6; no adverse effects	1	21457319	https://pubmed.ncbi.nlm.nih.gov/21457319/
+2015	(R)-PMPDAP (tenofovir analogue)	chronic	6	Karnofsky 33%->65%, plasma viral load fell in most cats; uncontrolled, n=6, concurrent meds	1	24782459	https://pubmed.ncbi.nlm.nih.gov/24782459/
+2023	cART: DTG 2.5 + TFV 20 + FTC 40 mg/kg, 18 wk	chronic	6	blood dyscrasias normalised by wk 16, BUT no significant difference in viremia in blood or saliva vs placebo	0	37112803	https://pubmed.ncbi.nlm.nih.gov/37112803/
+2026	TAF 1.5/5/15 mg/kg x45 d (FeLV, not FIV)	chronic	NR	dose-dependent drop in tissue viral load, viremia and shedding; no obvious hepatic/renal toxicity	1	42945807	https://pubmed.ncbi.nlm.nih.gov/42945807/
