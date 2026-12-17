@@ -787,6 +787,35 @@
         }
       ],
       "figures": []
+    },
+    {
+      "id": "dec-17",
+      "sort": "2026-12-17",
+      "dateLabel": "17 Dec 2026",
+      "shortDate": "17 Dec",
+      "title": "Editing efficiency is cheap; delivery is the wall",
+      "summary": "Illustrative simulation - a prediction, not a measurement. Joins the conserved dual-LTR excision guides (Dec 11-13) to the Kim/Murphy-anchored reservoir model (Dec 9/10/15) and asks what in-vivo CRISPR excision must achieve to clear the FIV reservoir in a cat (teaching estimate ~1.3x10^8 latent cells, ~8.1 logs; 44-mo latent half-life borrowed from HIV, never measured in cats). Sweeping per-cell editing efficiency (eps) against delivery reach per dose (f) with quarterly dosing: 90%x90% clears in ~11 doses/2.8 yr; 95% reach x only 70% edit still clears in ~4.2 yr; but a near-perfect 99% editor reaching just 10% of the reservoir NEVER clears within a 15-yr lifespan. The cat-lifespan frontier is nearly vertical in f and flat in eps - delivery, not editing, moves it. Panel B adds the hard wall: because N0~1.3x10^8, a sanctuary fraction as small as ~8x10^-9 leaves a residual provirus no editor can reach, and realistic 0.1-10% sanctuaries leave 10^5-10^7 residual cells - the feline restatement of why EBT-101 did not sterilize in the first HIV excision trial (2024). Takeaway: the metric that matters for an FIV excision therapy is in-vivo biodistribution (why CD134-targeted NanoClaws-type delivery matters more than editor %), and a true sterilizing cure likely needs excision PLUS a sanctuary handler. Order-of-magnitude teaching values; re-randomised reach makes these optimistic. No cat should receive any experimental agent outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-17_crispr_excision_delivery_wall.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "label": "Kim 2023 (PMID 37112803)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37112803"
+        },
+        {
+          "label": "Murphy 2012 (PMID 22754653)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22754653"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261217_crispr_excision_delivery_wall.png",
+          "alt": "Left: heatmap of years of quarterly in-vivo CRISPR excision needed to clear the FIV reservoir across per-cell editing efficiency (x) and delivery reach per dose (y), with a white cat-lifespan frontier showing a low-delivery region that never clears. Right: log-log plot of residual un-excisable reservoir vs sanctuary fraction, crossing 1 cell near sanctuary ~8e-9."
+        }
+      ]
     }
   ]
 }
