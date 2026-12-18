@@ -816,6 +816,43 @@
           "alt": "Left: heatmap of years of quarterly in-vivo CRISPR excision needed to clear the FIV reservoir across per-cell editing efficiency (x) and delivery reach per dose (y), with a white cat-lifespan frontier showing a low-delivery region that never clears. Right: log-log plot of residual un-excisable reservoir vs sanctuary fraction, crossing 1 cell near sanctuary ~8e-9."
         }
       ]
+    },
+    {
+      "id": "dec-18",
+      "sort": "2026-12-18",
+      "dateLabel": "18 Dec 2026",
+      "shortDate": "18 Dec",
+      "title": "Sticky delivery and the CD134 targeting paradox",
+      "summary": "Illustrative simulation — a prediction, not a measurement. Stress-tests yesterday's Caveat #2 by replacing fresh per-dose re-randomisation with correlated ('sticky') delivery across quarterly CRISPR-excision doses (two-compartment Markov mixing model, same N0 ≈ 1.3×10⁸ latent cells, fixed editing ε = 90%, HIV-borrowed 44-month latent half-life). Grounded in two feline biology facts: tissue reservoirs in spleen, lymph nodes, gut, and B-cell follicles persist when blood is quiet (Eckstrand 2017, PMID 28384338), and CD134 (OX40) — NanoClaws's targeting address — is an activation-upregulated receptor (Shimojima 2004, PMID 14976315; de Parseval 2004, PMID 15326292; Reggeti 2008, PMID 18089752) whereas latent FIV sits in resting CD4⁺ T cells (Murphy 2012, PMID 22314004). Even 50% dose-to-dose stickiness (ρ) more than doubles time to clear at 90% reach (2.8 yr → 6.8 yr), pushes the 5-year reach requirement from 65.3% to 99.3%, and knocks 30% AAV-like delivery out of a cat's 15-year lifespan. Above a hard 'mixing wall' near ρ ≈ 82%, no reach below 100% clears within 15 years because the unreached compartment cannot drain fast enough — meaning CD134 targeting alone must be paired with something that lowers ρ (such as transient CD134 upregulation or a second resting-cell-accessible vector). Teaching parameters; no cat should receive any experimental agent outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-18_sticky_delivery_cd134.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/14976315/",
+          "label": "Shimojima 2004 (CD134, PMID 14976315)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/15326292/",
+          "label": "de Parseval 2004 (PMID 15326292)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/28384338/",
+          "label": "Eckstrand 2017 (tissue reservoirs, PMID 28384338)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/22314004/",
+          "label": "Murphy 2012 (latency, PMID 22314004)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261218_sticky_delivery_cd134.png",
+          "alt": "Left: heatmap of years of quarterly CRISPR excision to clear the FIV reservoir across per-dose reach f and dose-to-dose stickiness rho at fixed 90% editing efficiency, showing the 15-year cat-lifespan frontier bending sharply upward with stickiness. Right: required per-dose reach f vs stickiness rho for 5-, 10-, and 15-year clearance, showing a hard mixing wall near rho = 82% where even 99% reach fails within 15 years."
+        }
+      ]
     }
   ]
 }
