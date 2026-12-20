@@ -890,6 +890,52 @@
           "alt": "Left: heatmap of total 15-year log10 FIV reservoir reduction across initial dose-1 reach f0 and per-dose immune retention gamma, with a dashed clearance frontier near gamma 92-99.5% showing AAV, single-VLP, PEG-LNP, and PAM-LNP regimes all below clearance. Right: cumulative log10 reduction over doses 1 to 12 at f0=90%, comparing single-vector decay curves against a 3-dose orthogonal LNP-to-eVLP switch with and without CD134 stickiness."
         }
       ]
+    },
+    {
+      "id": "dec-20",
+      "sort": "2026-12-20",
+      "dateLabel": "20 Dec 2026",
+      "shortDate": "20 Dec",
+      "title": "HIV-to-FIV functional cure: can a 1.5–2.2 log debulk buy remission?",
+      "summary": "2026 human HIV trials (RIO, Peluso, Kiani) show durable ART-free control needs a small rebound spark and non-exhausted, stem-like CD8+ T cells — not zero proviruses. A Conway–Perelson bistability model shows Dec 19's 1.5–2.2 log CRISPR debulk can tip a bistable host into control (<50 c/mL), and pairing it with a CD8+ vaccine boost cuts the needed debulk from ~1.48 to ~0.92 logs. In cats, bnAbs are scarce (13% natural breadth), making suppressive cART plus conserved p24/RT T-cell vaccination the stronger translational path. Teaching simulation, not feline data.",
+      "status": "note",
+      "topic": "translation",
+      "writeup": "notes/2026-12-20_hiv_to_fiv_functional_cure.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42202839/",
+          "label": "Lee 2026 (RIO trial, PMID 42202839)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/41326736/",
+          "label": "Peluso 2026 (Combo PIC, PMID 41326736)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/41326735/",
+          "label": "Kiani 2026 (CD8 stemness, PMID 41326735)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25870266/",
+          "label": "Conway & Perelson 2015 (PTC model, PMID 25870266)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25395594/",
+          "label": "Bęczkowski 2015 (FIV nAb breadth, PMID 25395594)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
+          "label": "Yamamoto 2019 (FIV p24/RT T-cell vaccine, PMID 30717485)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261220_functional_cure_bistability.png",
+          "alt": "Left: Conway-Perelson phase diagram of CD8+ CTL killing potency m vs. pre-interruption reservoir debulking (0 to 3 logs), showing Always Rebound, Bistable Post-Treatment Control, and Viral Rebound zones, with Dec 19's 1.5-2.2 log CRISPR debulk window and a dashed curve showing how a 1.4x CD8+ vaccine proliferation boost shifts the control boundary downward. Right: 365-day post-ART plasma viral load trajectories for a representative bistable host (m=0.071), showing rebound at 0 or 1.1 log debulk vs. durable suppression below 50 copies/mL after either a 1.8 log CRISPR debulk or a 1.1 log debulk plus CD8+ vaccine boost.",
+          "caption": "Illustrative Conway–Perelson (PNAS 2015) post-treatment control bistability model connecting Dec 19's 1.5–2.2 log CRISPR debulk to CD8+ T-cell control and therapeutic vaccination (HIV-borrowed rates, teaching simulation)."
+        }
+      ]
     }
   ]
 }
