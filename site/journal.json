@@ -936,6 +936,54 @@
           "caption": "Illustrative Conway–Perelson (PNAS 2015) post-treatment control bistability model connecting Dec 19's 1.5–2.2 log CRISPR debulk to CD8+ T-cell control and therapeutic vaccination (HIV-borrowed rates, teaching simulation)."
         }
       ]
+    },
+    {
+      "id": "dec-21",
+      "sort": "2026-12-21",
+      "dateLabel": "21 Dec 2026",
+      "shortDate": "21 Dec",
+      "title": "Domestic cat MHC-I (FLA-E*01801) audit of FIV T-cell vaccine epitopes",
+      "summary": "Computational sequence and structural audit (prediction, not an in-vitro MHC binding measurement) following up Dec 20's functional-cure translation. Maps Yamamoto's protective multi-antigenic peptide FIV vaccine (MAP2v/3/4/5, Viruses 2019, 12/13 protected in Group 1bc) and proteome-wide Gag/Pol 9-mers onto verified domestic cat FIV-Fca GenBank isolates (77 Gag, 60 Pol; 88 wild-felid puma lentivirus Pol sequences filtered out) and the experimental feline MHC-I crystal structure FLA-E*01801 + FIV Gag40–48 RMA9 (PDB 5XMF, 2.1 Å, Liang et al. J Virol 2018; motif P1≠D via Glu63/Trp167 gate, P2∈{M,T,A,V,I,L,S}, P9∈{R,K} via Asp77/Asp116). Four findings: (1) the crystallized RMA9 peptide (RMANVSTGR) matches only 19.5% (15/77) of domestic cat FIV exactly because 80.5% carry an S→T polymorphism at the central TCR-facing P6 bulge; (2) Yamamoto's p24 MAP4 (FAPARMQCRAWYLEA) is 98.7% exact (76/77) and embeds FAPARMQCR with 100% FLA-E*01801 motif conservation; (3) extending MAP3 N-terminally by one native residue (T305) rescues a 96.1%-exact, 100%-motif-conserved FLA-E*01801 9-mer (TAEVKLYLK); and (4) proteome-wide scanning identifies two 100%-exact (60/60) Pol 9-mers (YTAFTLPRK, FIDWVPGHK) and a 98.7%-conserved p24 hotspot flanking MAP4. Never give cats experimental vaccines or human drugs outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "translation",
+      "writeup": "notes/2026-12-21_fiv_ctl_epitopes_flae01801.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "5XMM",
+          "href": "https://www.rcsb.org/structure/5XMM"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
+          "label": "Sahay & Yamamoto 2019 (MAP FIV vaccine, PMID 30717485)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/",
+          "label": "Liang 2018 (cat MHC-I FLA-E*01801, PMID 29263258)"
+        },
+        {
+          "href": "https://www.rcsb.org/structure/5XMF",
+          "label": "PDB 5XMF (FLA-E*01801 + FIV RMA9)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261221_5XMF_FLAE01801_RMA9_groove.png",
+          "alt": "Top-down 3D PyMOL render of domestic cat MHC-I FLA-E*01801 (PDB 5XMF, 2.1 Å) binding FIV Gag40–48 peptide RMANVSTGR, showing the A-pocket P1D gate (Glu63 at 2.72 Å, Trp167 at 3.24 Å), B-pocket P2 Met anchor, magenta P6 Ser polymorphic site (80.5% S→T in circulating FIV-Fca), and negatively charged F pocket (Asp77 at 2.79 Å, Asp116 at 2.81 Å) anchoring P9 Arg.",
+          "caption": "Experimental crystal structure of domestic cat MHC-I FLA-E*01801 bound to FIV Gag40–48 RMANVSTGR (PDB 5XMF, 2.1 Å; Liang et al., J Virol 2018), highlighting the A-pocket P1D gate, F-pocket basic anchor, and central P6 Ser→Thr polymorphism site."
+        },
+        {
+          "src": "renders/20261221_fiv_ctl_epitope_conservation.png",
+          "alt": "Two-panel horizontal bar chart auditing FIV T-cell vaccine epitopes across verified domestic cat FIV-Fca GenBank sequences (77 Gag, 60 Pol). Panel A compares exact match, <=1 mismatch, and FLA-E*01801 motif preservation for RMA9 (19% exact), MAP4 (99% exact, 100% motif), MAP3 (92% exact, 0% motif), T305+MAP3 (+1 aa extension rescuing 96% exact and 100% motif), MAP2-nat/MAP2v, and MAP5. Panel B ranks the top pan-FIV FLA-E*01801 motif 9-mers in Gag and Pol, led by 100%-exact Pol hits YTAFTLPRK and FIDWVPGHK and 98.7%-exact p24 hits around MAP4.",
+          "caption": "Computational conservation and FLA-E*01801 motif audit across verified domestic cat FIV-Fca Gag (n=77) and Pol (n=60) isolates (prediction, not an in-vitro binding assay)."
+        }
+      ]
     }
   ]
 }
