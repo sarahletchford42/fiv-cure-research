@@ -984,6 +984,66 @@
           "caption": "Computational conservation and FLA-E*01801 motif audit across verified domestic cat FIV-Fca Gag (n=77) and Pol (n=60) isolates (prediction, not an in-vitro binding assay)."
         }
       ]
+    },
+    {
+      "id": "dec-22",
+      "sort": "2026-12-22",
+      "dateLabel": "22 Dec 2026",
+      "shortDate": "22 Dec",
+      "title": "Multi-allele feline MHC-I pockets (5XMF, 7XQU, 7XQS/T) and a 6-peptide FIV cocktail",
+      "summary": "Prediction, not measurement. Structural comparison of all four experimental domestic-cat MHC-I (FLA-I) crystal structures — FLA-E*01801 (5XMF, 2.1 Å; Liang 2018), FLA-E*00301 (7XQU, 2.6 Å; Qiao 2025, PMID 40073263), and FLA-K*00701 (7XQS/7XQT, 2.69/2.8 Å) — shows tight α1–α2 backbone conservation (0.45–0.79 Å Cα RMSD after correcting 5XMF's +1 numbering offset) but a mutually exclusive C-terminal F-pocket split: both FLA-E alleles carry acidic Asp77/Asp116 (dual salt bridges to basic P9 Arg/Lys at 2.6–2.8 Å), whereas FLA-K*00701 swaps to neutral/hydrophobic Asn77/Val116 (anchoring aromatic P9 Phe). Meanwhile FLA-E*01801 and FLA-K*00701 share the Glu63/Trp167 P1D gate, while FLA-E*00301 naturally opens the A-pocket with Asn63/Ser167. Because no single 9-mer can bind both FLA-E and FLA-K, scanning 77 domestic-cat FIV-Fca Gag and 60 Pol sequences shows Yamamoto's MAP4 (Gag CA-MHR FAPARMQCRAWYLEA) is a natural 3-allele super-epitope (overlapping Dual-FLA-E FAPARMQCR at 98.7% and Strict-FLA-K PARMQCRAW at 100.0%), and a compact 6-peptide Gag+Pol cocktail (3 Dual-FLA-E + 3 Strict-FLA-K) reaches 100% isolate coverage across all three solved alleles. No crystal structure exists yet for classical locus FLA-H; never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-22_fla_multi_allele_pockets.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        },
+        {
+          "id": "7XQT",
+          "href": "https://www.rcsb.org/structure/7XQT"
+        }
+      ],
+      "links": [
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Okano 2020 (domestic cat FLA-I loci, Front Genet)",
+          "href": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2020.00750/full"
+        },
+        {
+          "label": "Sahay / Yamamoto 2019 (MAPs, PMID 30717485)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261222_fla_three_allele_pockets.png",
+          "alt": "Three-panel top-down 3D PyMOL comparison of aligned feline MHC-I peptide-binding grooves: FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS), highlighting A-pocket 63/167 and F-pocket 77/116 divergence.",
+          "caption": "Aligned α1–α2 grooves of all three solved domestic-cat MHC-I alleles (0.60–0.71 Å Cα RMSD): A-pocket P1 gate (purple) and F-pocket P9 bifurcation (red acidic D77/D116 vs green hydrophobic N77/V116)."
+        },
+        {
+          "src": "renders/20261222_fla_multi_allele_cocktail.png",
+          "alt": "Two-panel chart: left shows pocket-lining residue divergence across FLA-E*01801, FLA-E*00301, and FLA-K*00701; right shows exact domestic-cat FIV-Fca conservation and 3-allele coverage for Yamamoto MAP benchmarks and the proposed 6-peptide Gag/Pol cocktail.",
+          "caption": "Pocket-residue divergence (A) and FIV-Fca conservation + 3-allele coverage across Gag (n=77) and Pol (n=60) for Yamamoto MAPs and the 6-peptide multi-allele cocktail (B)."
+        }
+      ]
     }
   ]
 }
