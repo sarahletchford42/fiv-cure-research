@@ -1044,6 +1044,65 @@
           "caption": "Pocket-residue divergence (A) and FIV-Fca conservation + 3-allele coverage across Gag (n=77) and Pol (n=60) for Yamamoto MAPs and the 6-peptide multi-allele cocktail (B)."
         }
       ]
+    },
+    {
+      "id": "dec-23",
+      "sort": "2026-12-23",
+      "dateLabel": "23 Dec 2026",
+      "shortDate": "23 Dec",
+      "title": "115-allele domestic cat MHC-I pocket atlas (FLA-E, FLA-H, FLA-K) & late-Dec FIV sweep",
+      "summary": "Prediction, not measurement. Auditing all 291 aligned Felis catus classical MHC-I protein records in GenBank (115 unique α1–α2 alleles: 59 FLA-E, 28 FLA-H, 28 FLA-K) refines Dec 22's 3-crystal comparison: the F-pocket (77/116) split is trans-locus rather than locus-specific. Acidic F-pocket floors (D116/E116) dominate all three loci (93/115 = 80.9%, including 82.1% of FLA-K), making crystallized FLA-K*00701 (7XQS/T, N77/V116) a minority FLA-K variant (17.9% hydrophobic/neutral) and leaving 0/115 alleles with a basic floor. Uncrystallized FLA-H (n=28) is dominated by mono-acidic N77/D116 (53.6%) and hydrophobic F-pockets (21.4%), but carries a locus-defining D155/I156 D-pocket (71.4% vs 0% FLA-E, 3.6% FLA-K) and an open S167 A-pocket (42.9%). The real uncharacterized structural blind spot is the acidic E67 B-pocket (30/115 = 26.1% overall; 57.1% of FLA-K), with zero crystal structures yet. Late-Dec 2026 sweep (16–23 Dec) finds 0 new FIV cure, ART, CRISPR, or vaccine papers on PubMed or Europe PMC (2 wild-felid epidemiology papers indexed). Never give cats experimental agents or human drugs outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-23_fla_population_pocket_atlas.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        }
+      ],
+      "links": [
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Chamsai 2026 (wild felids Thailand, PMID 43195512)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43195512/"
+        },
+        {
+          "label": "Reeves 2026 (ocelot/bobcat Texas, PMID 43159628)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43159628/"
+        },
+        {
+          "label": "EveryCat Health Foundation",
+          "href": "https://everycat.org/"
+        },
+        {
+          "label": "Ghent NanoClaws (FWO 1SA1V26N)",
+          "href": "https://research.ugent.be/web/result/project/eb0e0c55-b32a-11f0-b2ed-81f632bafbf2/details/en"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261223_fla_population_pocket_atlas.png",
+          "alt": "Two-panel population atlas of domestic cat classical MHC-I pockets across 115 unique GenBank α1–α2 alleles (59 FLA-E, 28 FLA-H, 28 FLA-K). Panel A shows 100% stacked horizontal bars of F-pocket (77/116) supertypes: 80.9% carry an acidic floor (D116/E116), 13.9% hydrophobic/neutral (including minority FLA-K*00701 7XQS/T), and 0% basic. Panel B compares secondary pocket features across loci, highlighting FLA-H's 71% D155/I156 D-pocket and 43% open S167 A-pocket, plus the uncrystallized acidic E67 B-pocket in 57% of FLA-K and 32% of FLA-H.",
+          "caption": "Population-level pocket atlas across 115 unique Felis catus classical MHC-I alleles in GenBank (291 aligned records): trans-locus F-pocket supertypes (A) and B-, A-, and D-pocket divergence including uncrystallized FLA-H and E67 alleles (B). Prediction, not binding measurement."
+        }
+      ]
     }
   ]
 }
