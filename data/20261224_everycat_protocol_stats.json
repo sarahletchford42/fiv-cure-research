@@ -1,0 +1,72 @@
+{
+  "aim1_alleles": 6,
+  "aim1_peptides": 14,
+  "aim1_total_reactions": 84,
+  "aim2_n_fiv_pos": 24,
+  "aim2_n_fiv_neg": 8,
+  "aim2_total_cats": 32,
+  "aim2_power_at_n24": {
+    "p1_30pct": {
+      "n": 24,
+      "k_crit": 6,
+      "exact_alpha": 0.0277,
+      "power": 0.7712
+    },
+    "p1_35pct": {
+      "n": 24,
+      "k_crit": 6,
+      "exact_alpha": 0.0277,
+      "power": 0.8956
+    },
+    "p1_40pct": {
+      "n": 24,
+      "k_crit": 6,
+      "exact_alpha": 0.0277,
+      "power": 0.96
+    },
+    "p1_50pct": {
+      "n": 24,
+      "k_crit": 6,
+      "exact_alpha": 0.0277,
+      "power": 0.9967
+    }
+  },
+  "aim2_e67_carrier_prob_ge8": {
+    "freq_40pct": 0.8081,
+    "freq_50pct": 0.968,
+    "freq_60pct": 0.9978
+  },
+  "budget_items": [
+    {
+      "item": "Aim 1: Recombinant FLA-I (6 alleles + fB2m) & 14 synthetic peptides (>95% HPLC)",
+      "usd": 11850
+    },
+    {
+      "item": "Aim 1: Refolding, SEC & CD/DSF Tm consumables (84 reactions)",
+      "usd": 4600
+    },
+    {
+      "item": "Aim 2: Mabtech Cat IFN-\u03b3 ELISpot Flex (6 \u00d7 4-plate kits @ $690 + plates)",
+      "usd": 6420
+    },
+    {
+      "item": "Aim 2: PBMC isolation, blood draws & client-cat clinic stipends (n = 32)",
+      "usd": 4800
+    },
+    {
+      "item": "Aim 2: FLA-E/H/K amplicon NGS genotyping (32 cats, barcoded)",
+      "usd": 5280
+    },
+    {
+      "item": "Research Technician salary & fringe (0.25 FTE \u00d7 12 mo)",
+      "usd": 13500
+    },
+    {
+      "item": "Open-access publication fee (EveryCat cap \u2264 $2,000)",
+      "usd": 2000
+    }
+  ],
+  "budget_total_usd": 48450,
+  "everycat_cap_usd": 50000,
+  "everycat_headroom_usd": 1550
+}

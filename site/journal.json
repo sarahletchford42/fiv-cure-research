@@ -1103,6 +1103,61 @@
           "caption": "Population-level pocket atlas across 115 unique Felis catus classical MHC-I alleles in GenBank (291 aligned records): trans-locus F-pocket supertypes (A) and B-, A-, and D-pocket divergence including uncrystallized FLA-H and E67 alleles (B). Prediction, not binding measurement."
         }
       ]
+    },
+    {
+      "id": "dec-24",
+      "sort": "2026-12-24",
+      "dateLabel": "24 Dec 2026",
+      "shortDate": "24 Dec",
+      "title": "EveryCat $48.5K pilot protocol: 6-allele FLA-I refolding & FIV+ cat IFN-γ ELISpot",
+      "summary": "Hypothetical experimental protocol & power simulation (not yet funded or executed). Translates Dec 21–23's feline MHC-I findings into a 12-month pilot grant compliant with the open 2027 Spring EveryCat Health Foundation RFP (closes 15 Jan 2027; $50,000 cap, $0 indirects/PI salary). Aim 1 tests 6 recombinant FLA-I alleles — crystallized benchmarks FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS) plus uncrystallized majority E67 FLA-K*003:05 (YHA50180), canonical FLA-H*001:01 (UYL89724), and E67 FLA-H*003:01 (UYL89731) — against 14 peptides (C1–C6 cocktail, 4 P2-R/K/N E67 falsification probes, and 4 controls; 84 refolding + CD/DSF Tm reactions) with pre-registered ΔTm ≥ +5 °C and E67 ΔΔTm ≥ +6 °C gates. Aim 2 runs ex-vivo Mabtech Cat IFN-γ ELISpot + FLA-E/H/K amplicon genotyping on routine venous blood draws from n=24 naturally FIV+ and n=8 FIV-negative client-owned cats (no experimental infection; 89.6% exact binomial power at 35% true responder breadth and 96.0% at 40% vs 10% null, k ≥ 6). Itemized direct budget totals $48,450 ($1,550 headroom). Never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
+      "status": "protocol",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-24_everycat_flai_elispot_protocol.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        }
+      ],
+      "links": [
+        {
+          "label": "EveryCat 2027 Spring RFP (closes 15 Jan 2027)",
+          "href": "https://everycat.org/wp-content/uploads/2026/11/2027-Spring-EveryCat-RFP.pdf"
+        },
+        {
+          "label": "Mabtech Cat IFN-γ ELISpot Flex (MT131/MT114)",
+          "href": "https://www.mabtech.com/products/elispot-flex-cat-ifn-g-alp-3122-2a-0"
+        },
+        {
+          "label": "Dean 2004 (FIV IFN-γ ELISpot, PMID 15182995)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/15182995/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801 refolding/CD, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261224_everycat_validation_protocol.png",
+          "alt": "Three-panel protocol design figure: Panel A shows the 6-allele by 14-peptide Aim 1 biochemical refolding and Tm assay matrix (84 reactions testing C1–C6, four E67 P2-probe variants, and four controls across solved FLA-E/K benchmarks and uncrystallized FLA-K*003:05 and FLA-H alleles). Panel B shows exact binomial statistical power curves for Aim 2 ex-vivo feline IFN-γ ELISpot across n=10–36 FIV+ client-owned cats (89.6% power at 35% breadth, 96.0% at 40% for n=24, k≥6 vs 10% null). Panel C shows the itemized 12-month EveryCat-compliant direct budget totaling $48,450 under the $50,000 cap.",
+          "caption": "Hypothetical 12-month EveryCat pilot protocol: 6-allele × 14-peptide biochemical refolding/Tm matrix (A), Aim 2 exact binomial ELISpot power curves for n=24 FIV+ client-owned cats (B), and $48,450 direct budget compliant with the 2027 Spring EveryCat RFP (C)."
+        }
+      ]
     }
   ]
 }
