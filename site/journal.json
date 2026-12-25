@@ -1158,6 +1158,56 @@
           "caption": "Hypothetical 12-month EveryCat pilot protocol: 6-allele × 14-peptide biochemical refolding/Tm matrix (A), Aim 2 exact binomial ELISpot power curves for n=24 FIV+ client-owned cats (B), and $48,450 direct budget compliant with the 2027 Spring EveryCat RFP (C)."
         }
       ]
+    },
+    {
+      "id": "dec-25",
+      "sort": "2026-12-25",
+      "dateLabel": "25 Dec 2026",
+      "shortDate": "25 Dec",
+      "title": "HIV-to-FIV latency audit: why Tat/TAR drugs fail in cats & why sirolimus (Felycin-CA1) leads block-and-lock",
+      "summary": "In-silico sequence audit & literature synthesis (prediction, not a clinical measurement). Compares all 7 domestic-cat FIV 5′ LTRs (subtypes A, B, C, UK, China) against HIV-1 HXB2 (K03455.1) and maps 8 HIV-1 latency-modifying drug classes onto feline biology and veterinary pharmacology. Across 7/7 FIV-Fca LTRs, canonical NF-κB (0/7 vs 2× in HIV-1), Sp1 GC-boxes (0/7 vs 3×), and the 59-nt TAR RNA stem-loop are absent, while AP-1 (7/7), AP-4 (7/7), C/EBP (7/7), and ATF/CREB (7/7, locked at exactly 28 bp upstream of TATA) are conserved; FIV OrfA acts via U3/ATF and Golgi-retains CD134 rather than mimicking HIV-1 Tat. Consequently, Tat/TAR block-and-lock (dCA) and CpG demethylation (5-aza-dC, refuted in FIV by Murphy 2012) do not translate. Among shock-and-kill LRAs, SAHA (vorinostat) already has ex-vivo and in-vivo cat proof-of-concept (250 mg/m² PO, McDonnel 2014) but remains bottlenecked by unproven chronic-FIV cART and CTL killing. Among block-and-lock candidates, host-pathway Tat-independent mTOR inhibition (Besnard 2016) stands out as the cleanest near-term ex-vivo bench test because delayed-release sirolimus (Felycin-CA1) received FDA conditional approval for cats in March 2025 — still untested in FIV; never give experimental or human drugs to cats outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "latency",
+      "writeup": "notes/2026-12-25_fiv_ltr_latency_translation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "label": "Chatterji 2002 (FIV OrfA/ATF, PMID 12208941)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/12208941/"
+        },
+        {
+          "label": "McDonnel 2014 (SAHA in FIV+ cats, PMID 24954265)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/24954265/"
+        },
+        {
+          "label": "Murphy 2012 (No LTR hypermethylation, PMID 22846918)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/22846918/"
+        },
+        {
+          "label": "Mediouni 2019 (dCA binds HIV Tat, PMID 30723126)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30723126/"
+        },
+        {
+          "label": "Pellaers 2025 (ZL0580 + LEDGINs, PMID 40335477)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40335477/"
+        },
+        {
+          "label": "Besnard 2016 (mTOR Tat-indep., PMID 27978436)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/27978436/"
+        },
+        {
+          "label": "FDA CVM Felycin-CA1 (sirolimus for cats, 2025)",
+          "href": "https://www.fda.gov/animal-veterinary/cvm-updates/fda-conditionally-approves-drug-management-ventricular-hypertrophy-cats"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261225_fiv_ltr_latency_translation.png",
+          "alt": "Two-panel comparison of HIV-1 HXB2 (634 bp) vs FIV-Fca Petaluma (355 bp) 5' LTR regulatory anatomy (Panel A, showing 0/7 canonical NF-kB, 0/7 Sp1, and absent TAR stem-loop vs 7/7 AP-1, AP-4, C/EBP, and ATF/CREB locked 28 bp upstream of TATA) and an 8-row HIV-to-FIV latency-modifying drug translation matrix across Block-and-Lock and Shock-and-Kill (Panel B, highlighting sirolimus/Felycin-CA1 as top ex-vivo block-and-lock candidate and SAHA as existing in-vivo cat proof-of-concept).",
+          "caption": "Scaled 5′ LTR comparison of HIV-1 HXB2 vs FIV-Fca (7 isolates) showing why Tat/TAR block-and-lock fails in cats (A), and an 8-class HIV-to-FIV latency translation matrix scoring target conservation, FIV evidence, and feline pharmacology (B). In-silico & literature synthesis, not clinical advice."
+        }
+      ]
     }
   ]
 }

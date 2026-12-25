@@ -1,0 +1,572 @@
+{
+  "date": "2026-12-25",
+  "n_fiv_isolates": 7,
+  "fiv_motif_conservation": {
+    "AP-1": "7/7",
+    "AP-4": "7/7",
+    "C/EBP_consensus": "7/7",
+    "ATF/CREB": "7/7",
+    "NF-kB_canonical": "0/7",
+    "Sp1_GCbox": "0/7",
+    "TATA": "7/7",
+    "PolyA": "7/7"
+  },
+  "fiv_atf_to_tata_spacings_bp": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+  ],
+  "hiv1_hxb2": {
+    "accession": "K03455.1",
+    "ltr_len_bp": 634,
+    "U3_bp": [
+      1,
+      454
+    ],
+    "R_bp": [
+      455,
+      550
+    ],
+    "U5_bp": [
+      551,
+      634
+    ],
+    "NF_kB_canonical": [
+      {
+        "start": 350,
+        "end": 359,
+        "seq": "GGGACTTTCC"
+      },
+      {
+        "start": 364,
+        "end": 373,
+        "seq": "GGGACTTTCC"
+      }
+    ],
+    "Sp1_3x_region": [
+      378,
+      408
+    ],
+    "TATA_CATATAAG": [
+      426,
+      433
+    ],
+    "TAR_stem_loop_bp": [
+      455,
+      513
+    ],
+    "PolyA": [
+      {
+        "start": 527,
+        "end": 532,
+        "seq": "AATAAA"
+      }
+    ]
+  },
+  "fiv_isolates": [
+    {
+      "accession": "M25381.1",
+      "label": "Petaluma subtype_A_(USA)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 93,
+            "end": 99,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 115,
+            "end": 120,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 159,
+            "end": 164,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 187,
+            "end": 192,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 269,
+            "end": 274,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "M36968.1",
+      "label": "PPR subtype_A_(San_Diego)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 92,
+            "end": 98,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 82,
+            "end": 87,
+            "seq": "CAGCTG"
+          },
+          {
+            "start": 114,
+            "end": 119,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 158,
+            "end": 163,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 186,
+            "end": 191,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 268,
+            "end": 273,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "U11820.1",
+      "label": "USIL2489-7B subtype_B_(USA)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 93,
+            "end": 99,
+            "seq": "TGAGTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 83,
+            "end": 88,
+            "seq": "CAGCTG"
+          },
+          {
+            "start": 114,
+            "end": 119,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          },
+          {
+            "start": 177,
+            "end": 185,
+            "seq": "TTGTGAAAG"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 158,
+            "end": 163,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 186,
+            "end": 191,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 268,
+            "end": 273,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "AY600517.1",
+      "label": "FIV-C36 subtype_C_(Canada)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 92,
+            "end": 98,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 106,
+            "end": 111,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          },
+          {
+            "start": 192,
+            "end": 200,
+            "seq": "TTTGGAAAG"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 150,
+            "end": 155,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 178,
+            "end": 183,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 260,
+            "end": 265,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "AF474246.1",
+      "label": "subtypeC-PGMR subtype_C",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 92,
+            "end": 98,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 82,
+            "end": 87,
+            "seq": "CAGCTG"
+          },
+          {
+            "start": 106,
+            "end": 111,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          },
+          {
+            "start": 65,
+            "end": 73,
+            "seq": "TTAAGTAAT"
+          },
+          {
+            "start": 192,
+            "end": 200,
+            "seq": "TTTGGAAAG"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 150,
+            "end": 155,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 178,
+            "end": 183,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 260,
+            "end": 265,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "MF352016.1",
+      "label": "CHN17 subtype_(China)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 101,
+            "end": 107,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 91,
+            "end": 96,
+            "seq": "CAGCTG"
+          },
+          {
+            "start": 154,
+            "end": 159,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          },
+          {
+            "start": 135,
+            "end": 143,
+            "seq": "TGAAGAAAT"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 198,
+            "end": 203,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 226,
+            "end": 231,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 308,
+            "end": 313,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    },
+    {
+      "accession": "X57002.1",
+      "label": "GL8/UK subtype_(UK_genomic_RNA)",
+      "hits": {
+        "AP-1": [
+          {
+            "start": 93,
+            "end": 99,
+            "seq": "TGACTCA"
+          }
+        ],
+        "AP-4": [
+          {
+            "start": 115,
+            "end": 120,
+            "seq": "CAGCTG"
+          }
+        ],
+        "C/EBP_consensus": [
+          {
+            "start": 21,
+            "end": 29,
+            "seq": "TGAAGAAAT"
+          }
+        ],
+        "ATF/CREB": [
+          {
+            "start": 165,
+            "end": 170,
+            "seq": "TGACGT"
+          }
+        ],
+        "NF-kB_canonical": [],
+        "Sp1_GCbox": [],
+        "TATA": [
+          {
+            "start": 193,
+            "end": 198,
+            "seq": "TATATA"
+          }
+        ],
+        "PolyA": [
+          {
+            "start": 275,
+            "end": 280,
+            "seq": "AATAAA"
+          }
+        ]
+      },
+      "atf_to_tata_bp": 28
+    }
+  ],
+  "translation_matrix": [
+    {
+      "name": "dCA (Tat/TAR inhibitor)",
+      "mode": "Block-and-Lock",
+      "target_score": 0,
+      "target_txt": "Absent (no Tat/TAR)",
+      "fiv_score": 0,
+      "fiv_txt": "None (target missing)",
+      "vet_score": 0,
+      "vet_txt": "No feline PK",
+      "verdict": "Does not translate",
+      "verdict_score": 0
+    },
+    {
+      "name": "ZL0580 (BRD4 modulator)",
+      "mode": "Block-and-Lock",
+      "target_score": 1,
+      "target_txt": "Partial (no Tat arm)",
+      "fiv_score": 0,
+      "fiv_txt": "Untested in FIV",
+      "vet_score": 0,
+      "vet_txt": "No feline PK",
+      "verdict": "Low priority",
+      "verdict_score": 1
+    },
+    {
+      "name": "LEDGINs (LEDGF/p75\u2013IN)",
+      "mode": "Block-and-Lock",
+      "target_score": 2,
+      "target_txt": "Conserved (de novo only)",
+      "fiv_score": 1,
+      "fiv_txt": "Target validated; untested",
+      "vet_score": 0,
+      "vet_txt": "No feline PK",
+      "verdict": "Acute / ART-start only",
+      "verdict_score": 1
+    },
+    {
+      "name": "JAK 1/2i (baricitinib)",
+      "mode": "Block-and-Lock",
+      "target_score": 2,
+      "target_txt": "Host cytokine / STAT",
+      "fiv_score": 0,
+      "fiv_txt": "Untested in FIV",
+      "vet_score": 1,
+      "vet_txt": "Class exp. (oclacitinib)",
+      "verdict": "Plausible (needs ex-vivo)",
+      "verdict_score": 2
+    },
+    {
+      "name": "mTORi (sirolimus / Felycin)",
+      "mode": "Block-and-Lock",
+      "target_score": 2,
+      "target_txt": "Tat-indep. host mTOR",
+      "fiv_score": 0,
+      "fiv_txt": "Untested in FIV",
+      "vet_score": 3,
+      "vet_txt": "FDA cond. appr. (2025)",
+      "verdict": "Top B&L ex-vivo test",
+      "verdict_score": 3
+    },
+    {
+      "name": "HDACi (SAHA / vorinostat)",
+      "mode": "Shock-and-Kill",
+      "target_score": 3,
+      "target_txt": "Deacetylated H3 / Pol II",
+      "fiv_score": 3,
+      "fiv_txt": "Ex-vivo + in-vivo cats",
+      "vet_score": 2,
+      "vet_txt": "Cat PO PK (250 mg/m2)",
+      "verdict": "Needs cART + CTL kill",
+      "verdict_score": 2
+    },
+    {
+      "name": "PKC agonist (prostratin)",
+      "mode": "Shock-and-Kill",
+      "target_score": 2,
+      "target_txt": "Host PKC / AP-1",
+      "fiv_score": 1,
+      "fiv_txt": "Dual (+/- IL-2) in MYA-1",
+      "vet_score": 0,
+      "vet_txt": "No feline PK / tox risk",
+      "verdict": "Mixed / low priority",
+      "verdict_score": 1
+    },
+    {
+      "name": "DNMTi (5-aza-dC)",
+      "mode": "Shock-and-Kill",
+      "target_score": 0,
+      "target_txt": "No LTR hypermethylation",
+      "fiv_score": 0,
+      "fiv_txt": "Refuted (Murphy 2012)",
+      "vet_score": 0,
+      "vet_txt": "Not indicated",
+      "verdict": "Does not translate",
+      "verdict_score": 0
+    }
+  ]
+}
