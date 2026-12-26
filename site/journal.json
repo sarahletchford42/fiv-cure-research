@@ -1208,6 +1208,52 @@
           "caption": "Scaled 5′ LTR comparison of HIV-1 HXB2 vs FIV-Fca (7 isolates) showing why Tat/TAR block-and-lock fails in cats (A), and an 8-class HIV-to-FIV latency translation matrix scoring target conservation, FIV evidence, and feline pharmacology (B). In-silico & literature synthesis, not clinical advice."
         }
       ]
+    },
+    {
+      "id": "dec-26",
+      "sort": "2026-12-26",
+      "dateLabel": "26 Dec 2026",
+      "shortDate": "26 Dec",
+      "title": "FIV integrase LEDGIN pocket audit (PDB 4PA1): why HIV-1/HIV-2 LEDGINs clash while LEDGF/p75 fits",
+      "summary": "Superposing the wild-type FIV integrase crystal (PDB 4PA1, 0.82–0.91 Å Cα RMSD) onto HIV-1 LEDGIN and LEDGF/p75 dimer co-crystals (4NYF, 3LPU, 2B4J) shows 18 of 19 pocket residues diverge and are 90–100% fixed across 60 domestic-cat FIV-Fca isolates. Unlike HIV-2's A128M, FIV carries G130 at position 128 but erects a hard steric/electrostatic wall at A129→V131 (bulkier L131 in 90% of field FIV; 2.01–2.31 Å clash), T125→K127 (2.53 Å), and A98→V100 (2.60 Å) — clashing with BI 224436 and LEDGIN-6 while sparing LEDGF/p75 (3.53–4.74 Å). Structural prediction only, not a binding assay or docking ranking.",
+      "status": "note",
+      "topic": "integrase",
+      "writeup": "notes/2026-12-26_fiv_ledgin_pocket_audit.md",
+      "writeupKind": "markdown",
+      "structures": [
+        "4PA1",
+        "4NYF",
+        "3LPU",
+        "2B4J"
+      ],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25199694/",
+          "label": "Galilee & Alian 2014 (FIV IN 4PA1, PMID 25199694)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/24900852/",
+          "label": "Fader 2014 (BI 224436 4NYF, PMID 24900852)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/20473303/",
+          "label": "Christ 2010 (LEDGIN-6 3LPU, PMID 20473303)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/16260736/",
+          "label": "Cherepanov 2005 (LEDGF IBD 2B4J, PMID 16260736)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42037386/",
+          "label": "Bruggemans 2026 (GS-9822 / HIV-2, PMID 42037386)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261226_ledgin_pocket_audit.png",
+          "alt": "Three-panel structural audit of the FIV integrase (PDB 4PA1) LEDGIN dimer-interface pocket vs HIV-1 co-crystals (4NYF BI 224436, 3LPU LEDGIN-6, 2B4J LEDGF/p75 IBD). Panel A: PyMOL 3D superposition showing FIV Chain B rigid-wall residues V131 (L in 90% field FIV) and K127 clashing with BI 224436 (red dashes, 2.3 and 2.5 Å) while sparing LEDGF/p75 D366. Panel B: Minimum heavy-atom distances across 14 pocket residues separating the rigid Chain B wall from the flexible apo Chain A alpha4/alpha5 loop. Panel C: Conservation across 60 domestic-cat FIV-Fca Pol isolates showing 90-100% fixation of pocket divergence."
+        }
+      ]
     }
   ]
 }

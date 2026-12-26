@@ -1,0 +1,656 @@
+{
+  "date": "2026-12-26",
+  "structures": {
+    "fiv": {
+      "pdb": "4PA1",
+      "res_A": 1.84,
+      "pmid": 25199694,
+      "note": "Monomeric FIV IN CCD crystal (engineered F187K); canonical dimer reconstructed by superposing 2 copies onto 4NYF chains A & B"
+    },
+    "hiv_bi224436": {
+      "pdb": "4NYF",
+      "res_A": 1.9,
+      "pmid": 24900852,
+      "ligand": "4BI (BI 224436)"
+    },
+    "hiv_ledgin6": {
+      "pdb": "3LPU",
+      "res_A": 1.95,
+      "pmid": 20473303,
+      "ligand": "976 (LEDGIN-6 / CX04328)"
+    },
+    "hiv_ledgf": {
+      "pdb": "2B4J",
+      "res_A": 2.02,
+      "pmid": 16260736,
+      "partner": "LEDGF/p75 IBD"
+    }
+  },
+  "superposition_ca_rmsd_A": {
+    "4PA1_A_to_4NYF_A": {
+      "rmsd": 0.912,
+      "n_atoms": 127
+    },
+    "4PA1_B_to_4NYF_B": {
+      "rmsd": 0.82,
+      "n_atoms": 118
+    },
+    "2B4J_to_4NYF": {
+      "rmsd": 0.337,
+      "n_atoms": 236
+    },
+    "3LPU_to_4NYF": {
+      "rmsd": 0.389,
+      "n_atoms": 231
+    }
+  },
+  "pdb_4pa1_vs_wt_petaluma_diffs": [],
+  "n_fiv_fca_pol_aligned": 60,
+  "pocket_residues": [
+    {
+      "chain": "A",
+      "hiv_resnum": 167,
+      "hiv_aa": "D",
+      "hiv_label": "A:D167",
+      "fiv_resnum": 169,
+      "fiv_aa": "P",
+      "fiv_label": "A:P169",
+      "ca_dist_A": 0.72,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 7.14,
+      "d_fiv_4bi": 8.57,
+      "fiv_4bi_pair": [
+        "C",
+        "O13"
+      ],
+      "d_hiv_976": 7.47,
+      "d_fiv_976": 8.89,
+      "fiv_976_pair": [
+        "C",
+        "O1"
+      ],
+      "d_hiv_ibd": 3.11,
+      "d_fiv_ibd": 3.88,
+      "fiv_fca_consensus": "P",
+      "fiv_fca_pct": 98.3,
+      "fiv_fca_dist": {
+        "P": 59,
+        "S": 1
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 168,
+      "hiv_aa": "Q",
+      "hiv_label": "A:Q168",
+      "fiv_resnum": 170,
+      "fiv_aa": "E",
+      "fiv_label": "A:E170",
+      "ca_dist_A": 1.49,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.8,
+      "d_fiv_4bi": 5.17,
+      "fiv_4bi_pair": [
+        "O",
+        "C22"
+      ],
+      "d_hiv_976": 3.71,
+      "d_fiv_976": 5.06,
+      "fiv_976_pair": [
+        "O",
+        "C18"
+      ],
+      "d_hiv_ibd": 3.14,
+      "d_fiv_ibd": 4.01,
+      "fiv_fca_consensus": "E",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "E": 60
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 169,
+      "hiv_aa": "A",
+      "hiv_label": "A:A169",
+      "fiv_resnum": 171,
+      "fiv_aa": "T",
+      "fiv_label": "A:T171",
+      "ca_dist_A": 1.76,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.47,
+      "d_fiv_4bi": 3.42,
+      "fiv_4bi_pair": [
+        "C",
+        "O13"
+      ],
+      "d_hiv_976": 3.71,
+      "d_fiv_976": 3.73,
+      "fiv_976_pair": [
+        "C",
+        "O1"
+      ],
+      "d_hiv_ibd": 3.51,
+      "d_fiv_ibd": 2.64,
+      "fiv_fca_consensus": "T",
+      "fiv_fca_pct": 98.3,
+      "fiv_fca_dist": {
+        "T": 59,
+        "V": 1
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 170,
+      "hiv_aa": "E",
+      "hiv_label": "A:E170",
+      "fiv_resnum": 172,
+      "fiv_aa": "T",
+      "fiv_label": "A:T172",
+      "ca_dist_A": 2.72,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 2.75,
+      "d_fiv_4bi": 1.11,
+      "fiv_4bi_pair": [
+        "OG1",
+        "O13"
+      ],
+      "d_hiv_976": 2.93,
+      "d_fiv_976": 1.07,
+      "fiv_976_pair": [
+        "OG1",
+        "O1"
+      ],
+      "d_hiv_ibd": 2.3,
+      "d_fiv_ibd": 1.16,
+      "fiv_fca_consensus": "T",
+      "fiv_fca_pct": 96.7,
+      "fiv_fca_dist": {
+        "T": 58,
+        "S": 2
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 171,
+      "hiv_aa": "H",
+      "hiv_label": "A:H171",
+      "fiv_resnum": 173,
+      "fiv_aa": "S",
+      "fiv_label": "A:S173",
+      "ca_dist_A": 1.93,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 2.9,
+      "d_fiv_4bi": 1.72,
+      "fiv_4bi_pair": [
+        "CB",
+        "O14"
+      ],
+      "d_hiv_976": 3.23,
+      "d_fiv_976": 1.6,
+      "fiv_976_pair": [
+        "OG",
+        "O2"
+      ],
+      "d_hiv_ibd": 2.77,
+      "d_fiv_ibd": 1.67,
+      "fiv_fca_consensus": "S",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "S": 60
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 173,
+      "hiv_aa": "K",
+      "hiv_label": "A:K173",
+      "fiv_resnum": 175,
+      "fiv_aa": "D",
+      "fiv_label": "A:D175",
+      "ca_dist_A": 1.7,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 4.99,
+      "d_fiv_4bi": 4.8,
+      "fiv_4bi_pair": [
+        "CB",
+        "C27"
+      ],
+      "d_hiv_976": 5.69,
+      "d_fiv_976": 5.07,
+      "fiv_976_pair": [
+        "N",
+        "O2"
+      ],
+      "d_hiv_ibd": 5.87,
+      "d_fiv_ibd": 5.09,
+      "fiv_fca_consensus": "D",
+      "fiv_fca_pct": 96.7,
+      "fiv_fca_dist": {
+        "D": 58,
+        "E": 1,
+        "Q": 1
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 174,
+      "hiv_aa": "T",
+      "hiv_label": "A:T174",
+      "fiv_resnum": 176,
+      "fiv_aa": "N",
+      "fiv_label": "A:N176",
+      "ca_dist_A": 1.68,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 2.79,
+      "d_fiv_4bi": 2.11,
+      "fiv_4bi_pair": [
+        "OD1",
+        "C26"
+      ],
+      "d_hiv_976": 2.56,
+      "d_fiv_976": 2.22,
+      "fiv_976_pair": [
+        "ND2",
+        "C15"
+      ],
+      "d_hiv_ibd": 2.9,
+      "d_fiv_ibd": 2.59,
+      "fiv_fca_consensus": "N",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "N": 60
+      }
+    },
+    {
+      "chain": "A",
+      "hiv_resnum": 178,
+      "hiv_aa": "M",
+      "hiv_label": "A:M178",
+      "fiv_resnum": 180,
+      "fiv_aa": "L",
+      "fiv_label": "A:L180",
+      "ca_dist_A": 1.22,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 4.52,
+      "d_fiv_4bi": 4.3,
+      "fiv_4bi_pair": [
+        "CD1",
+        "CL"
+      ],
+      "d_hiv_976": 4.97,
+      "d_fiv_976": 5.38,
+      "fiv_976_pair": [
+        "CD1",
+        "C18"
+      ],
+      "d_hiv_ibd": 4.56,
+      "d_fiv_ibd": 4.68,
+      "fiv_fca_consensus": "L",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "L": 60
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 95,
+      "hiv_aa": "Q",
+      "hiv_label": "B:Q95",
+      "fiv_resnum": 97,
+      "fiv_aa": "D",
+      "fiv_label": "B:D97",
+      "ca_dist_A": 0.76,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.38,
+      "d_fiv_4bi": 3.24,
+      "fiv_4bi_pair": [
+        "O",
+        "C25"
+      ],
+      "d_hiv_976": 3.49,
+      "d_fiv_976": 3.74,
+      "fiv_976_pair": [
+        "OD1",
+        "C16"
+      ],
+      "d_hiv_ibd": 3.78,
+      "d_fiv_ibd": 3.86,
+      "fiv_fca_consensus": "D",
+      "fiv_fca_pct": 98.3,
+      "fiv_fca_dist": {
+        "D": 59,
+        "E": 1
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 98,
+      "hiv_aa": "A",
+      "hiv_label": "B:A98",
+      "fiv_resnum": 100,
+      "fiv_aa": "V",
+      "fiv_label": "B:V100",
+      "ca_dist_A": 0.66,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 4.25,
+      "d_fiv_4bi": 3.35,
+      "fiv_4bi_pair": [
+        "CG1",
+        "C19"
+      ],
+      "d_hiv_976": 3.75,
+      "d_fiv_976": 2.6,
+      "fiv_976_pair": [
+        "CG1",
+        "C15"
+      ],
+      "d_hiv_ibd": 5.71,
+      "d_fiv_ibd": 4.74,
+      "fiv_fca_consensus": "V",
+      "fiv_fca_pct": 93.3,
+      "fiv_fca_dist": {
+        "V": 56,
+        "L": 2,
+        "I": 2
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 99,
+      "hiv_aa": "Y",
+      "hiv_label": "B:Y99",
+      "fiv_resnum": 101,
+      "fiv_aa": "K",
+      "fiv_label": "B:K101",
+      "ca_dist_A": 0.99,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 4.42,
+      "d_fiv_4bi": 3.44,
+      "fiv_4bi_pair": [
+        "CE",
+        "C27"
+      ],
+      "d_hiv_976": 4.13,
+      "d_fiv_976": 4.0,
+      "fiv_976_pair": [
+        "N",
+        "C15"
+      ],
+      "d_hiv_ibd": 7.3,
+      "d_fiv_ibd": 6.97,
+      "fiv_fca_consensus": "K",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "K": 60
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 102,
+      "hiv_aa": "L",
+      "hiv_label": "B:L102",
+      "fiv_resnum": 104,
+      "fiv_aa": "L",
+      "fiv_label": "B:L104",
+      "ca_dist_A": 0.82,
+      "conserved_hiv_vs_fiv": true,
+      "d_hiv_4bi": 3.87,
+      "d_fiv_4bi": 3.72,
+      "fiv_4bi_pair": [
+        "CD1",
+        "C20"
+      ],
+      "d_hiv_976": 3.9,
+      "d_fiv_976": 3.68,
+      "fiv_976_pair": [
+        "CD1",
+        "C15"
+      ],
+      "d_hiv_ibd": 3.64,
+      "d_fiv_ibd": 3.57,
+      "fiv_fca_consensus": "L",
+      "fiv_fca_pct": 90.0,
+      "fiv_fca_dist": {
+        "L": 54,
+        "M": 6
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 124,
+      "hiv_aa": "A",
+      "hiv_label": "B:A124",
+      "fiv_resnum": 126,
+      "fiv_aa": "Q",
+      "fiv_label": "B:Q126",
+      "ca_dist_A": 1.47,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 4.26,
+      "d_fiv_4bi": 4.8,
+      "fiv_4bi_pair": [
+        "O",
+        "C8"
+      ],
+      "d_hiv_976": 4.51,
+      "d_fiv_976": 4.45,
+      "fiv_976_pair": [
+        "O",
+        "CL"
+      ],
+      "d_hiv_ibd": 3.66,
+      "d_fiv_ibd": 1.84,
+      "fiv_fca_consensus": "Q",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "Q": 60
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 125,
+      "hiv_aa": "T",
+      "hiv_label": "B:T125",
+      "fiv_resnum": 127,
+      "fiv_aa": "K",
+      "fiv_label": "B:K127",
+      "ca_dist_A": 1.53,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.75,
+      "d_fiv_4bi": 2.53,
+      "fiv_4bi_pair": [
+        "CG",
+        "C9"
+      ],
+      "d_hiv_976": 3.85,
+      "d_fiv_976": 3.04,
+      "fiv_976_pair": [
+        "CE",
+        "C3"
+      ],
+      "d_hiv_ibd": 3.95,
+      "d_fiv_ibd": 3.76,
+      "fiv_fca_consensus": "K",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "K": 60
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 127,
+      "hiv_aa": "K",
+      "hiv_label": "B:K127",
+      "fiv_resnum": 129,
+      "fiv_aa": "E",
+      "fiv_label": "B:E129",
+      "ca_dist_A": 1.34,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 6.88,
+      "d_fiv_4bi": 7.34,
+      "fiv_4bi_pair": [
+        "N",
+        "C8"
+      ],
+      "d_hiv_976": 6.41,
+      "d_fiv_976": 7.15,
+      "fiv_976_pair": [
+        "C",
+        "CL"
+      ],
+      "d_hiv_ibd": 1.67,
+      "d_fiv_ibd": 2.64,
+      "fiv_fca_consensus": "E",
+      "fiv_fca_pct": 98.3,
+      "fiv_fca_dist": {
+        "E": 59,
+        "D": 1
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 128,
+      "hiv_aa": "A",
+      "hiv_label": "B:A128",
+      "fiv_resnum": 130,
+      "fiv_aa": "G",
+      "fiv_label": "B:G130",
+      "ca_dist_A": 1.99,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.57,
+      "d_fiv_4bi": 6.16,
+      "fiv_4bi_pair": [
+        "C",
+        "C20"
+      ],
+      "d_hiv_976": 3.55,
+      "d_fiv_976": 5.4,
+      "fiv_976_pair": [
+        "CA",
+        "CL"
+      ],
+      "d_hiv_ibd": 3.33,
+      "d_fiv_ibd": 1.56,
+      "fiv_fca_consensus": "G",
+      "fiv_fca_pct": 100.0,
+      "fiv_fca_dist": {
+        "G": 60
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 129,
+      "hiv_aa": "A",
+      "hiv_label": "B:A129",
+      "fiv_resnum": 131,
+      "fiv_aa": "V",
+      "fiv_label": "B:V131",
+      "ca_dist_A": 1.79,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.65,
+      "d_fiv_4bi": 2.31,
+      "fiv_4bi_pair": [
+        "CG2",
+        "C20"
+      ],
+      "d_hiv_976": 3.45,
+      "d_fiv_976": 2.01,
+      "fiv_976_pair": [
+        "CG2",
+        "C20"
+      ],
+      "d_hiv_ibd": 4.17,
+      "d_fiv_ibd": 3.53,
+      "fiv_fca_consensus": "L",
+      "fiv_fca_pct": 90.0,
+      "fiv_fca_dist": {
+        "L": 54,
+        "V": 4,
+        "A": 1,
+        "C": 1
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 131,
+      "hiv_aa": "D",
+      "hiv_label": "B:D131",
+      "fiv_resnum": 133,
+      "fiv_aa": "N",
+      "fiv_label": "B:N133",
+      "ca_dist_A": 1.55,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 6.83,
+      "d_fiv_4bi": 8.37,
+      "fiv_4bi_pair": [
+        "N",
+        "CL"
+      ],
+      "d_hiv_976": 7.3,
+      "d_fiv_976": 8.47,
+      "fiv_976_pair": [
+        "N",
+        "C20"
+      ],
+      "d_hiv_ibd": 2.21,
+      "d_fiv_ibd": 1.96,
+      "fiv_fca_consensus": "N",
+      "fiv_fca_pct": 91.7,
+      "fiv_fca_dist": {
+        "N": 55,
+        "D": 2,
+        "S": 2,
+        "A": 1
+      }
+    },
+    {
+      "chain": "B",
+      "hiv_resnum": 132,
+      "hiv_aa": "W",
+      "hiv_label": "B:W132",
+      "fiv_resnum": 134,
+      "fiv_aa": "Y",
+      "fiv_label": "B:Y134",
+      "ca_dist_A": 1.99,
+      "conserved_hiv_vs_fiv": false,
+      "d_hiv_4bi": 3.53,
+      "d_fiv_4bi": 4.28,
+      "fiv_4bi_pair": [
+        "CD2",
+        "CL"
+      ],
+      "d_hiv_976": 4.69,
+      "d_fiv_976": 5.55,
+      "fiv_976_pair": [
+        "CD2",
+        "C19"
+      ],
+      "d_hiv_ibd": 4.35,
+      "d_fiv_ibd": 4.94,
+      "fiv_fca_consensus": "Y",
+      "fiv_fca_pct": 98.3,
+      "fiv_fca_dist": {
+        "Y": 59,
+        "F": 1
+      }
+    }
+  ],
+  "backbone_nh_anchor": {
+    "A:E170->T172": {
+      "hiv_N_to_4BI_O": 2.75,
+      "fiv_N_to_4BI_O": 2.12,
+      "hiv_N_to_976_O": 2.93,
+      "fiv_N_to_976_O": 2.44,
+      "hiv_N_to_D366_O": 2.73,
+      "fiv_N_to_D366_O": 2.2
+    },
+    "A:H171->S173": {
+      "hiv_N_to_4BI_O": 2.9,
+      "fiv_N_to_4BI_O": 1.85,
+      "hiv_N_to_976_O": 3.23,
+      "fiv_N_to_976_O": 2.27,
+      "hiv_N_to_D366_O": 2.77,
+      "fiv_N_to_D366_O": 1.77
+    }
+  }
+}
