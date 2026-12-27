@@ -1254,6 +1254,48 @@
           "alt": "Three-panel structural audit of the FIV integrase (PDB 4PA1) LEDGIN dimer-interface pocket vs HIV-1 co-crystals (4NYF BI 224436, 3LPU LEDGIN-6, 2B4J LEDGF/p75 IBD). Panel A: PyMOL 3D superposition showing FIV Chain B rigid-wall residues V131 (L in 90% field FIV) and K127 clashing with BI 224436 (red dashes, 2.3 and 2.5 Å) while sparing LEDGF/p75 D366. Panel B: Minimum heavy-atom distances across 14 pocket residues separating the rigid Chain B wall from the flexible apo Chain A alpha4/alpha5 loop. Panel C: Conservation across 60 domestic-cat FIV-Fca Pol isolates showing 90-100% fixation of pocket divergence."
         }
       ]
+    },
+    {
+      "id": "dec-27",
+      "sort": "2026-12-27",
+      "dateLabel": "27 Dec 2026",
+      "shortDate": "27 Dec",
+      "title": "Switching on the cat's own restriction factor: a Vif-antagonist / lethal-hypermutation lever against FIV",
+      "summary": "A restriction-factor strategy instead of a tool we bring: block FIV Vif so the cat's own feline APOBEC3 (A3Z3/A3Z2Z3) gets packaged and lethally G→A-hypermutates new proviruses. Scanning the real FIV Petaluma genome (NC_001482.1, 5 ORFs, 7,910 coding nt) finds 73 Trp codons = 146 single G→A edits that make a premature stop, 32 of them in the feline-A3-preferred 5'-GA context. A Poisson toy model f_inf=e^(-qL) puts 99% inactivation per cycle at q≈14% of GA-context targets edited (99.9% at ~22%), within observed vif-deficient editing loads. Key caveat (Yoshikawa 2017): FIV counteracts feline A3 with BOTH Vif and protease, so a Vif-only antagonist may need pairing with an FIV protease inhibitor. Prediction + illustrative model, not a measurement or vet advice.",
+      "status": "prediction",
+      "topic": "restriction",
+      "writeup": "notes/2026-12-27_apobec3_vif_lethal_hypermutation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2898257/",
+          "label": "Wang/Münk 2010 (feline A3 G→A vs infectivity, FIV Vif)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/28331087/",
+          "label": "Yoshikawa 2017 (FIV Vif + protease antagonize feline A3, PMID 28331087)"
+        },
+        {
+          "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4930625/",
+          "label": "Determinants of FIV/HIV Vif sensitivity of feline A3 (PMC4930625)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2397500/",
+          "label": "Münk 2008 (feline A3 genes, GA context, A3Z2Z3 read-through)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001482.1",
+          "label": "FIV Petaluma genome NC_001482.1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261227_apobec3_vif_lethal_hypermutation.png",
+          "alt": "Two-panel figure. Panel A: semilog lethal-hypermutation dose-response, replication-competent provirus fraction f_inf=e^(-qL) vs restored feline A3 editing density q, for L=32 (GA-context Trp->stop targets) and L=146 (all Trp->stop targets), with 90/99/99.9% inactivation thresholds marked at q=7.2/14.4/21.6%. Panel B: bar chart of single G->A edits creating a premature stop per FIV Petaluma ORF (gag 12, pol 46, vif 24, orfA 8, env 56) with the feline-A3 GA-context subset highlighted (2/12/4/1/13).",
+          "caption": "Unleashing feline APOBEC3 against FIV by antagonizing Vif. (A) Poisson toy model of lethal G→A hypermutation using real FIV Petaluma lethal-target counts; (B) where a single edit makes a stop codon across the five main ORFs, GA-context subset in red. In-silico prediction + illustrative model, not a measurement or clinical advice; FIV also uses its protease (not just Vif) to counteract feline A3."
+        }
+      ]
     }
   ]
 }
