@@ -1,0 +1,133 @@
+{
+ "reference": "M36968.1|PPR_(subtype_A)",
+ "ref_len": 854,
+ "panel": [
+  "AF474246.1|subtypeC_AF474246",
+  "AY600517.1|C36_(subtype_C)",
+  "M36968.1|PPR_(subtype_A)",
+  "MF352016.1|CHN17",
+  "MW815633.1|isolate_10",
+  "MW815634.1|isolate_15",
+  "MW815635.1|isolate_26",
+  "MW815636.1|isolate_30",
+  "NC_001482.1|Petaluma_(subtype_A,_ref)",
+  "PV976746.1|isolate_714"
+ ],
+ "mean_conservation": 0.844,
+ "conserved_sequons_ref_positions": [
+  220,
+  258,
+  269,
+  274,
+  298,
+  330,
+  336,
+  342,
+  418,
+  422,
+  469,
+  481,
+  499,
+  518,
+  531,
+  548,
+  551,
+  715,
+  719,
+  727,
+  735
+ ],
+ "n_conserved_sequons": 21,
+ "fraction_env_under_glycan_shadow": 0.329,
+ "v3_cxcr4_region": {
+  "residues": {
+   "394": "W",
+   "395": "R",
+   "396": "Q",
+   "397": "K",
+   "398": "N",
+   "399": "R",
+   "400": "W"
+  },
+  "matches_Hu2010_W394_R399_W400": true,
+  "mean_conservation": 0.771,
+  "inside_conserved_glycan_shadow": false
+ },
+ "top_conserved_glycan_free_windows": [
+  {
+   "start": 15,
+   "end": 23,
+   "seq": "EEAEELLDF",
+   "cons": 1.0
+  },
+  {
+   "start": 439,
+   "end": 447,
+   "seq": "AWIEFGCHR",
+   "cons": 1.0
+  },
+  {
+   "start": 687,
+   "end": 695,
+   "seq": "YTAFAMQEL",
+   "cons": 1.0
+  },
+  {
+   "start": 696,
+   "end": 704,
+   "seq": "GCNQNQFFC",
+   "cons": 1.0
+  },
+  {
+   "start": 196,
+   "end": 204,
+   "seq": "DCWAPEEPA",
+   "cons": 1.0
+  },
+  {
+   "start": 632,
+   "end": 640,
+   "seq": "TAIGMVTQY",
+   "cons": 1.0
+  },
+  {
+   "start": 567,
+   "end": 575,
+   "seq": "ILRNWYNPV",
+   "cons": 1.0
+  },
+  {
+   "start": 398,
+   "end": 406,
+   "seq": "NRWEWRPDF",
+   "cons": 1.0
+  }
+ ],
+ "sequons_per_isolate": {
+  "NC_001482.1": 20,
+  "M36968.1": 22,
+  "MF352016.1": 22,
+  "AY600517.1": 21,
+  "AF474246.1": 22,
+  "MW815633.1": 24,
+  "MW815634.1": 24,
+  "MW815635.1": 25,
+  "MW815636.1": 25,
+  "PV976746.1": 22
+ },
+ "sequon_density_per_100aa": {
+  "NC_001482.1": 2.34,
+  "M36968.1": 2.58,
+  "MF352016.1": 2.58,
+  "AY600517.1": 2.46,
+  "AF474246.1": 2.58,
+  "MW815633.1": 2.8,
+  "MW815634.1": 2.81,
+  "MW815635.1": 2.92,
+  "MW815636.1": 2.92,
+  "PV976746.1": 2.58,
+  "HIV1_HXB2_gp160": 3.62
+ },
+ "hiv_hxb2_sequons": 31,
+ "hiv_hxb2_len": 856
+}

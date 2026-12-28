@@ -1296,6 +1296,52 @@
           "caption": "Unleashing feline APOBEC3 against FIV by antagonizing Vif. (A) Poisson toy model of lethal G→A hypermutation using real FIV Petaluma lethal-target counts; (B) where a single edit makes a stop codon across the five main ORFs, GA-context subset in red. In-silico prediction + illustrative model, not a measurement or clinical advice; FIV also uses its protease (not just Vif) to counteract feline A3."
         }
       ]
+    },
+    {
+      "id": "dec-28",
+      "sort": "2026-12-28",
+      "dateLabel": "28 Dec 2026",
+      "shortDate": "28 Dec",
+      "title": "Does FIV Env have a bnAb target? Glycan-shield map of 10 domestic-cat Envs",
+      "summary": "HIV's antibody lever is bnAbs; does FIV Env even offer one? Mapped 10 real Felis catus FIV Env proteins from GenBank (Petaluma, PPR, CHN17, C36, subtype C, isolates 10/15/26/30, 714; lion FIV-Ple genomes excluded) for per-residue conservation and N-X-S/T glycan sequons, with HIV-1 HXB2 gp160 as the yardstick. The pipeline reproduces Hu 2010's V3 CXCR4 region exactly (W394-R395-Q396-K397-N398-R399-W400). FIV's shield is thinner than HIV's: 20-25 sequons (2.3-2.9 per 100 aa) vs 31 (3.6) for gp160, with 21 sequons conserved in >=80% of the panel covering only ~33% of Env. The CXCR4 site is glycan-free and the adjacent 9-mer 398-406 (NRWEWRPDF) is 100% conserved - so FIV's defence is a timing lock (site cryptic until CD134 binding, Willett 2008), not a sugar wall. Two conserved sequons, N269 and N342, are precisely the ones destroyed by the FL4 cell-culture adaptations T271I and N342Y. Prediction + sequence map, not a measurement or vet advice.",
+      "status": "prediction",
+      "topic": "antibody",
+      "writeup": "notes/2026-12-28_fiv_env_glycan_shield_bnab.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010689",
+          "label": "Hu/Elder 2010 (CXCR4-binding region on the FIV V3 loop, PLoS ONE 5:e10689)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
+          "label": "Willett 2008 (one N-glycosylation site modulates the FIV-receptor interaction; T271I/N342Y, PMID 18721458)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/M36968.1",
+          "label": "FIV PPR genome M36968.1 (Env numbering reference)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/K03455.1",
+          "label": "HIV-1 HXB2 K03455.1 (gp160 glycan-density yardstick)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43093897/",
+          "label": "Dec sweep: FIV on Tsushima Island (Viruses, 18 Nov 2026)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43087657/",
+          "label": "Dec sweep: divergent FIV strain by Sanger/Nanopore/Illumina (Animals, 20 Nov 2026)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261228_fiv_env_glycan_shield_bnab.png",
+          "alt": "Four-panel figure. A: per-residue % identity across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env, with conserved N-glycan sequons as orange ticks, the V3 CXCR4-binding region 394-400 in red (77% conserved, glycan-free) and the top conserved glycan-free 9-mers in green. B: horizontal bars of N-X-S/T sequon density per 100 aa for each FIV isolate (2.3-2.9) versus HIV-1 HXB2 gp160 (3.6). C: histogram of per-residue conservation with the CXCR4 site (77%) and Env mean (84%) marked. D: bar chart of the eight top candidate feline-bnAb 9-mers (all 100% identical), including 398-406 NRWEWRPDF.",
+          "caption": "FIV Env as a bnAb target. (A) Per-residue conservation across 10 domestic-cat FIV Env proteins with conserved N-glycan sequons (orange), the V3 CXCR4-binding region 394-400 (red) and top conserved glycan-free 9-mers (green); (B) glycan-shield density, FIV Env 2.3-2.9 sequons/100 aa vs HIV-1 HXB2 gp160 3.6; (C) where the CXCR4 site sits in the conservation distribution; (D) candidate feline-bnAb 9-mers. In-silico sequence map and prediction, not a measurement or vet advice; FIV shields this site by conformational masking (cryptic until CD134 binding), not by glycan."
+        }
+      ]
     }
   ]
 }
