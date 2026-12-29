@@ -1,0 +1,154 @@
+{
+ "reference": "M36968.1|PPR_(subtype_A)",
+ "panel": [
+  "AF474246.1|subtypeC_AF474246",
+  "AY600517.1|C36_(subtype_C)",
+  "M36968.1|PPR_(subtype_A)",
+  "MF352016.1|CHN17",
+  "MW815633.1|isolate_10",
+  "MW815634.1|isolate_15",
+  "MW815635.1|isolate_26",
+  "MW815636.1|isolate_30",
+  "NC_001482.1|Petaluma_(subtype_A,_ref)",
+  "PV976746.1|isolate_714"
+ ],
+ "env_len": 854,
+ "panel_size": 10,
+ "mean_variability": 0.156,
+ "top_variable_regions": [
+  {
+   "start": 43,
+   "end": 57,
+   "mean_variability": 0.4,
+   "indel_fraction": 0.0,
+   "ref_seq": "RVPAVTEADKQEYCK"
+  },
+  {
+   "start": 101,
+   "end": 115,
+   "mean_variability": 0.413,
+   "indel_fraction": 0.0,
+   "ref_seq": "HLFIGYCTYLVNRRR"
+  },
+  {
+   "start": 124,
+   "end": 138,
+   "mean_variability": 0.427,
+   "indel_fraction": 0.2,
+   "ref_seq": "NIEAPQEEQYSSREQ"
+  },
+  {
+   "start": 163,
+   "end": 177,
+   "mean_variability": 0.427,
+   "indel_fraction": 0.4,
+   "ref_seq": "IGVAIYLGTTNAQIV"
+  },
+  {
+   "start": 551,
+   "end": 565,
+   "mean_variability": 0.448,
+   "indel_fraction": 0.5,
+   "ref_seq": "NGTSNDNKMACPEDK"
+  },
+  {
+   "start": 759,
+   "end": 773,
+   "mean_variability": 0.38,
+   "indel_fraction": 0.0,
+   "ref_seq": "KQGLQKLQNWQDWMG"
+  }
+ ],
+ "cxcr4_site": {
+  "region": "394-400 (Hu 2010 CXCR4 site)",
+  "seq": "WRQKNRW",
+  "mean_variability": 0.229,
+  "max_indel_fraction": 0.0
+ },
+ "crd2_simplification_markers": {
+  "271": {
+   "wildtype": "T",
+   "simplifying_mutant": "I",
+   "residues": {
+    "NC_001482.1|Petaluma_(subtype_A,_ref)": "T",
+    "M36968.1|PPR_(subtype_A)": "T",
+    "MF352016.1|CHN17": "T",
+    "AY600517.1|C36_(subtype_C)": "T",
+    "AF474246.1|subtypeC_AF474246": "T",
+    "MW815633.1|isolate_10": "T",
+    "MW815634.1|isolate_15": "T",
+    "MW815635.1|isolate_26": "T",
+    "MW815636.1|isolate_30": "T",
+    "PV976746.1|isolate_714": "T"
+   },
+   "n_wildtype": 10,
+   "n_mutant": 0,
+   "n_other": 0
+  },
+  "342": {
+   "wildtype": "N",
+   "simplifying_mutant": "Y",
+   "residues": {
+    "NC_001482.1|Petaluma_(subtype_A,_ref)": "N",
+    "M36968.1|PPR_(subtype_A)": "N",
+    "MF352016.1|CHN17": "N",
+    "AY600517.1|C36_(subtype_C)": "N",
+    "AF474246.1|subtypeC_AF474246": "N",
+    "MW815633.1|isolate_10": "N",
+    "MW815634.1|isolate_15": "N",
+    "MW815635.1|isolate_26": "N",
+    "MW815636.1|isolate_30": "N",
+    "PV976746.1|isolate_714": "N"
+   },
+   "n_wildtype": 10,
+   "n_mutant": 0,
+   "n_other": 0
+  }
+ },
+ "beczkowski_2014": {
+  "n_envs": 287,
+  "crd2_dependent": 222,
+  "crd2_independent": 49,
+  "intermediate": 16
+ },
+ "model": {
+  "kind": "HYPOTHETICAL coverage simulation, not a measurement",
+  "f_escaped_observed_crosssection": 0.1986,
+  "logistic": {
+   "f0": 0.02,
+   "fmax": 0.85,
+   "k": 0.9,
+   "t50_years": 5.04
+  },
+  "model_crosssection_mean": 0.1986,
+  "crd2_coverage_at_years": {
+   "1": 0.959,
+   "2": 0.929,
+   "3": 0.865,
+   "5": 0.572,
+   "8": 0.204,
+   "12": 0.152
+  },
+  "pan_cd134_coverage_at_years": {
+   "1": 0.975,
+   "2": 0.951,
+   "3": 0.928,
+   "5": 0.882,
+   "8": 0.819,
+   "12": 0.741
+  },
+  "crossing_points_years": {
+   "CRD2-directed <90%": 2.55,
+   "CRD2-directed <50%": 5.4,
+   "CRD1/pan-CD134 <90%": 4.25,
+   "CRD1/pan-CD134 <50%": null
+  },
+  "crd2_half_coverage_years_by_drift_k": {
+   "0.4": 7.35,
+   "0.6": 6.15,
+   "0.9": 5.4,
+   "1.3": 5.0,
+   "1.8": 4.8
+  }
+ }
+}
