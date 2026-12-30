@@ -1,0 +1,609 @@
+{
+  "summary": {
+    "field_n": 12,
+    "mean_identity_to_PPR": 0.8141,
+    "min_identity_to_PPR": 0.8044,
+    "nonamer_covered_n": 12,
+    "nonamer_identical_n": 12,
+    "cxcr4_covered_n": 12,
+    "cxcr4_identical_n": 2,
+    "site271_covered": 0,
+    "site271_wildtype_T": 0,
+    "site342_covered": 0,
+    "site342_wildtype_N": 0,
+    "field_sequons_per_100aa_mean": 4.08,
+    "field_sequons_per_100aa_range": [
+      3.72,
+      4.46
+    ],
+    "panel_sequons_per_100aa_range": [
+      2.34,
+      3.04
+    ]
+  },
+  "field": [
+    {
+      "seq": "OP546002|FIV-405/2018|Italy",
+      "aa_len": 223,
+      "ref_window": [
+        358,
+        576
+      ],
+      "identity_to_PPR_over_window": 0.8219,
+      "sequons_in_window": [
+        418,
+        422,
+        448,
+        469,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.11,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQKNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": true,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563609|7_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 272,
+      "ref_window": [
+        359,
+        629
+      ],
+      "identity_to_PPR_over_window": 0.8044,
+      "sequons_in_window": [
+        372,
+        378,
+        418,
+        422,
+        448,
+        469,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.06,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQNNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563610|35_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 270,
+      "ref_window": [
+        360,
+        628
+      ],
+      "identity_to_PPR_over_window": 0.8067,
+      "sequons_in_window": [
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 3.72,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQNNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563611|36_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 273,
+      "ref_window": [
+        360,
+        628
+      ],
+      "identity_to_PPR_over_window": 0.8216,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551,
+        554
+      ],
+      "sequons_per_100aa": 4.46,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQRNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563612|49_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 271,
+      "ref_window": [
+        361,
+        630
+      ],
+      "identity_to_PPR_over_window": 0.8148,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.07,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQRNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563613|52_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 270,
+      "ref_window": [
+        360,
+        628
+      ],
+      "identity_to_PPR_over_window": 0.8141,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.09,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQKNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": true,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563614|54_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 269,
+      "ref_window": [
+        360,
+        628
+      ],
+      "identity_to_PPR_over_window": 0.8104,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.09,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQSNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563615|59_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 269,
+      "ref_window": [
+        360,
+        627
+      ],
+      "identity_to_PPR_over_window": 0.8097,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        553
+      ],
+      "sequons_per_100aa": 3.73,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQRNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563616|67_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 271,
+      "ref_window": [
+        361,
+        630
+      ],
+      "identity_to_PPR_over_window": 0.8074,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.07,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQNNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563617|68_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 272,
+      "ref_window": [
+        360,
+        629
+      ],
+      "identity_to_PPR_over_window": 0.8296,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.07,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WKQKNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563618|69_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 271,
+      "ref_window": [
+        360,
+        628
+      ],
+      "identity_to_PPR_over_window": 0.8141,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        468,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.46,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRHRNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    },
+    {
+      "seq": "PV563619|206_VE|Saint_Kitts_and_Nevis",
+      "aa_len": 270,
+      "ref_window": [
+        361,
+        630
+      ],
+      "identity_to_PPR_over_window": 0.8148,
+      "sequons_in_window": [
+        372,
+        418,
+        422,
+        448,
+        469,
+        481,
+        499,
+        518,
+        531,
+        548,
+        551
+      ],
+      "sequons_per_100aa": 4.07,
+      "site_271": null,
+      "site_342": null,
+      "cxcr4_394_400": "WRQSNRW",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_matches_ref": false,
+      "nonamer_matches_ref": true
+    }
+  ],
+  "panel_baseline": [
+    {
+      "seq": "NC_001482.1|Petaluma_(subtype_A,_ref)",
+      "sequons_per_100aa": 2.34,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQRNRW"
+    },
+    {
+      "seq": "M36968.1|PPR_(subtype_A)",
+      "sequons_per_100aa": 2.58,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WRQKNRW"
+    },
+    {
+      "seq": "MF352016.1|CHN17",
+      "sequons_per_100aa": 2.58,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQRNRW"
+    },
+    {
+      "seq": "AY600517.1|C36_(subtype_C)",
+      "sequons_per_100aa": 2.46,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQKNRW"
+    },
+    {
+      "seq": "AF474246.1|subtypeC_AF474246",
+      "sequons_per_100aa": 2.58,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQKNRW"
+    },
+    {
+      "seq": "MW815633.1|isolate_10",
+      "sequons_per_100aa": 2.81,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKHRNRW"
+    },
+    {
+      "seq": "MW815634.1|isolate_15",
+      "sequons_per_100aa": 2.93,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKYKNRW"
+    },
+    {
+      "seq": "MW815635.1|isolate_26",
+      "sequons_per_100aa": 2.81,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQRNRW"
+    },
+    {
+      "seq": "MW815636.1|isolate_30",
+      "sequons_per_100aa": 3.04,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WRQRNRW"
+    },
+    {
+      "seq": "PV976746.1|isolate_714",
+      "sequons_per_100aa": 2.58,
+      "site_271": "T",
+      "site_342": "N",
+      "nonamer_398_406": "NRWEWRPDF",
+      "cxcr4_394_400": "WKQRNRW"
+    }
+  ],
+  "fair_window_comparison": {
+    "fair_window": [
+      360,
+      628
+    ],
+    "panel_sequons_per_100aa_window": [
+      {
+        "seq": "NC_001482.1|Petaluma_(subtype_A,_ref)",
+        "sequons_per_100aa_window": 2.97
+      },
+      {
+        "seq": "M36968.1|PPR_(subtype_A)",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "MF352016.1|CHN17",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "AY600517.1|C36_(subtype_C)",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "AF474246.1|subtypeC_AF474246",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "MW815633.1|isolate_10",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "MW815634.1|isolate_15",
+        "sequons_per_100aa_window": 4.09
+      },
+      {
+        "seq": "MW815635.1|isolate_26",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "MW815636.1|isolate_30",
+        "sequons_per_100aa_window": 4.46
+      },
+      {
+        "seq": "PV976746.1|isolate_714",
+        "sequons_per_100aa_window": 3.72
+      }
+    ],
+    "field_sequons_per_100aa_window": [
+      {
+        "seq": "OP546002|FIV-405/2018|Italy",
+        "sequons_per_100aa_window": 4.15
+      },
+      {
+        "seq": "PV563609|7_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.09
+      },
+      {
+        "seq": "PV563610|35_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 3.72
+      },
+      {
+        "seq": "PV563611|36_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.46
+      },
+      {
+        "seq": "PV563612|49_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.1
+      },
+      {
+        "seq": "PV563613|52_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.09
+      },
+      {
+        "seq": "PV563614|54_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.09
+      },
+      {
+        "seq": "PV563615|59_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 3.73
+      },
+      {
+        "seq": "PV563616|67_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.1
+      },
+      {
+        "seq": "PV563617|68_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.09
+      },
+      {
+        "seq": "PV563618|69_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.46
+      },
+      {
+        "seq": "PV563619|206_VE|Saint_Kitts_and_Nevis",
+        "sequons_per_100aa_window": 4.1
+      }
+    ],
+    "panel_window_range": [
+      2.97,
+      4.46
+    ],
+    "field_window_range": [
+      3.72,
+      4.46
+    ],
+    "cxcr4_position_tally": {
+      "394": {
+        "ref": "W",
+        "field": {
+          "W": 12
+        }
+      },
+      "395": {
+        "ref": "R",
+        "field": {
+          "R": 11,
+          "K": 1
+        }
+      },
+      "396": {
+        "ref": "Q",
+        "field": {
+          "Q": 11,
+          "H": 1
+        }
+      },
+      "397": {
+        "ref": "K",
+        "field": {
+          "K": 3,
+          "N": 3,
+          "R": 4,
+          "S": 2
+        }
+      },
+      "398": {
+        "ref": "N",
+        "field": {
+          "N": 12
+        }
+      },
+      "399": {
+        "ref": "R",
+        "field": {
+          "R": 12
+        }
+      },
+      "400": {
+        "ref": "W",
+        "field": {
+          "W": 12
+        }
+      }
+    }
+  }
+}

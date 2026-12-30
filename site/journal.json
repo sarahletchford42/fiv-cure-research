@@ -31,6 +31,14 @@
    "wrong": "Three receptor states had produced three different “best” integrase inhibitors.",
    "outcome": "After 96 cross-docking runs (4 drugs, 4 receptors, 2 scoring functions, 3 seeds), any drug preference from docking is retracted. Receptor conformation, not chemistry, drove the Vina ranking. The variance split was receptor 17%, drug 17%, and receptor-by-drug 66%.",
    "entry": "dec-07"
+  },
+  {
+   "id": "cxcr4-site-framing",
+   "dateLabel": "28 Dec 2026, narrowed 30 Dec 2026",
+   "title": "\"The CXCR4 site 394–400 is conserved\" was too loose",
+   "wrong": "The 28 Dec glycan-shield map described the V3 CXCR4-binding site, PPR Env 394–400, as conserved across FIV Env, on the strength of a 10-sequence reference-heavy panel.",
+   "outcome": "Scored against 12 field Envs that were not in that panel, only 2 of 12 match the reference string exactly. W394, N398, R399 and W400 are invariant, but K397 is polymorphic (K 3, R 4, N 3, S 2) and 5 of 12 lose the basic charge there. The correct statement is that 394–400 is anchored by four invariant residues with K397 polymorphic in field virus. The separate 28 Dec conclusion — that the barrier to an FIV bnAb is conformational masking rather than glycan — is unaffected. The adjacent 398–406 nonamer NRWEWRPDF stands, now 22/22.",
+   "entry": "dec-28"
   }
  ],
  "entries": [
@@ -1394,6 +1402,48 @@
      "src": "renders/20261229_fiv_cd134_entry_lever.png",
      "alt": "Four-panel figure. A: per-residue divergence across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env with indel load overlaid, the six most variable 15-mer windows shaded, the conserved V3 CXCR4 site 394-400 in red and positions 271 and 342 marked. B: grid showing all ten panel isolates are T at position 271 and N at position 342. C: hypothetical coverage curves versus years since infection for a CRD2-directed blockade (falls below 50% at 5.4 years) and a CRD1/pan-CD134 blockade (82% at 8 years), anchored to the Bęczkowski 2014 cross-section. D: bar chart of years until CRD2-directed coverage falls below 50% for escape-drift rates k from 0.4 to 1.8 per year (7.4 down to 4.8 years).",
      "caption": "The CD134 entry lever. (A) Env divergence and indel load across 10 Felis catus FIV Envs: the CXCR4 site 394-400 has no indels, while 551-565 carries length polymorphism in half the panel; (B) no field Env carries the T271I/N342Y culture-adaptation markers; (C) hypothetical blockade coverage vs disease stage, calibrated to Bęczkowski 2014; (D) sensitivity across escape-drift rates. In-silico prediction and simulation, not a measurement, and not veterinary advice — no cat should receive any of these agents outside a controlled study under a vet."
+    }
+   ]
+  },
+  {
+   "id": "dec-30",
+   "sort": "2026-12-30",
+   "dateLabel": "30 Dec 2026",
+   "shortDate": "30 Dec",
+   "title": "Adversarial test: 12 field Envs that were never in the panel",
+   "summary": "The 28 and 29 Dec Env conclusions all came from the same 10 reference-heavy sequences, which is exactly how an in-silico target call dies later. So today I tried to break them with 12 Env sequences that had no chance to shape them: 11 from domestic and feral cats on Saint Kitts & Nevis (GenBank PV563609–PV563619, released May 2026) and the divergent Italian strain FIV-405/2018 (OP546002), whose complete env was just published as ~88% identical to subtype B and unassignable to a subtype. Result: the 398–406 nonamer NRWEWRPDF is identical in 12/12 of them — 22/22 domestic-cat Envs now, across four regions, in viruses only ~81% identical to the reference overall. But the \"CXCR4 site 394–400 is conserved\" line from 28 Dec was too loose and is narrowed today: W394, N398, R399 and W400 are invariant, while K397 is polymorphic (K 3, R 4, N 3, S 2) and five of twelve field viruses lose the basic charge there. Sequon density turned out to be window-dependent, so the thinner-than-HIV comparison stays a whole-Env claim only. And the 29 Dec CD134/CRD2 genotype call is untested rather than confirmed, because these partial Envs stop short of residues 271 and 342. A Europe PMC sweep for 1 Nov–30 Dec found 9 FIV papers and no therapy or cure work, so nothing new has landed since 21 Nov.",
+   "status": "prediction",
+   "topic": "antibody",
+   "writeup": "notes/2026-12-30_env_outofpanel_test.md",
+   "writeupKind": "markdown",
+   "structures": [],
+   "links": [
+    {
+     "href": "https://doi.org/10.3390/ani16223693",
+     "label": "Facile 2026 (divergent FIV strain by Sanger/Nanopore/Illumina, Animals 16:3693, 20 Nov 2026)"
+    },
+    {
+     "href": "https://www.ncbi.nlm.nih.gov/nuccore/PV563609",
+     "label": "GenBank PV563609–PV563619 (St Kitts & Nevis FIV env partials)"
+    },
+    {
+     "href": "https://www.ncbi.nlm.nih.gov/nuccore/OP546002",
+     "label": "GenBank OP546002 (FIV-405/2018 env partial, Bologna)"
+    },
+    {
+     "href": "https://pubmed.ncbi.nlm.nih.gov/20534859/",
+     "label": "Hu 2010 (FIV SU receptor-binding map; W394/W400 needed for neutralising mAb recognition)"
+    },
+    {
+     "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
+     "label": "Willett 2008 (T271I removes the CRD2 requirement; N342Y)"
+    }
+   ],
+   "figures": [
+    {
+     "src": "renders/20261230_env_outofpanel_test.png",
+     "alt": "Three-panel figure. Top: coverage map of 12 out-of-panel FIV Env sequences along PPR Env numbering, each spanning roughly residues 358 to 630, with N-linked sequons marked and the 271, 342, 394-400 and 398-406 target sites marked by vertical lines; positions 271 and 342 fall outside every sequence's coverage. Bottom left: percent identity to the PPR reference over the covered window for each sequence, all between 80 and 83 percent, against the 28 Dec panel mean of 84 percent. Bottom right: a verdict table — the 398-406 nonamer identical in 12 of 12 (holds), the CXCR4 site exact in only 2 of 12 with K397 polymorphic (narrowed), positions 271 and 342 not covered (untested), and sequon density overlapping between panel and field over the same window (no field gap).",
+     "caption": "Out-of-panel test of the 28–29 Dec FIV Env target map against 11 St Kitts & Nevis field Envs and the divergent Italian strain FIV-405/2018. In-silico sequence analysis of public GenBank data, not a measurement, and not veterinary advice."
     }
    ]
   }
