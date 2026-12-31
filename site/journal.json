@@ -1,1451 +1,1501 @@
 {
- "corrections": [
-  {
-   "id": "selectivity",
-   "dateLabel": "20 Nov 2026",
-   "title": "The docking setup cannot judge FIV-versus-HIV selectivity",
-   "wrong": "Making FIV protease more HIV-like, with the 6s-98S substitutions, made predicted Vina binding worse by 0.2 to 2.0 kcal/mol for every ligand. That is the opposite of the lab finding that the chimera becomes nanomolar-sensitive to lopinavir, darunavir, and TL-3.",
-   "outcome": "The rigid-receptor setup can reproduce a crystal pose (about 0.9 Å on the redock) and still cannot judge selectivity.",
-   "entry": "nov-20"
-  },
-  {
-   "id": "no-crystal",
-   "dateLabel": "23–26 Nov, corrected 30 Nov 2026",
-   "title": "There was already an experimental FIV integrase structure",
-   "wrong": "The 23–26 Nov write-ups said no experimental FIV integrase structure existed, and an OmegaFold model was built on that basis. PDB 4PA1, the crystal structure of the catalytic core domain of FIV integrase (Galilee and Alian, Structure 22:1512, 2014), exists.",
-   "outcome": "The OmegaFold model was accurate: 1.36 Å over all 146 Cα atoms, and 0.42 Å over the 120-residue core. The claim was still wrong. Re-docking on 4PA1 flipped the inhibitor ranking, so the 24 Nov claim that raltegravir-last was robust is retracted.",
-   "entry": "nov-30"
-  },
-  {
-   "id": "indinavir",
-   "dateLabel": "29 Nov, corrected 30 Nov 2026",
-   "title": "The indinavir papers were not about the same target",
-   "wrong": "The 29 Nov note treated the Dave, Gautam, and Munteanu 2026 indinavir result as a convergence with the 11 Nov indinavir hit.",
-   "outcome": "Their indinavir result was against FIV integrase, not protease. Coincidence, not convergence.",
-   "entry": "nov-29"
-  },
-  {
-   "id": "ranking",
-   "dateLabel": "7 Dec 2026",
-   "title": "No integrase inhibitor wins on docking",
-   "wrong": "Three receptor states had produced three different “best” integrase inhibitors.",
-   "outcome": "After 96 cross-docking runs (4 drugs, 4 receptors, 2 scoring functions, 3 seeds), any drug preference from docking is retracted. Receptor conformation, not chemistry, drove the Vina ranking. The variance split was receptor 17%, drug 17%, and receptor-by-drug 66%.",
-   "entry": "dec-07"
-  },
-  {
-   "id": "cxcr4-site-framing",
-   "dateLabel": "28 Dec 2026, narrowed 30 Dec 2026",
-   "title": "\"The CXCR4 site 394–400 is conserved\" was too loose",
-   "wrong": "The 28 Dec glycan-shield map described the V3 CXCR4-binding site, PPR Env 394–400, as conserved across FIV Env, on the strength of a 10-sequence reference-heavy panel.",
-   "outcome": "Scored against 12 field Envs that were not in that panel, only 2 of 12 match the reference string exactly. W394, N398, R399 and W400 are invariant, but K397 is polymorphic (K 3, R 4, N 3, S 2) and 5 of 12 lose the basic charge there. The correct statement is that 394–400 is anchored by four invariant residues with K397 polymorphic in field virus. The separate 28 Dec conclusion — that the barrier to an FIV bnAb is conformational masking rather than glycan — is unaffected. The adjacent 398–406 nonamer NRWEWRPDF stands, now 22/22.",
-   "entry": "dec-28"
-  }
- ],
- "entries": [
-  {
-   "id": "nov-09",
-   "sort": "2026-11-09",
-   "dateLabel": "9 Nov 2026",
-   "shortDate": "9 Nov",
-   "title": "TL-3 redock into FIV protease",
-   "summary": "Toolkit setup and a redock of TL-3 into FIV protease, PDB 1B11. A near-native pose came back at 0.92 Å RMSD. This checked the tools. It is not a new result about a drug.",
-   "status": "setup",
-   "topic": "protease",
-   "writeup": "docking/RESULTS.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "1B11",
-     "href": "https://www.rcsb.org/structure/1B11"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/1B11_FIV_protease_TL3_overview.png",
-     "alt": "Overview of FIV protease, PDB 1B11, with the TL-3 ligand.",
-     "caption": "FIV protease with TL-3. Overview of PDB 1B11."
-    },
-    {
-     "src": "renders/1B11_FIV_protease_TL3_activesite.png",
-     "alt": "Active site of FIV protease with the redocked TL-3 ligand.",
-     "caption": "Active site from the redock sanity test."
-    }
-   ]
-  },
-  {
-   "id": "nov-11",
-   "sort": "2026-11-11",
-   "dateLabel": "11 Nov 2026",
-   "shortDate": "11 Nov",
-   "title": "Eight HIV protease inhibitors, docked",
-   "summary": "Eight approved HIV-1 protease inhibitors were docked to FIV protease. Indinavir scored best, at −11.40 kcal/mol. Vina does not reproduce the known insensitivity of FIV protease to these drugs, so the ranking is a toolkit exercise.",
-   "status": "prediction",
-   "topic": "protease",
-   "writeup": "hivpi/RESULTS.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "1B11",
-     "href": "https://www.rcsb.org/structure/1B11"
-    }
-   ],
-   "figures": [
-    {
-     "src": "hivpi/fiv_protease_HIVPI_vina_ranking.png",
-     "alt": "Bar chart of predicted Vina scores for eight HIV protease inhibitors against FIV protease.",
-     "caption": "Predicted Vina ranking. These scores do not reproduce FIV protease’s known insensitivity to HIV protease inhibitors."
-    },
-    {
-     "src": "renders/1B11_indinavir_activesite.png",
-     "alt": "Indinavir docked in the FIV protease active site.",
-     "caption": "Top-scoring pose: indinavir in the 1B11 active site."
-    },
-    {
-     "src": "renders/1B11_indinavir_activesite_y90.png",
-     "alt": "Indinavir in the FIV protease active site, rotated 90 degrees.",
-     "caption": "The same indinavir pose, turned 90°."
-    }
-   ]
-  },
-  {
-   "id": "nov-20-map",
-   "sort": "2026-11-20a",
-   "dateLabel": "20 Nov 2026",
-   "shortDate": "20 Nov",
-   "title": "Where the resistance positions sit",
-   "summary": "A map of FIV protease resistance positions and their distances to docked indinavir and TL-3. No separate write-up was saved.",
-   "status": "note",
-   "topic": "protease",
-   "writeup": null,
-   "writeupKind": null,
-   "structures": [
-    {
-     "id": "1B11",
-     "href": "https://www.rcsb.org/structure/1B11"
-    }
-   ],
-   "links": [
-    {
-     "label": "Distances",
-     "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/resmap/distances.tsv"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/1B11_resistance_distances.png",
-     "alt": "Chart of distances from FIV protease resistance positions to docked ligands.",
-     "caption": "Distances from resistance positions to docked indinavir and TL-3."
-    },
-    {
-     "src": "renders/1B11_resistance_residues.png",
-     "alt": "FIV protease with resistance-position residues highlighted.",
-     "caption": "Those positions drawn on PDB 1B11."
-    }
-   ]
-  },
-  {
-   "id": "nov-20",
-   "sort": "2026-11-20b",
-   "dateLabel": "20 Nov 2026",
-   "shortDate": "20 Nov",
-   "title": "An HIV-like protease mutant",
-   "summary": "Negative result. HIV-like substitutions made predicted binding worse for every ligand, the opposite of the laboratory chimera. This setup cannot judge FIV-versus-HIV selectivity.",
-   "status": "negative",
-   "topic": "protease",
-   "writeup": "mutant/RESULTS.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "1B11",
-     "href": "https://www.rcsb.org/structure/1B11"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/fiv_mutant_vina_comparison.png",
-     "alt": "Chart comparing predicted Vina scores for wild-type and mutant FIV protease.",
-     "caption": "Predicted scores got worse on the HIV-like mutants, opposite the lab result."
-    },
-    {
-     "src": "renders/1B11_6s98S_mutant_indinavir.png",
-     "alt": "Indinavir docked to the 6s-98S mutant of FIV protease.",
-     "caption": "Indinavir on the 6s-98S mutant."
-    },
-    {
-     "src": "renders/1B11_6s98S_mutant_indinavir_y90.png",
-     "alt": "Indinavir on the 6s-98S mutant, rotated 90 degrees.",
-     "caption": "The same mutant pose, turned 90°."
-    }
-   ]
-  },
-  {
-   "id": "nov-21",
-   "sort": "2026-11-21",
-   "dateLabel": "21 Nov 2026",
-   "shortDate": "21 Nov",
-   "title": "Literature sweep",
-   "summary": "PubMed, the Ghent Nanoblades and NanoClaws work, EveryCat, and Colorado State. Nine recent FIV papers, and none of them a cure or treatment trial.",
-   "status": "literature",
-   "topic": "literature",
-   "writeup": "news/2026-11-21_news_sweep.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": []
-  },
-  {
-   "id": "nov-22",
-   "sort": "2026-11-22",
-   "dateLabel": "22 Nov 2026",
-   "shortDate": "22 Nov",
-   "title": "Tenofovir against FIV reverse transcriptase",
-   "summary": "Tenofovir diphosphate, the active metabolite of TAF and TDF, was docked into the FIV RT crystal 5OVN and compared with HIV-1 RT 1T05. The catalytic core is conserved: 47.9% identity overall, and 11 of 14 checked key residues identical. Scores are rough, and the two receptors are not directly comparable.",
-   "status": "prediction",
-   "topic": "rt",
-   "writeup": "rt_taf/2026-11-22_taf_rt.md",
-   "writeupKind": "markdown",
-   "structures": [
-    {
-     "id": "5OVN",
-     "href": "https://www.rcsb.org/structure/5OVN"
-    },
-    {
-     "id": "1T05",
-     "href": "https://www.rcsb.org/structure/1T05"
-    }
-   ],
-   "figures": [
-    {
-     "src": "rt_taf/fiv_rt_5OVN_TFVDP_overview.png",
-     "alt": "Overview of FIV reverse transcriptase, PDB 5OVN, with tenofovir diphosphate.",
-     "caption": "FIV reverse transcriptase, PDB 5OVN, with tenofovir diphosphate."
-    },
-    {
-     "src": "renders/fiv_rt_5OVN_TFVDP_activesite.png",
-     "alt": "Active site of FIV reverse transcriptase with tenofovir diphosphate docked.",
-     "caption": "Polymerase active site."
-    },
-    {
-     "src": "renders/fiv_rt_taf_docking_conservation.png",
-     "alt": "Chart of docking scores and active-site conservation between FIV and HIV-1 reverse transcriptase.",
-     "caption": "Within-receptor score order, and which catalytic residues are shared."
-    }
-   ]
-  },
-  {
-   "id": "nov-23",
-   "sort": "2026-11-23",
-   "dateLabel": "23 Nov 2026",
-   "shortDate": "23 Nov",
-   "title": "Integrase inhibitors, first pass",
-   "summary": "Dolutegravir redocked into the PFV intasome 3S3M at 1.33 Å, which passed. Bictegravir into 6PUW at 3.09 Å, which failed. A crude 19-residue FIV pocket was threaded on that day. The claim that no experimental FIV integrase structure existed was wrong. See 30 Nov.",
-   "status": "corrected",
-   "topic": "integrase",
-   "writeup": "integrase/RESULTS.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "3S3M",
-     "href": "https://www.rcsb.org/structure/3S3M"
-    },
-    {
-     "id": "6PUW",
-     "href": "https://www.rcsb.org/structure/6PUW"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261123_FIV_integrase_INSTI_docking_and_conservation.png",
-     "alt": "Chart of integrase inhibitor docking scores and catalytic-residue conservation.",
-     "caption": "First-pass INSTI docking and conservation. The ranking from this model was later retracted."
-    },
-    {
-     "src": "renders/20261123_redock_validation_dolutegravir_PFV_intasome_3S3M.png",
-     "alt": "Redock of dolutegravir into the PFV intasome, PDB 3S3M.",
-     "caption": "Dolutegravir redock into PDB 3S3M. 1.33 Å, counted as a pass."
-    },
-    {
-     "src": "renders/20261123_dolutegravir_best_pose_FIV_integrase_model_activesite.png",
-     "alt": "Best dolutegravir pose in the early threaded FIV integrase model.",
-     "caption": "Best dolutegravir pose in the threaded FIV pocket."
-    }
-   ]
-  },
-  {
-   "id": "nov-24",
-   "sort": "2026-11-24",
-   "dateLabel": "24 Nov 2026",
-   "shortDate": "24 Nov",
-   "title": "An OmegaFold model of the catalytic core",
-   "summary": "A real-sequence FIV integrase catalytic-core model, built with OmegaFold because the ESMFold API was down and AlphaFold DB has no P16088. The fold agreed with 6PUW. No top inhibitor pose chelated both magnesium ions. The “raltegravir last is robust” claim from this day was retracted on 30 Nov.",
-   "status": "corrected",
-   "topic": "integrase",
-   "writeup": "integrase_model/RESULTS.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "6PUW",
-     "href": "https://www.rcsb.org/structure/6PUW"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261124_FIV_IN_CCD_omegafold_pLDDT_overview.png",
-     "alt": "OmegaFold model of the FIV integrase catalytic core, colored by confidence.",
-     "caption": "OmegaFold catalytic core, colored by model confidence."
-    },
-    {
-     "src": "renders/20261124_FIV_IN_CCD_model_pLDDT_and_docking.png",
-     "alt": "Chart of model confidence and integrase-inhibitor docking on the OmegaFold model.",
-     "caption": "Confidence and docking on the model. The drug order did not hold up."
-    },
-    {
-     "src": "renders/20261124_FIV_IN_CCD_omegafold_DTG_activesite.png",
-     "alt": "Dolutegravir in the OmegaFold FIV integrase active site.",
-     "caption": "Dolutegravir in the model active site."
-    }
-   ]
-  },
-  {
-   "id": "nov-25",
-   "sort": "2026-11-25a",
-   "dateLabel": "25 Nov 2026",
-   "shortDate": "25 Nov",
-   "title": "Putting two metals back in the model",
-   "summary": "Refining the OmegaFold model from apo toward holo restored two-metal chelation, but by construction: the site was restrained to the HIV-1 structure 6PUW. This was not evidence that FIV holds the site on its own.",
-   "status": "corrected",
-   "topic": "integrase",
-   "writeup": "integrase_model/RESULTS_20261125.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "6PUW",
-     "href": "https://www.rcsb.org/structure/6PUW"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261125_FIV_IN_CCD_holo_vs_apo_triad.png",
-     "alt": "Comparison of the apo and holo catalytic triad on the FIV integrase model.",
-     "caption": "Apo versus restrained holo triad on the model."
-    },
-    {
-     "src": "renders/20261125_FIV_IN_CCD_holo_DTG_activesite.png",
-     "alt": "Dolutegravir in the restrained holo model of FIV integrase.",
-     "caption": "Dolutegravir in the restrained holo model."
-    },
-    {
-     "src": "renders/20261125_FIV_IN_CCD_holo_triad_Mg_docking.png",
-     "alt": "Chart of triad geometry, magnesium distances, and docking on the holo model.",
-     "caption": "Triad, magnesium distances, and docking. Chelation here was restrained in."
-    }
-   ]
-  },
-  {
-   "id": "nov-25-release",
-   "sort": "2026-11-25b",
-   "dateLabel": "25 Nov 2026",
-   "shortDate": "25 Nov",
-   "title": "Letting the model go",
-   "summary": "When the restraints came off, the model’s catalytic triad sprang back open. The real HIV-1 crystal control fell apart the same way, so this test cannot grade FIV. It also still assumed there was no FIV crystal.",
-   "status": "corrected",
-   "topic": "integrase",
-   "writeup": "integrase_model/RESULTS_20261125_release.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "6PUW",
-     "href": "https://www.rcsb.org/structure/6PUW"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261125_FIV_IN_CCD_release_test_triad_drift.png",
-     "alt": "Chart of catalytic-triad drift during the restraint-release test on the model.",
-     "caption": "The model triad opens once the restraints are released."
-    },
-    {
-     "src": "renders/20261125_FIV_IN_CCD_apo_vs_holo_vs_released_triad.png",
-     "alt": "Apo, holo, and released catalytic triads of the FIV integrase model.",
-     "caption": "Apo, holo, and released triad. The HIV-1 control opened too."
-    }
-   ]
-  },
-  {
-   "id": "nov-26",
-   "sort": "2026-11-26",
-   "dateLabel": "26 Nov 2026",
-   "shortDate": "26 Nov",
-   "title": "Viral DNA does not rescue the control",
-   "summary": "The release test was repeated with the viral DNA end, and with bictegravir. The HIV-1 positive-control gate failed in every seed. The DNA end did not rescue the site. The missing-crystal premise of this week was corrected on 30 Nov.",
-   "status": "corrected",
-   "topic": "integrase",
-   "writeup": "integrase_model/RESULTS_20261126_vdna.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "6PUW",
-     "href": "https://www.rcsb.org/structure/6PUW"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261126_HIV1_vDNA_control_gate_chart.png",
-     "alt": "Chart of the HIV-1 control gate across seeds, with viral DNA present.",
-     "caption": "HIV-1 control gate across seeds. It failed in all of them."
-    },
-    {
-     "src": "renders/20261126_HIV1_vDNA_control_triad_opens.png",
-     "alt": "HIV-1 integrase catalytic triad opening in the viral-DNA control.",
-     "caption": "The control triad opens even with the viral DNA end present."
-    }
-   ]
-  },
-  {
-   "id": "nov-27",
-   "sort": "2026-11-27",
-   "dateLabel": "27 Nov 2026",
-   "shortDate": "27 Nov",
-   "title": "Explicit waters on the HIV-1 control",
-   "summary": "HIV-1 control with explicit first-shell magnesium waters, 20 picoseconds, three plus three seeds. Scripts and outputs only. No standalone write-up was saved.",
-   "status": "note",
-   "topic": "integrase",
-   "writeup": null,
-   "writeupKind": null,
-   "structures": [],
-   "links": [
-    {
-     "label": "Scripts",
-     "href": "https://github.com/sarahletchford42/fiv-cure-research/tree/main/integrase_model/scripts"
-    }
-   ],
-   "figures": []
-  },
-  {
-   "id": "nov-29",
-   "sort": "2026-11-29",
-   "dateLabel": "29 Nov 2026",
-   "shortDate": "29 Nov",
-   "title": "A literature scan, and a wrong framing",
-   "summary": "Dave, Gautam, and Munteanu 2026 on antiretroviral repurposing against FIV, and Ghent’s CD4-directed nanoblades. Calling their indinavir result a convergence with the 11 Nov protease hit was wrong: theirs was integrase. No write-up was saved, only the chart.",
-   "status": "corrected",
-   "topic": "literature",
-   "writeup": null,
-   "writeupKind": null,
-   "structures": [],
-   "links": [
-    {
-     "label": "Chart script",
-     "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/scripts/20261129_chart.py"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261129_indinavir_convergence.png",
-     "alt": "Chart that framed two indinavir results as a convergence. That framing was later withdrawn.",
-     "caption": "The chart as drawn on 29 Nov. The convergence framing was withdrawn the next day."
-    }
-   ]
-  },
-  {
-   "id": "nov-30",
-   "sort": "2026-11-30",
-   "dateLabel": "30 Nov 2026",
-   "shortDate": "30 Nov",
-   "title": "The FIV integrase crystal was already there",
-   "summary": "Correction. PDB 4PA1 is the crystal structure of the FIV integrase catalytic core. The OmegaFold model matched it closely, and docking on the crystal flipped the inhibitor ranking. The earlier ranking claim is retracted.",
-   "status": "correction",
-   "topic": "integrase",
-   "writeup": "integrase_xtal/RESULTS_20261130.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "4PA1",
-     "href": "https://www.rcsb.org/structure/4PA1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261130_4PA1_crystal_vs_omegafold_model.png",
-     "alt": "Superposition of the 4PA1 FIV integrase crystal and the OmegaFold model.",
-     "caption": "Crystal versus OmegaFold model. The model was close. The premise was wrong."
-    },
-    {
-     "src": "renders/20261130_4PA1_triad_closeup.png",
-     "alt": "Close view of the catalytic triad in PDB 4PA1.",
-     "caption": "The 4PA1 catalytic triad."
-    },
-    {
-     "src": "renders/20261130_4PA1_vs_model_docking_and_triad.png",
-     "alt": "Chart comparing docking and triad geometry on the crystal and the model.",
-     "caption": "Re-docking on the crystal flipped the inhibitor order."
-    }
-   ]
-  },
-  {
-   "id": "dec-01",
-   "sort": "2026-12-01",
-   "dateLabel": "1 Dec 2026",
-   "shortDate": "1 Dec",
-   "title": "Two-metal geometry on the real backbone",
-   "summary": "Holo refinement on the 4PA1 backbone restored two-metal geometry, with magnesium–oxygen distances of at least 2.05 Å. That day, only bictegravir’s top pose bridged both ions. The 7 Dec cross-dock later retracted any drug preference.",
-   "status": "prediction",
-   "topic": "integrase",
-   "writeup": "integrase_xtal/RESULTS_20261201.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "4PA1",
-     "href": "https://www.rcsb.org/structure/4PA1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261201_4PA1_holo_activesite_DTG_2Mg.png",
-     "alt": "Dolutegravir in the refined 4PA1 active site with two magnesium ions.",
-     "caption": "Refined 4PA1 active site with two magnesium ions. Dolutegravir is shown."
-    },
-    {
-     "src": "renders/20261201_4PA1_holo_refinement_triad_Mg_and_docking.png",
-     "alt": "Chart of triad geometry, magnesium distances, and docking after holo refinement of 4PA1.",
-     "caption": "Triad, metal distances, and that day’s docking. The drug order did not survive 7 Dec."
-    }
-   ]
-  },
-  {
-   "id": "dec-03",
-   "sort": "2026-12-03",
-   "dateLabel": "3 Dec 2026",
-   "shortDate": "3 Dec",
-   "title": "The crystal holds a two-metal site",
-   "summary": "On the real 4PA1 backbone, after the HIV-template restraints come off, FIV’s own catalytic residues sustain a two-metal site. The D118–E154 carboxylate gap relaxed from 4.36 Å to 6.7–7.0 Å, in the same range as the HIV-1 control (6.18–6.46 Å) and far from the 11.72 Å apo crystal. This is a simulation.",
-   "status": "stands",
-   "topic": "integrase",
-   "writeup": "integrase_xtal/RESULTS_20261203.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "4PA1",
-     "href": "https://www.rcsb.org/structure/4PA1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261203_4PA1_release_test_triad.png",
-     "alt": "Chart of the catalytic triad during the restraint-release test on PDB 4PA1.",
-     "caption": "Release test on the crystal backbone. The two-metal site stays in range."
-    },
-    {
-     "src": "renders/20261203_4PA1_release_activesite.png",
-     "alt": "Active site of FIV integrase after the restraint-release test, with the catalytic triad and two magnesium ions.",
-     "caption": "Released active site. D66, D118, E154, and both magnesium ions."
-    }
-   ]
-  },
-  {
-   "id": "dec-04",
-   "sort": "2026-12-04",
-   "dateLabel": "4 Dec 2026",
-   "shortDate": "4 Dec",
-   "title": "Four inhibitors fit the released pocket",
-   "summary": "Bictegravir, cabotegravir, dolutegravir, and raltegravir were docked into the released pocket. All four can bridge both magnesium ions in their top pose on released replica 2, at 2.29–2.57 Å. Target engagement is plausible in the model. The ranking is not.",
-   "status": "stands",
-   "topic": "integrase",
-   "writeup": "integrase_xtal/RESULTS_20261204.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "4PA1",
-     "href": "https://www.rcsb.org/structure/4PA1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261204_4PA1_released_INSTI_docking.png",
-     "alt": "Chart of four integrase inhibitors docked into the released 4PA1 pocket.",
-     "caption": "Four INSTIs in the released pocket. Bridging improved. The order is not a result."
-    },
-    {
-     "src": "renders/20261204_4PA1_released_BIC_activesite.png",
-     "alt": "Bictegravir in the released FIV integrase active site.",
-     "caption": "Bictegravir in the released active site, one of the four poses that bridge both ions."
-    }
-   ]
-  },
-  {
-   "id": "dec-05",
-   "sort": "2026-12-05",
-   "dateLabel": "5–6 Dec 2026",
-   "shortDate": "5–6 Dec",
-   "title": "Literature sweep, not written up",
-   "summary": "Animal-free feline cell models, a divergent FIV env strain, and the status of NanoClaws. No write-up was saved for these two days.",
-   "status": "literature",
-   "topic": "literature",
-   "writeup": null,
-   "writeupKind": null,
-   "structures": [],
-   "figures": []
-  },
-  {
-   "id": "dec-07",
-   "sort": "2026-12-07",
-   "dateLabel": "7 Dec 2026",
-   "shortDate": "7 Dec",
-   "title": "The drug ranking does not survive",
-   "summary": "Retraction. Ninety-six cross-docks: 4 drugs, 4 receptors, 2 scoring functions, 3 seeds. Seed noise is tiny. Receptor conformation drives the Vina ranking, and the two scoring functions disagree. No integrase inhibitor is preferred.",
-   "status": "retraction",
-   "topic": "integrase",
-   "writeup": "integrase_xtal/RESULTS_20261207.txt",
-   "writeupKind": "lab",
-   "structures": [
-    {
-     "id": "4PA1",
-     "href": "https://www.rcsb.org/structure/4PA1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261207_FIV_IN_consensus_crossdock.png",
-     "alt": "Chart of the 96-run integrase cross-dock, showing that receptor state changes the drug order.",
-     "caption": "The 96-run cross-dock. The winner changes with the receptor."
-    }
-   ]
-  },
-  {
-   "id": "dec-08",
-   "sort": "2026-12-08",
-   "dateLabel": "8 Dec 2026",
-   "shortDate": "8 Dec",
-   "title": "A study design for real EC50s",
-   "summary": "Study design only. No wet-lab work was performed. A costed in-vitro dose-response for four integrase inhibitors in FIV-infected feline cells, about $48,600 over 12 months, under EveryCat’s $50,000 cap. Docking could not rank the drugs. A cell assay could.",
-   "status": "proposal",
-   "topic": "proposal",
-   "writeup": "proposal/RESULTS_20261208.txt",
-   "writeupKind": "lab",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261208_FIV_INSTI_invitro_proposal.png",
-     "alt": "Figure of the proposed study: budget bars, a 252-well plate layout, a timeline, and the pre-registered decision rule.",
-     "caption": "Budget, plate layout, timeline, and decision rule. Hypothetical. Nothing in this figure was measured."
-    }
-   ]
-  },
-  {
-   "id": "dec-09",
-   "sort": "2026-12-09",
-   "dateLabel": "9 Dec 2026",
-   "shortDate": "9 Dec",
-   "title": "Why cART alone can’t clear FIV: a reservoir model",
-   "summary": "Illustrative simulation, not a measured result. Kim et al. (Viruses 2023) put FIV-infected cats on dolutegravir + tenofovir + emtricitabine: blood counts normalised but viremia did not significantly drop, the signature of a latent reservoir. A 4-compartment model (healthy cells, infected cells, latent reservoir, free virus) shows cART crushing free virus in days while the reservoir decays slowly; adding a latency-reversing “shock-and-kill” agent shortens clearance dramatically. Rates are borrowed from HIV literature and not fitted to FIV. No cat should get human antiretrovirals without a vet.",
-   "status": "prediction",
-   "topic": "literature",
-   "writeup": "notes/2026-12-09_reservoir_decay_sim.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261209_FIV_reservoir_decay_sim.png",
-     "alt": "Chart of three simulated 3-year scenarios (no treatment, cART alone, cART plus latency reversal) showing free virus and latent reservoir over time.",
-     "caption": "Simulation only. Arbitrary-unit toy model with HIV-borrowed rates, not fitted to FIV data. Nothing in this figure was measured."
-    }
-   ]
-  },
-  {
-   "id": "dec-10",
-   "sort": "2026-12-10",
-   "dateLabel": "10 Dec 2026",
-   "shortDate": "10 Dec",
-   "title": "Kim numbers on the reservoir model",
-   "summary": "Illustrative re-anchor, not a fit. Kim et al. (Viruses 2023) measured blood FIV RNA and proviral DNA by ddPCR under dolutegravir+tenofovir+emtricitabine: peaks ~10^7 RNA/mL and ~10^4–10^5 provirus/10^6 cells, then both arms declined with no significant cART-vs-placebo difference over ~19 weeks on drug. Murphy et al. (2012) put ~90% of peripheral provirus in a transcriptionally silent state. A teaching decay model seeded at ~1.3×10^4 copies/10^6 cells shows the HIV-borrowed 3.7-year half-life is already almost flat across Kim's window; the Kim null fits that or slower. Chart contrasts three decay laws and a hypothetical shock on the silent pool. Not a treatment recommendation.",
-   "status": "prediction",
-   "topic": "literature",
-   "writeup": "notes/2026-12-10_proviral_anchor.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261210_FIV_proviral_anchor.png",
-     "alt": "Two-panel chart: re-anchored FIV blood-provirus decay laws (HIV-like, 19-week soft bound, flat) and Murphy 90% silent split with a hypothetical LRA.",
-     "caption": "Simulation only. Seeded from Kim peak magnitudes and the published null; not a digitised fit of Figure 3. Nothing in this figure was newly measured."
-    }
-   ]
-  },
-  {
-   "id": "dec-11",
-   "sort": "2026-12-11",
-   "dateLabel": "11 Dec 2026",
-   "shortDate": "11 Dec",
-   "title": "One conserved LTR guide to cut the whole FIV provirus",
-   "summary": "In-silico CRISPR design, not a measurement. A retroviral provirus is flanked by two identical LTRs; I confirmed FIV Petaluma's 5' LTR (first ~355 bp) recurs at genome position 9119, so a Cas9 guide inside the LTR appears twice and one cut per copy can excise the whole integrated genome. Scanned the LTR across 7 real domestic-cat FIV genomes (subtypes A/B/C: M25381, M36968, U11820, AY600517, AF474246, MF352016, X57002) for SpCas9 NGG protospacers occurring exactly twice in-genome and conserved across isolates. Found gRNA-LTR2 (pos 246, TGTATCTGTGGGAGCCTCAA) identical in all 7 isolates, and gRNA-LTR1 (pos 123) with a single mismatch — a non-overlapping multiplex pair in the mold of HIV's EBT-101 (two gRNAs, AAV-SaCas9; Phase 1 NCT05144386, safe but did not prevent rebound at the initial dose, ASGCT 2024). No Felis catus genome-wide off-target screen, no cells, no animals. Not a treatment recommendation.",
-   "status": "prediction",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-11_ltr_crispr_excision.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261211_FIV_LTR_crispr_guides.png",
-     "alt": "FIV 5' LTR conservation landscape across 7 isolates with two selected SpCas9 guides marked, and a schematic of single-guide dual-LTR proviral excision.",
-     "caption": "Simulation / design only. Guides selected in-silico from GenBank genomes; no genome-wide off-target screen, no experimental validation. Nothing here was measured."
-    }
-   ]
-  },
-  {
-   "id": "dec-12",
-   "sort": "2026-12-12",
-   "dateLabel": "12 Dec 2026",
-   "shortDate": "12 Dec",
-   "title": "The AAV-sized enzyme loses the conserved LTR site — and KKH wins it back",
-   "summary": "In-silico design, not a measurement. Yesterday's dual-LTR excision guide used SpCas9, but EBT-101, the HIV therapy this copies, uses the smaller SaCas9 because it fits in one AAV with its guide cassette (Ran et al., Nature 2015) — at the cost of a strict NNGRRT PAM. Rescanning the same seven FIV genomes (subtypes A/B/C) found only 9 NNGRRT protospacers in the whole 355 bp LTR and none within ±25 bp of the fully conserved pos-246 site; the best wild-type SaCas9 guides carry 2–3 mismatches across isolates. The KKH SaCas9 variant's relaxed NNNRRT PAM (Kleinstiver et al., Nat Biotechnol 2015) adds 23 dual-LTR candidates, four of them identical in all seven isolates and sitting on the same conserved bp ~230–250 island — best is saKKH-248, CTTGAGGCTCCCACAGATACA. So a feline excision construct should be specified as AAV–SaCas9-KKH, with a correspondingly larger off-target burden to screen. No Felis catus off-target screen, no cells, no animals. Not a treatment recommendation.",
-   "status": "prediction",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-12_sacas9_pam_rescan.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261212_FIV_LTR_sacas9_guides.png",
-     "alt": "FIV 5' LTR scanned for SaCas9 PAM sites: wild-type NNGRRT candidates (blue) miss the conserved bp 230-250 island, while KKH NNNRRT candidates (dotted green) hit it with zero mismatches across seven isolates; below, a schematic of one guide cutting both LTRs to excise the provirus.",
-     "caption": "Design only. Guides selected in-silico from GenBank genomes; no genome-wide off-target screen, no experimental validation. Nothing here was measured."
-    }
-   ]
-  },
-  {
-   "id": "dec-13",
-   "sort": "2026-12-13",
-   "dateLabel": "13 Dec 2026",
-   "shortDate": "13 Dec",
-   "title": "The invariant CRISPR island is the R region — and its PAM is the polyA signal",
-   "summary": "In-silico annotation, not a measurement. The last two days found a CRISPR target in the FIV LTR that is identical across seven isolates, without knowing why it is invariant — and a guide is only escape-resistant if mutating it costs the virus something. Anchoring the transcription start at LTR bp 217 (from the primer numbering in Greatorex et al., RNA 2008) puts U3 at bp 1–216 and R from 217, with the TATA box at 187–193, the essential ATF/CRE site at 159–164 (Thompson et al., J Virol 2001) and the dispensable AP-1 site at 93–99. Both guides land in R, not U3: the worst 21-nt window in U3 differs by up to 10 nt across the seven isolates, the window at bp ~250 by zero. Two constraints look load-bearing: saKKH-248's PAM (bp 270–275) overlaps the AATAAA polyadenylation signal by 5 bp, so PAM-escape damages 3'-end processing, and the cut at bp ~266 sits in the structured 5' leader. Motif hits are sequence matches, not footprints; the R/U5 boundary is estimated; the Felis catus off-target screen is still undone. Not a treatment recommendation.",
-   "status": "prediction",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-13_ltr_annotation.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "figures": [
-    {
-     "src": "renders/20261213_FIV_LTR_annotation_vs_guides.png",
-     "alt": "Map of the 355 bp FIV Petaluma 5' LTR showing U3, R and U5, the AP-1, AP-4, ATF/CRE, TATA and AATAAA elements, the +1 transcription start at bp 217 and the two CRISPR guides at bp 247-269; below, a per-window conservation profile across seven isolates showing zero mismatches at bp ~250 and up to ten in U3.",
-     "caption": "In-silico annotation: motif matches plus a published transcription-start anchor. A prediction, not a measurement, and not veterinary advice."
-    }
-   ]
-  },
-  {
-   "id": "dec-14",
-   "sort": "2026-12-14",
-   "dateLabel": "14 Dec 2026",
-   "shortDate": "14 Dec",
-   "title": "Nobody has ever shown a cat durably suppressed on antiretrovirals",
-   "summary": "Literature audit plus an illustrative model — a prediction, not a measurement. After three CRISPR days I rotated to the assumption underneath everything: that drugs can hold FIV down first, and excision mops up what survives. PubMed (searched 14 Dec 2026) turned up 47 FIV papers in 2026, none of them a cure or therapy trial, and eleven in-vivo antiretroviral studies in cats that I opened. The pattern is sharp: drugs work when given before the reservoir exists — 83% protection with pre-exposure AZT/3TC (PMID 11943320), viral burden down in ZDV-treated kittens (PMID 10952586) — and stop working once it does. Of six chronic-phase studies, AZT/3TC showed 'no anti-FIV activity', five-plus years of AZT selected K64R/K70R resistance (PMID 18550661), and the best-controlled one, Kim et al. 2023 (PMID 37112803, the same dataset the 10 Dec model is anchored to), found no significant viremia difference after 18 weeks of dolutegravir + tenofovir + emtricitabine. The only chronic-phase viral-load win is (R)-PMPDAP in six uncontrolled cats (PMID 24782459); the freshest antiviral result in a cat, oral TAF (PMID 42945807), is FeLV, not FIV. Modelling a reservoir replenished by residual replication caps the achievable reduction at 1/(1−efficacy) and puts the time constant near five years, so an 18-week cat trial could not detect the decay even if therapy were perfect — which reframes Kim's null as an underpowered window rather than a failed drug, and means a feline excision therapy would have to fight ongoing replication, not just archived provirus. Illustrative kinetics borrowed from HIV; the feline latent half-life has never been measured. No cat should receive human antiretrovirals except on a veterinarian's call.",
-   "status": "note",
-   "topic": "treatment",
-   "writeup": "notes/2026-12-14_cat_art_evidence_audit.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/data/20261214_cat_antiretroviral_invivo_trials.tsv",
-     "label": "Trial table"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261214_cat_ART_evidence_vs_reservoir_floor.png",
-     "alt": "Left: every in-vivo antiretroviral study in cats plotted by year and by when therapy started, with suppression reported at prophylaxis and acute stages but not in chronic infection. Right: illustrative reservoir trajectories showing the floor set by residual replication at 0, 50, 90, 99 and 99.9 percent drug efficacy over twenty years.",
-     "caption": "Literature audit of real published cat studies, plus an illustrative reservoir model with HIV-borrowed kinetics. A prediction, not a measurement, and not veterinary advice."
-    }
-   ]
-  },
-  {
-   "id": "dec-15",
-   "sort": "2026-12-15",
-   "dateLabel": "15 Dec 2026",
-   "shortDate": "15 Dec",
-   "title": "The trial that could actually see the reservoir decay in cats",
-   "summary": "Illustrative power analysis — a prediction, not a measurement. Yesterday's audit showed every chronic-phase cat antiretroviral trial is too short to detect the ~5-year reservoir decay the Dec-10 model predicts, which reframes Kim et al. 2023's null (PMID 37112803) as an underpowered window rather than a failed drug. Today I turned that into numbers: a Monte-Carlo power analysis (3,000 simulated trials each) for detecting a real log-linear proviral decay SLOPE by ddPCR, sweeping trial duration, cohort size, sampling cadence and assay CV, anchored to the Dec-10 setpoint (~1.3×10³ copies/10⁶ cells) and an HIV-borrowed 44-month latent half-life (Siliciano 2003 / Crooks 2015). A Kim-like window (4.5 months, n=6, CV 20%) reaches only ~16% power — it would miss the slope five times out of six even under perfect suppression. To hit 80% power at n=8 with ~monthly ddPCR takes ≥9 months at CV 10% and ≈12 months at CV 15–20%; duration dominates and no realistic cohort rescues an 18-week window. That yields a concrete minimal design: ≥8 confirmed-suppressed cats, ≥12 months on drug, ≥10 ~monthly ddPCR draws, per-sample CV ≤20%, and a mixed-effects slope (not a two-point fold-change) as the primary endpoint — a tight slope CI around zero after a year would be the first real evidence that cART alone doesn't erode the FIV reservoir, the case for layering CRISPR excision on top. HIV-borrowed kinetics; the feline latent half-life has never been measured. No cat should receive human antiretrovirals except on a veterinarian's call.",
-   "status": "note",
-   "topic": "treatment",
-   "writeup": "notes/2026-12-15_reservoir_trial_power.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [],
-   "figures": [
-    {
-     "src": "renders/20261215_reservoir_trial_power.png",
-     "alt": "Left: heatmap of statistical power to detect a proviral decay slope across trial duration (3-60 months) and cohort size (4-16 cats) at ddPCR CV 20%, with Kim 2023's 18-week window marked. Right: power-vs-duration curves for ddPCR CV 10-30% at n=8, showing the 80% threshold is crossed near 9-15 months."
-    }
-   ]
-  },
-  {
-   "id": "dec-16",
-   "sort": "2026-12-16",
-   "dateLabel": "16 Dec 2026",
-   "shortDate": "16 Dec",
-   "title": "Sweep: the NanoClaws cure project, in full",
-   "summary": "Literature and lab sweep on 16 Dec 2026, searched sources only. Seven new FIV papers have appeared on PubMed since the 21 Nov sweep and none is a cure or therapy study: a divergent Italian env strain sequenced three ways, fifteen years of FIV epidemiology on Tsushima Island, zoo and wild-felid serosurveys, a nocardiosis case in one FIV-positive cat, and a note on vaccination confounding diagnosis. That is the fifth sweep in a row with no therapeutic FIV trial. The find of the day is the now-public FWO record for Ghent's NanoClaws project (1SA1V26N, Jolien Van Cleemput, 1 Nov 2025 to 31 Oct 2029): CD134-targeting CRISPR-Cas9 nanoparticles, built as both lipid nanoparticles and virus-like particles, screened as a library for selective delivery to FIV-susceptible cells, validated in feline cell lines and primary PBMCs, then tested in a new felinised mouse model. That is the delivery half of the same therapy the 11 to 13 Dec days worked on from the cargo side, and CD134 is the primary FIV binding receptor, so the particle and the virus are aimed at the same cells by design. Nothing public says which guides they will carry. A small negative worth recording: GenBank released no new FIV sequences between 1 Nov and 16 Dec 2026, so the conservation numbers behind those guides are unchanged and did not need re-running. No new EveryCat FIV award, nothing new from Colorado State, Florida, UC Davis or Glasgow, and the freshest antiviral result in cats is still oral TAF against FeLV, not FIV.",
-   "status": "literature",
-   "topic": "literature",
-   "writeup": "news/2026-12-16_news_sweep.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://research.ugent.be/web/result/project/eb0e0c55-b32a-11f0-b2ed-81f632bafbf2/details/en",
-     "label": "NanoClaws project record (FWO 1SA1V26N)"
-    }
-   ],
-   "figures": []
-  },
-  {
-   "id": "dec-17",
-   "sort": "2026-12-17",
-   "dateLabel": "17 Dec 2026",
-   "shortDate": "17 Dec",
-   "title": "Editing efficiency is cheap; delivery is the wall",
-   "summary": "Illustrative simulation - a prediction, not a measurement. Joins the conserved dual-LTR excision guides (Dec 11-13) to the Kim/Murphy-anchored reservoir model (Dec 9/10/15) and asks what in-vivo CRISPR excision must achieve to clear the FIV reservoir in a cat (teaching estimate ~1.3x10^8 latent cells, ~8.1 logs; 44-mo latent half-life borrowed from HIV, never measured in cats). Sweeping per-cell editing efficiency (eps) against delivery reach per dose (f) with quarterly dosing: 90%x90% clears in ~11 doses/2.8 yr; 95% reach x only 70% edit still clears in ~4.2 yr; but a near-perfect 99% editor reaching just 10% of the reservoir NEVER clears within a 15-yr lifespan. The cat-lifespan frontier is nearly vertical in f and flat in eps - delivery, not editing, moves it. Panel B adds the hard wall: because N0~1.3x10^8, a sanctuary fraction as small as ~8x10^-9 leaves a residual provirus no editor can reach, and realistic 0.1-10% sanctuaries leave 10^5-10^7 residual cells - the feline restatement of why EBT-101 did not sterilize in the first HIV excision trial (2024). Takeaway: the metric that matters for an FIV excision therapy is in-vivo biodistribution (why CD134-targeted NanoClaws-type delivery matters more than editor %), and a true sterilizing cure likely needs excision PLUS a sanctuary handler. Order-of-magnitude teaching values; re-randomised reach makes these optimistic. No cat should receive any experimental agent outside a veterinarian-run study.",
-   "status": "note",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-17_crispr_excision_delivery_wall.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "label": "Kim 2023 (PMID 37112803)",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/37112803"
-    },
-    {
-     "label": "Murphy 2012 (PMID 22754653)",
-     "url": "https://pubmed.ncbi.nlm.nih.gov/22754653"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261217_crispr_excision_delivery_wall.png",
-     "alt": "Left: heatmap of years of quarterly in-vivo CRISPR excision needed to clear the FIV reservoir across per-cell editing efficiency (x) and delivery reach per dose (y), with a white cat-lifespan frontier showing a low-delivery region that never clears. Right: log-log plot of residual un-excisable reservoir vs sanctuary fraction, crossing 1 cell near sanctuary ~8e-9."
-    }
-   ]
-  },
-  {
-   "id": "dec-18",
-   "sort": "2026-12-18",
-   "dateLabel": "18 Dec 2026",
-   "shortDate": "18 Dec",
-   "title": "Sticky delivery and the CD134 targeting paradox",
-   "summary": "Illustrative simulation — a prediction, not a measurement. Stress-tests yesterday's Caveat #2 by replacing fresh per-dose re-randomisation with correlated ('sticky') delivery across quarterly CRISPR-excision doses (two-compartment Markov mixing model, same N0 ≈ 1.3×10⁸ latent cells, fixed editing ε = 90%, HIV-borrowed 44-month latent half-life). Grounded in two feline biology facts: tissue reservoirs in spleen, lymph nodes, gut, and B-cell follicles persist when blood is quiet (Eckstrand 2017, PMID 28384338), and CD134 (OX40) — NanoClaws's targeting address — is an activation-upregulated receptor (Shimojima 2004, PMID 14976315; de Parseval 2004, PMID 15326292; Reggeti 2008, PMID 18089752) whereas latent FIV sits in resting CD4⁺ T cells (Murphy 2012, PMID 22314004). Even 50% dose-to-dose stickiness (ρ) more than doubles time to clear at 90% reach (2.8 yr → 6.8 yr), pushes the 5-year reach requirement from 65.3% to 99.3%, and knocks 30% AAV-like delivery out of a cat's 15-year lifespan. Above a hard 'mixing wall' near ρ ≈ 82%, no reach below 100% clears within 15 years because the unreached compartment cannot drain fast enough — meaning CD134 targeting alone must be paired with something that lowers ρ (such as transient CD134 upregulation or a second resting-cell-accessible vector). Teaching parameters; no cat should receive any experimental agent outside a veterinarian-run study.",
-   "status": "note",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-18_sticky_delivery_cd134.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/14976315/",
-     "label": "Shimojima 2004 (CD134, PMID 14976315)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/15326292/",
-     "label": "de Parseval 2004 (PMID 15326292)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/28384338/",
-     "label": "Eckstrand 2017 (tissue reservoirs, PMID 28384338)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/22314004/",
-     "label": "Murphy 2012 (latency, PMID 22314004)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261218_sticky_delivery_cd134.png",
-     "alt": "Left: heatmap of years of quarterly CRISPR excision to clear the FIV reservoir across per-dose reach f and dose-to-dose stickiness rho at fixed 90% editing efficiency, showing the 15-year cat-lifespan frontier bending sharply upward with stickiness. Right: required per-dose reach f vs stickiness rho for 5-, 10-, and 15-year clearance, showing a hard mixing wall near rho = 82% where even 99% reach fails within 15 years."
-    }
-   ]
-  },
-  {
-   "id": "dec-19",
-   "sort": "2026-12-19",
-   "dateLabel": "19 Dec 2026",
-   "shortDate": "19 Dec",
-   "title": "Anti-vector immunity and why 1–3 CRISPR doses debulk rather than sterilize",
-   "summary": "Illustrative simulation — a prediction, not a measurement. Stress-tests Dec-18 Caveat #3 by adding per-dose immune reach decay (f_k = f_0·γ^(k−1)) to the FIV CRISPR-excision reservoir model (same N0 ≈ 1.3×10⁸ latent cells, ε = 90%, HIV-borrowed 44-month latent half-life). Grounded in opened primary literature: domestic cats already carry variable anti-AAV antibodies (Li 2019, PMID 30897117; Adachi 2020, PMID 32572045) and systemic AAV blocks redosing (Kenjo 2021, PMID 34880218); PEG-LNPs lose repeat-dose efficacy to anti-PEG antibodies whereas PEG-alternative PAM-lipids rescue repeat dosing 300% and boost lymph-node delivery (Fiedler 2026, PMID 42975285); eVLPs offer transient RNP delivery with swappable glycoproteins (Banskota 2022, PMID 35021064); and even IV LNP-Cas9 mRNA induces Cas9-specific T cells on repeat dosing (Porenta 2026, PMID 42299032; Charlesworth 2019, PMID 30692695). Any γ < 1 imposes a finite mathematical excision ceiling: even at 90% initial reach and 0% stickiness, losing >7.0% reach per dose (γ < 93.0%) makes 15-year clearance impossible, stalling AAV (1.97 logs at 15 yr), single-VLP (2.08 logs), PEG-LNP (2.59 logs), and even 85%-retention PAM-LNP (4.54 logs) well short of 8.11 logs. A front-loaded 3-dose orthogonal switch (e.g., CD134-PAM-LNP → eVLP-1 → eVLP-2) buys 2.23 logs in 9 months — beating infinite single-vector AAV, VLP, or PEG-LNP excision, though dropping to ~1.45–1.49 logs under shared anti-Cas9 decay or 50% CD134 stickiness. Takeaway: realistic 1–3-dose excision is a ~1.5–2.2-log debulking tool rather than a standalone sterilizing cure. Illustrative parameters, not feline measurements; no cat should receive any experimental agent outside a veterinarian-run study.",
-   "status": "note",
-   "topic": "crispr",
-   "writeup": "notes/2026-12-19_antivector_immunity_redosing.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/30897117/",
-     "label": "Li 2019 (feline AAV nAb, PMID 30897117)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/42975285/",
-     "label": "Fiedler 2026 (PAM-LNP redosing, PMID 42975285)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/35021064/",
-     "label": "Banskota 2022 (eVLPs, PMID 35021064)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/42299032/",
-     "label": "Porenta 2026 (LNP-Cas9 T cells, PMID 42299032)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261219_antivector_immunity_redosing.png",
-     "alt": "Left: heatmap of total 15-year log10 FIV reservoir reduction across initial dose-1 reach f0 and per-dose immune retention gamma, with a dashed clearance frontier near gamma 92-99.5% showing AAV, single-VLP, PEG-LNP, and PAM-LNP regimes all below clearance. Right: cumulative log10 reduction over doses 1 to 12 at f0=90%, comparing single-vector decay curves against a 3-dose orthogonal LNP-to-eVLP switch with and without CD134 stickiness."
-    }
-   ]
-  },
-  {
-   "id": "dec-20",
-   "sort": "2026-12-20",
-   "dateLabel": "20 Dec 2026",
-   "shortDate": "20 Dec",
-   "title": "HIV-to-FIV functional cure: can a 1.5–2.2 log debulk buy remission?",
-   "summary": "2026 human HIV trials (RIO, Peluso, Kiani) show durable ART-free control needs a small rebound spark and non-exhausted, stem-like CD8+ T cells — not zero proviruses. A Conway–Perelson bistability model shows Dec 19's 1.5–2.2 log CRISPR debulk can tip a bistable host into control (<50 c/mL), and pairing it with a CD8+ vaccine boost cuts the needed debulk from ~1.48 to ~0.92 logs. In cats, bnAbs are scarce (13% natural breadth), making suppressive cART plus conserved p24/RT T-cell vaccination the stronger translational path. Teaching simulation, not feline data.",
-   "status": "note",
-   "topic": "translation",
-   "writeup": "notes/2026-12-20_hiv_to_fiv_functional_cure.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/42202839/",
-     "label": "Lee 2026 (RIO trial, PMID 42202839)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/41326736/",
-     "label": "Peluso 2026 (Combo PIC, PMID 41326736)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/41326735/",
-     "label": "Kiani 2026 (CD8 stemness, PMID 41326735)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/25870266/",
-     "label": "Conway & Perelson 2015 (PTC model, PMID 25870266)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/25395594/",
-     "label": "Bęczkowski 2015 (FIV nAb breadth, PMID 25395594)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
-     "label": "Yamamoto 2019 (FIV p24/RT T-cell vaccine, PMID 30717485)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261220_functional_cure_bistability.png",
-     "alt": "Left: Conway-Perelson phase diagram of CD8+ CTL killing potency m vs. pre-interruption reservoir debulking (0 to 3 logs), showing Always Rebound, Bistable Post-Treatment Control, and Viral Rebound zones, with Dec 19's 1.5-2.2 log CRISPR debulk window and a dashed curve showing how a 1.4x CD8+ vaccine proliferation boost shifts the control boundary downward. Right: 365-day post-ART plasma viral load trajectories for a representative bistable host (m=0.071), showing rebound at 0 or 1.1 log debulk vs. durable suppression below 50 copies/mL after either a 1.8 log CRISPR debulk or a 1.1 log debulk plus CD8+ vaccine boost.",
-     "caption": "Illustrative Conway–Perelson (PNAS 2015) post-treatment control bistability model connecting Dec 19's 1.5–2.2 log CRISPR debulk to CD8+ T-cell control and therapeutic vaccination (HIV-borrowed rates, teaching simulation)."
-    }
-   ]
-  },
-  {
-   "id": "dec-21",
-   "sort": "2026-12-21",
-   "dateLabel": "21 Dec 2026",
-   "shortDate": "21 Dec",
-   "title": "Domestic cat MHC-I (FLA-E*01801) audit of FIV T-cell vaccine epitopes",
-   "summary": "Computational sequence and structural audit (prediction, not an in-vitro MHC binding measurement) following up Dec 20's functional-cure translation. Maps Yamamoto's protective multi-antigenic peptide FIV vaccine (MAP2v/3/4/5, Viruses 2019, 12/13 protected in Group 1bc) and proteome-wide Gag/Pol 9-mers onto verified domestic cat FIV-Fca GenBank isolates (77 Gag, 60 Pol; 88 wild-felid puma lentivirus Pol sequences filtered out) and the experimental feline MHC-I crystal structure FLA-E*01801 + FIV Gag40–48 RMA9 (PDB 5XMF, 2.1 Å, Liang et al. J Virol 2018; motif P1≠D via Glu63/Trp167 gate, P2∈{M,T,A,V,I,L,S}, P9∈{R,K} via Asp77/Asp116). Four findings: (1) the crystallized RMA9 peptide (RMANVSTGR) matches only 19.5% (15/77) of domestic cat FIV exactly because 80.5% carry an S→T polymorphism at the central TCR-facing P6 bulge; (2) Yamamoto's p24 MAP4 (FAPARMQCRAWYLEA) is 98.7% exact (76/77) and embeds FAPARMQCR with 100% FLA-E*01801 motif conservation; (3) extending MAP3 N-terminally by one native residue (T305) rescues a 96.1%-exact, 100%-motif-conserved FLA-E*01801 9-mer (TAEVKLYLK); and (4) proteome-wide scanning identifies two 100%-exact (60/60) Pol 9-mers (YTAFTLPRK, FIDWVPGHK) and a 98.7%-conserved p24 hotspot flanking MAP4. Never give cats experimental vaccines or human drugs outside a veterinarian-run study.",
-   "status": "prediction",
-   "topic": "translation",
-   "writeup": "notes/2026-12-21_fiv_ctl_epitopes_flae01801.md",
-   "writeupKind": "markdown",
-   "structures": [
-    {
-     "id": "5XMF",
-     "href": "https://www.rcsb.org/structure/5XMF"
-    },
-    {
-     "id": "5XMM",
-     "href": "https://www.rcsb.org/structure/5XMM"
-    }
-   ],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
-     "label": "Sahay & Yamamoto 2019 (MAP FIV vaccine, PMID 30717485)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/",
-     "label": "Liang 2018 (cat MHC-I FLA-E*01801, PMID 29263258)"
-    },
-    {
-     "href": "https://www.rcsb.org/structure/5XMF",
-     "label": "PDB 5XMF (FLA-E*01801 + FIV RMA9)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261221_5XMF_FLAE01801_RMA9_groove.png",
-     "alt": "Top-down 3D PyMOL render of domestic cat MHC-I FLA-E*01801 (PDB 5XMF, 2.1 Å) binding FIV Gag40–48 peptide RMANVSTGR, showing the A-pocket P1D gate (Glu63 at 2.72 Å, Trp167 at 3.24 Å), B-pocket P2 Met anchor, magenta P6 Ser polymorphic site (80.5% S→T in circulating FIV-Fca), and negatively charged F pocket (Asp77 at 2.79 Å, Asp116 at 2.81 Å) anchoring P9 Arg.",
-     "caption": "Experimental crystal structure of domestic cat MHC-I FLA-E*01801 bound to FIV Gag40–48 RMANVSTGR (PDB 5XMF, 2.1 Å; Liang et al., J Virol 2018), highlighting the A-pocket P1D gate, F-pocket basic anchor, and central P6 Ser→Thr polymorphism site."
-    },
-    {
-     "src": "renders/20261221_fiv_ctl_epitope_conservation.png",
-     "alt": "Two-panel horizontal bar chart auditing FIV T-cell vaccine epitopes across verified domestic cat FIV-Fca GenBank sequences (77 Gag, 60 Pol). Panel A compares exact match, <=1 mismatch, and FLA-E*01801 motif preservation for RMA9 (19% exact), MAP4 (99% exact, 100% motif), MAP3 (92% exact, 0% motif), T305+MAP3 (+1 aa extension rescuing 96% exact and 100% motif), MAP2-nat/MAP2v, and MAP5. Panel B ranks the top pan-FIV FLA-E*01801 motif 9-mers in Gag and Pol, led by 100%-exact Pol hits YTAFTLPRK and FIDWVPGHK and 98.7%-exact p24 hits around MAP4.",
-     "caption": "Computational conservation and FLA-E*01801 motif audit across verified domestic cat FIV-Fca Gag (n=77) and Pol (n=60) isolates (prediction, not an in-vitro binding assay)."
-    }
-   ]
-  },
-  {
-   "id": "dec-22",
-   "sort": "2026-12-22",
-   "dateLabel": "22 Dec 2026",
-   "shortDate": "22 Dec",
-   "title": "Multi-allele feline MHC-I pockets (5XMF, 7XQU, 7XQS/T) and a 6-peptide FIV cocktail",
-   "summary": "Prediction, not measurement. Structural comparison of all four experimental domestic-cat MHC-I (FLA-I) crystal structures — FLA-E*01801 (5XMF, 2.1 Å; Liang 2018), FLA-E*00301 (7XQU, 2.6 Å; Qiao 2025, PMID 40073263), and FLA-K*00701 (7XQS/7XQT, 2.69/2.8 Å) — shows tight α1–α2 backbone conservation (0.45–0.79 Å Cα RMSD after correcting 5XMF's +1 numbering offset) but a mutually exclusive C-terminal F-pocket split: both FLA-E alleles carry acidic Asp77/Asp116 (dual salt bridges to basic P9 Arg/Lys at 2.6–2.8 Å), whereas FLA-K*00701 swaps to neutral/hydrophobic Asn77/Val116 (anchoring aromatic P9 Phe). Meanwhile FLA-E*01801 and FLA-K*00701 share the Glu63/Trp167 P1D gate, while FLA-E*00301 naturally opens the A-pocket with Asn63/Ser167. Because no single 9-mer can bind both FLA-E and FLA-K, scanning 77 domestic-cat FIV-Fca Gag and 60 Pol sequences shows Yamamoto's MAP4 (Gag CA-MHR FAPARMQCRAWYLEA) is a natural 3-allele super-epitope (overlapping Dual-FLA-E FAPARMQCR at 98.7% and Strict-FLA-K PARMQCRAW at 100.0%), and a compact 6-peptide Gag+Pol cocktail (3 Dual-FLA-E + 3 Strict-FLA-K) reaches 100% isolate coverage across all three solved alleles. No crystal structure exists yet for classical locus FLA-H; never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
-   "status": "prediction",
-   "topic": "vaccine",
-   "writeup": "notes/2026-12-22_fla_multi_allele_pockets.md",
-   "writeupKind": "markdown",
-   "structures": [
-    {
-     "id": "5XMF",
-     "href": "https://www.rcsb.org/structure/5XMF"
-    },
-    {
-     "id": "7XQU",
-     "href": "https://www.rcsb.org/structure/7XQU"
-    },
-    {
-     "id": "7XQS",
-     "href": "https://www.rcsb.org/structure/7XQS"
-    },
-    {
-     "id": "7XQT",
-     "href": "https://www.rcsb.org/structure/7XQT"
-    }
-   ],
-   "links": [
-    {
-     "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
-    },
-    {
-     "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
-    },
-    {
-     "label": "Okano 2020 (domestic cat FLA-I loci, Front Genet)",
-     "href": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2020.00750/full"
-    },
-    {
-     "label": "Sahay / Yamamoto 2019 (MAPs, PMID 30717485)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261222_fla_three_allele_pockets.png",
-     "alt": "Three-panel top-down 3D PyMOL comparison of aligned feline MHC-I peptide-binding grooves: FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS), highlighting A-pocket 63/167 and F-pocket 77/116 divergence.",
-     "caption": "Aligned α1–α2 grooves of all three solved domestic-cat MHC-I alleles (0.60–0.71 Å Cα RMSD): A-pocket P1 gate (purple) and F-pocket P9 bifurcation (red acidic D77/D116 vs green hydrophobic N77/V116)."
-    },
-    {
-     "src": "renders/20261222_fla_multi_allele_cocktail.png",
-     "alt": "Two-panel chart: left shows pocket-lining residue divergence across FLA-E*01801, FLA-E*00301, and FLA-K*00701; right shows exact domestic-cat FIV-Fca conservation and 3-allele coverage for Yamamoto MAP benchmarks and the proposed 6-peptide Gag/Pol cocktail.",
-     "caption": "Pocket-residue divergence (A) and FIV-Fca conservation + 3-allele coverage across Gag (n=77) and Pol (n=60) for Yamamoto MAPs and the 6-peptide multi-allele cocktail (B)."
-    }
-   ]
-  },
-  {
-   "id": "dec-23",
-   "sort": "2026-12-23",
-   "dateLabel": "23 Dec 2026",
-   "shortDate": "23 Dec",
-   "title": "115-allele domestic cat MHC-I pocket atlas (FLA-E, FLA-H, FLA-K) & late-Dec FIV sweep",
-   "summary": "Prediction, not measurement. Auditing all 291 aligned Felis catus classical MHC-I protein records in GenBank (115 unique α1–α2 alleles: 59 FLA-E, 28 FLA-H, 28 FLA-K) refines Dec 22's 3-crystal comparison: the F-pocket (77/116) split is trans-locus rather than locus-specific. Acidic F-pocket floors (D116/E116) dominate all three loci (93/115 = 80.9%, including 82.1% of FLA-K), making crystallized FLA-K*00701 (7XQS/T, N77/V116) a minority FLA-K variant (17.9% hydrophobic/neutral) and leaving 0/115 alleles with a basic floor. Uncrystallized FLA-H (n=28) is dominated by mono-acidic N77/D116 (53.6%) and hydrophobic F-pockets (21.4%), but carries a locus-defining D155/I156 D-pocket (71.4% vs 0% FLA-E, 3.6% FLA-K) and an open S167 A-pocket (42.9%). The real uncharacterized structural blind spot is the acidic E67 B-pocket (30/115 = 26.1% overall; 57.1% of FLA-K), with zero crystal structures yet. Late-Dec 2026 sweep (16–23 Dec) finds 0 new FIV cure, ART, CRISPR, or vaccine papers on PubMed or Europe PMC (2 wild-felid epidemiology papers indexed). Never give cats experimental agents or human drugs outside a veterinarian-run study.",
-   "status": "prediction",
-   "topic": "vaccine",
-   "writeup": "notes/2026-12-23_fla_population_pocket_atlas.md",
-   "writeupKind": "markdown",
-   "structures": [
-    {
-     "id": "5XMF",
-     "href": "https://www.rcsb.org/structure/5XMF"
-    },
-    {
-     "id": "7XQU",
-     "href": "https://www.rcsb.org/structure/7XQU"
-    },
-    {
-     "id": "7XQS",
-     "href": "https://www.rcsb.org/structure/7XQS"
-    }
-   ],
-   "links": [
-    {
-     "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
-    },
-    {
-     "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
-    },
-    {
-     "label": "Chamsai 2026 (wild felids Thailand, PMID 43195512)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43195512/"
-    },
-    {
-     "label": "Reeves 2026 (ocelot/bobcat Texas, PMID 43159628)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43159628/"
-    },
-    {
-     "label": "EveryCat Health Foundation",
-     "href": "https://everycat.org/"
-    },
-    {
-     "label": "Ghent NanoClaws (FWO 1SA1V26N)",
-     "href": "https://research.ugent.be/web/result/project/eb0e0c55-b32a-11f0-b2ed-81f632bafbf2/details/en"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261223_fla_population_pocket_atlas.png",
-     "alt": "Two-panel population atlas of domestic cat classical MHC-I pockets across 115 unique GenBank α1–α2 alleles (59 FLA-E, 28 FLA-H, 28 FLA-K). Panel A shows 100% stacked horizontal bars of F-pocket (77/116) supertypes: 80.9% carry an acidic floor (D116/E116), 13.9% hydrophobic/neutral (including minority FLA-K*00701 7XQS/T), and 0% basic. Panel B compares secondary pocket features across loci, highlighting FLA-H's 71% D155/I156 D-pocket and 43% open S167 A-pocket, plus the uncrystallized acidic E67 B-pocket in 57% of FLA-K and 32% of FLA-H.",
-     "caption": "Population-level pocket atlas across 115 unique Felis catus classical MHC-I alleles in GenBank (291 aligned records): trans-locus F-pocket supertypes (A) and B-, A-, and D-pocket divergence including uncrystallized FLA-H and E67 alleles (B). Prediction, not binding measurement."
-    }
-   ]
-  },
-  {
-   "id": "dec-24",
-   "sort": "2026-12-24",
-   "dateLabel": "24 Dec 2026",
-   "shortDate": "24 Dec",
-   "title": "EveryCat $48.5K pilot protocol: 6-allele FLA-I refolding & FIV+ cat IFN-γ ELISpot",
-   "summary": "Hypothetical experimental protocol & power simulation (not yet funded or executed). Translates Dec 21–23's feline MHC-I findings into a 12-month pilot grant compliant with the open 2027 Spring EveryCat Health Foundation RFP (closes 15 Jan 2027; $50,000 cap, $0 indirects/PI salary). Aim 1 tests 6 recombinant FLA-I alleles — crystallized benchmarks FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS) plus uncrystallized majority E67 FLA-K*003:05 (YHA50180), canonical FLA-H*001:01 (UYL89724), and E67 FLA-H*003:01 (UYL89731) — against 14 peptides (C1–C6 cocktail, 4 P2-R/K/N E67 falsification probes, and 4 controls; 84 refolding + CD/DSF Tm reactions) with pre-registered ΔTm ≥ +5 °C and E67 ΔΔTm ≥ +6 °C gates. Aim 2 runs ex-vivo Mabtech Cat IFN-γ ELISpot + FLA-E/H/K amplicon genotyping on routine venous blood draws from n=24 naturally FIV+ and n=8 FIV-negative client-owned cats (no experimental infection; 89.6% exact binomial power at 35% true responder breadth and 96.0% at 40% vs 10% null, k ≥ 6). Itemized direct budget totals $48,450 ($1,550 headroom). Never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
-   "status": "protocol",
-   "topic": "vaccine",
-   "writeup": "notes/2026-12-24_everycat_flai_elispot_protocol.md",
-   "writeupKind": "markdown",
-   "structures": [
-    {
-     "id": "5XMF",
-     "href": "https://www.rcsb.org/structure/5XMF"
-    },
-    {
-     "id": "7XQU",
-     "href": "https://www.rcsb.org/structure/7XQU"
-    },
-    {
-     "id": "7XQS",
-     "href": "https://www.rcsb.org/structure/7XQS"
-    }
-   ],
-   "links": [
-    {
-     "label": "EveryCat 2027 Spring RFP (closes 15 Jan 2027)",
-     "href": "https://everycat.org/wp-content/uploads/2026/11/2027-Spring-EveryCat-RFP.pdf"
-    },
-    {
-     "label": "Mabtech Cat IFN-γ ELISpot Flex (MT131/MT114)",
-     "href": "https://www.mabtech.com/products/elispot-flex-cat-ifn-g-alp-3122-2a-0"
-    },
-    {
-     "label": "Dean 2004 (FIV IFN-γ ELISpot, PMID 15182995)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/15182995/"
-    },
-    {
-     "label": "Liang 2018 (FLA-E*01801 refolding/CD, PMID 29263258)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
-    },
-    {
-     "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261224_everycat_validation_protocol.png",
-     "alt": "Three-panel protocol design figure: Panel A shows the 6-allele by 14-peptide Aim 1 biochemical refolding and Tm assay matrix (84 reactions testing C1–C6, four E67 P2-probe variants, and four controls across solved FLA-E/K benchmarks and uncrystallized FLA-K*003:05 and FLA-H alleles). Panel B shows exact binomial statistical power curves for Aim 2 ex-vivo feline IFN-γ ELISpot across n=10–36 FIV+ client-owned cats (89.6% power at 35% breadth, 96.0% at 40% for n=24, k≥6 vs 10% null). Panel C shows the itemized 12-month EveryCat-compliant direct budget totaling $48,450 under the $50,000 cap.",
-     "caption": "Hypothetical 12-month EveryCat pilot protocol: 6-allele × 14-peptide biochemical refolding/Tm matrix (A), Aim 2 exact binomial ELISpot power curves for n=24 FIV+ client-owned cats (B), and $48,450 direct budget compliant with the 2027 Spring EveryCat RFP (C)."
-    }
-   ]
-  },
-  {
-   "id": "dec-25",
-   "sort": "2026-12-25",
-   "dateLabel": "25 Dec 2026",
-   "shortDate": "25 Dec",
-   "title": "HIV-to-FIV latency audit: why Tat/TAR drugs fail in cats & why sirolimus (Felycin-CA1) leads block-and-lock",
-   "summary": "In-silico sequence audit & literature synthesis (prediction, not a clinical measurement). Compares all 7 domestic-cat FIV 5′ LTRs (subtypes A, B, C, UK, China) against HIV-1 HXB2 (K03455.1) and maps 8 HIV-1 latency-modifying drug classes onto feline biology and veterinary pharmacology. Across 7/7 FIV-Fca LTRs, canonical NF-κB (0/7 vs 2× in HIV-1), Sp1 GC-boxes (0/7 vs 3×), and the 59-nt TAR RNA stem-loop are absent, while AP-1 (7/7), AP-4 (7/7), C/EBP (7/7), and ATF/CREB (7/7, locked at exactly 28 bp upstream of TATA) are conserved; FIV OrfA acts via U3/ATF and Golgi-retains CD134 rather than mimicking HIV-1 Tat. Consequently, Tat/TAR block-and-lock (dCA) and CpG demethylation (5-aza-dC, refuted in FIV by Murphy 2012) do not translate. Among shock-and-kill LRAs, SAHA (vorinostat) already has ex-vivo and in-vivo cat proof-of-concept (250 mg/m² PO, McDonnel 2014) but remains bottlenecked by unproven chronic-FIV cART and CTL killing. Among block-and-lock candidates, host-pathway Tat-independent mTOR inhibition (Besnard 2016) stands out as the cleanest near-term ex-vivo bench test because delayed-release sirolimus (Felycin-CA1) received FDA conditional approval for cats in March 2025 — still untested in FIV; never give experimental or human drugs to cats outside a veterinarian-run study.",
-   "status": "note",
-   "topic": "latency",
-   "writeup": "notes/2026-12-25_fiv_ltr_latency_translation.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "label": "Chatterji 2002 (FIV OrfA/ATF, PMID 12208941)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/12208941/"
-    },
-    {
-     "label": "McDonnel 2014 (SAHA in FIV+ cats, PMID 24954265)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/24954265/"
-    },
-    {
-     "label": "Murphy 2012 (No LTR hypermethylation, PMID 22846918)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/22846918/"
-    },
-    {
-     "label": "Mediouni 2019 (dCA binds HIV Tat, PMID 30723126)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/30723126/"
-    },
-    {
-     "label": "Pellaers 2025 (ZL0580 + LEDGINs, PMID 40335477)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/40335477/"
-    },
-    {
-     "label": "Besnard 2016 (mTOR Tat-indep., PMID 27978436)",
-     "href": "https://pubmed.ncbi.nlm.nih.gov/27978436/"
-    },
-    {
-     "label": "FDA CVM Felycin-CA1 (sirolimus for cats, 2025)",
-     "href": "https://www.fda.gov/animal-veterinary/cvm-updates/fda-conditionally-approves-drug-management-ventricular-hypertrophy-cats"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261225_fiv_ltr_latency_translation.png",
-     "alt": "Two-panel comparison of HIV-1 HXB2 (634 bp) vs FIV-Fca Petaluma (355 bp) 5' LTR regulatory anatomy (Panel A, showing 0/7 canonical NF-kB, 0/7 Sp1, and absent TAR stem-loop vs 7/7 AP-1, AP-4, C/EBP, and ATF/CREB locked 28 bp upstream of TATA) and an 8-row HIV-to-FIV latency-modifying drug translation matrix across Block-and-Lock and Shock-and-Kill (Panel B, highlighting sirolimus/Felycin-CA1 as top ex-vivo block-and-lock candidate and SAHA as existing in-vivo cat proof-of-concept).",
-     "caption": "Scaled 5′ LTR comparison of HIV-1 HXB2 vs FIV-Fca (7 isolates) showing why Tat/TAR block-and-lock fails in cats (A), and an 8-class HIV-to-FIV latency translation matrix scoring target conservation, FIV evidence, and feline pharmacology (B). In-silico & literature synthesis, not clinical advice."
-    }
-   ]
-  },
-  {
-   "id": "dec-26",
-   "sort": "2026-12-26",
-   "dateLabel": "26 Dec 2026",
-   "shortDate": "26 Dec",
-   "title": "FIV integrase LEDGIN pocket audit (PDB 4PA1): why HIV-1/HIV-2 LEDGINs clash while LEDGF/p75 fits",
-   "summary": "Superposing the wild-type FIV integrase crystal (PDB 4PA1, 0.82–0.91 Å Cα RMSD) onto HIV-1 LEDGIN and LEDGF/p75 dimer co-crystals (4NYF, 3LPU, 2B4J) shows 18 of 19 pocket residues diverge and are 90–100% fixed across 60 domestic-cat FIV-Fca isolates. Unlike HIV-2's A128M, FIV carries G130 at position 128 but erects a hard steric/electrostatic wall at A129→V131 (bulkier L131 in 90% of field FIV; 2.01–2.31 Å clash), T125→K127 (2.53 Å), and A98→V100 (2.60 Å) — clashing with BI 224436 and LEDGIN-6 while sparing LEDGF/p75 (3.53–4.74 Å). Structural prediction only, not a binding assay or docking ranking.",
-   "status": "note",
-   "topic": "integrase",
-   "writeup": "notes/2026-12-26_fiv_ledgin_pocket_audit.md",
-   "writeupKind": "markdown",
-   "structures": [
-    "4PA1",
-    "4NYF",
-    "3LPU",
-    "2B4J"
-   ],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/25199694/",
-     "label": "Galilee & Alian 2014 (FIV IN 4PA1, PMID 25199694)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/24900852/",
-     "label": "Fader 2014 (BI 224436 4NYF, PMID 24900852)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/20473303/",
-     "label": "Christ 2010 (LEDGIN-6 3LPU, PMID 20473303)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/16260736/",
-     "label": "Cherepanov 2005 (LEDGF IBD 2B4J, PMID 16260736)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/42037386/",
-     "label": "Bruggemans 2026 (GS-9822 / HIV-2, PMID 42037386)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261226_ledgin_pocket_audit.png",
-     "alt": "Three-panel structural audit of the FIV integrase (PDB 4PA1) LEDGIN dimer-interface pocket vs HIV-1 co-crystals (4NYF BI 224436, 3LPU LEDGIN-6, 2B4J LEDGF/p75 IBD). Panel A: PyMOL 3D superposition showing FIV Chain B rigid-wall residues V131 (L in 90% field FIV) and K127 clashing with BI 224436 (red dashes, 2.3 and 2.5 Å) while sparing LEDGF/p75 D366. Panel B: Minimum heavy-atom distances across 14 pocket residues separating the rigid Chain B wall from the flexible apo Chain A alpha4/alpha5 loop. Panel C: Conservation across 60 domestic-cat FIV-Fca Pol isolates showing 90-100% fixation of pocket divergence."
-    }
-   ]
-  },
-  {
-   "id": "dec-27",
-   "sort": "2026-12-27",
-   "dateLabel": "27 Dec 2026",
-   "shortDate": "27 Dec",
-   "title": "Switching on the cat's own restriction factor: a Vif-antagonist / lethal-hypermutation lever against FIV",
-   "summary": "A restriction-factor strategy instead of a tool we bring: block FIV Vif so the cat's own feline APOBEC3 (A3Z3/A3Z2Z3) gets packaged and lethally G→A-hypermutates new proviruses. Scanning the real FIV Petaluma genome (NC_001482.1, 5 ORFs, 7,910 coding nt) finds 73 Trp codons = 146 single G→A edits that make a premature stop, 32 of them in the feline-A3-preferred 5'-GA context. A Poisson toy model f_inf=e^(-qL) puts 99% inactivation per cycle at q≈14% of GA-context targets edited (99.9% at ~22%), within observed vif-deficient editing loads. Key caveat (Yoshikawa 2017): FIV counteracts feline A3 with BOTH Vif and protease, so a Vif-only antagonist may need pairing with an FIV protease inhibitor. Prediction + illustrative model, not a measurement or vet advice.",
-   "status": "prediction",
-   "topic": "restriction",
-   "writeup": "notes/2026-12-27_apobec3_vif_lethal_hypermutation.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2898257/",
-     "label": "Wang/Münk 2010 (feline A3 G→A vs infectivity, FIV Vif)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/28331087/",
-     "label": "Yoshikawa 2017 (FIV Vif + protease antagonize feline A3, PMID 28331087)"
-    },
-    {
-     "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4930625/",
-     "label": "Determinants of FIV/HIV Vif sensitivity of feline A3 (PMC4930625)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2397500/",
-     "label": "Münk 2008 (feline A3 genes, GA context, A3Z2Z3 read-through)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001482.1",
-     "label": "FIV Petaluma genome NC_001482.1"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261227_apobec3_vif_lethal_hypermutation.png",
-     "alt": "Two-panel figure. Panel A: semilog lethal-hypermutation dose-response, replication-competent provirus fraction f_inf=e^(-qL) vs restored feline A3 editing density q, for L=32 (GA-context Trp->stop targets) and L=146 (all Trp->stop targets), with 90/99/99.9% inactivation thresholds marked at q=7.2/14.4/21.6%. Panel B: bar chart of single G->A edits creating a premature stop per FIV Petaluma ORF (gag 12, pol 46, vif 24, orfA 8, env 56) with the feline-A3 GA-context subset highlighted (2/12/4/1/13).",
-     "caption": "Unleashing feline APOBEC3 against FIV by antagonizing Vif. (A) Poisson toy model of lethal G→A hypermutation using real FIV Petaluma lethal-target counts; (B) where a single edit makes a stop codon across the five main ORFs, GA-context subset in red. In-silico prediction + illustrative model, not a measurement or clinical advice; FIV also uses its protease (not just Vif) to counteract feline A3."
-    }
-   ]
-  },
-  {
-   "id": "dec-28",
-   "sort": "2026-12-28",
-   "dateLabel": "28 Dec 2026",
-   "shortDate": "28 Dec",
-   "title": "Does FIV Env have a bnAb target? Glycan-shield map of 10 domestic-cat Envs",
-   "summary": "HIV's antibody lever is bnAbs; does FIV Env even offer one? Mapped 10 real Felis catus FIV Env proteins from GenBank (Petaluma, PPR, CHN17, C36, subtype C, isolates 10/15/26/30, 714; lion FIV-Ple genomes excluded) for per-residue conservation and N-X-S/T glycan sequons, with HIV-1 HXB2 gp160 as the yardstick. The pipeline reproduces Hu 2010's V3 CXCR4 region exactly (W394-R395-Q396-K397-N398-R399-W400). FIV's shield is thinner than HIV's: 20-25 sequons (2.3-2.9 per 100 aa) vs 31 (3.6) for gp160, with 21 sequons conserved in >=80% of the panel covering only ~33% of Env. The CXCR4 site is glycan-free and the adjacent 9-mer 398-406 (NRWEWRPDF) is 100% conserved - so FIV's defence is a timing lock (site cryptic until CD134 binding, Willett 2008), not a sugar wall. Two conserved sequons, N269 and N342, are precisely the ones destroyed by the FL4 cell-culture adaptations T271I and N342Y. Prediction + sequence map, not a measurement or vet advice.",
-   "status": "prediction",
-   "topic": "antibody",
-   "writeup": "notes/2026-12-28_fiv_env_glycan_shield_bnab.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010689",
-     "label": "Hu/Elder 2010 (CXCR4-binding region on the FIV V3 loop, PLoS ONE 5:e10689)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
-     "label": "Willett 2008 (one N-glycosylation site modulates the FIV-receptor interaction; T271I/N342Y, PMID 18721458)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/nuccore/M36968.1",
-     "label": "FIV PPR genome M36968.1 (Env numbering reference)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/nuccore/K03455.1",
-     "label": "HIV-1 HXB2 K03455.1 (gp160 glycan-density yardstick)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43093897/",
-     "label": "Dec sweep: FIV on Tsushima Island (Viruses, 18 Nov 2026)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43087657/",
-     "label": "Dec sweep: divergent FIV strain by Sanger/Nanopore/Illumina (Animals, 20 Nov 2026)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261228_fiv_env_glycan_shield_bnab.png",
-     "alt": "Four-panel figure. A: per-residue % identity across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env, with conserved N-glycan sequons as orange ticks, the V3 CXCR4-binding region 394-400 in red (77% conserved, glycan-free) and the top conserved glycan-free 9-mers in green. B: horizontal bars of N-X-S/T sequon density per 100 aa for each FIV isolate (2.3-2.9) versus HIV-1 HXB2 gp160 (3.6). C: histogram of per-residue conservation with the CXCR4 site (77%) and Env mean (84%) marked. D: bar chart of the eight top candidate feline-bnAb 9-mers (all 100% identical), including 398-406 NRWEWRPDF.",
-     "caption": "FIV Env as a bnAb target. (A) Per-residue conservation across 10 domestic-cat FIV Env proteins with conserved N-glycan sequons (orange), the V3 CXCR4-binding region 394-400 (red) and top conserved glycan-free 9-mers (green); (B) glycan-shield density, FIV Env 2.3-2.9 sequons/100 aa vs HIV-1 HXB2 gp160 3.6; (C) where the CXCR4 site sits in the conservation distribution; (D) candidate feline-bnAb 9-mers. In-silico sequence map and prediction, not a measurement or vet advice; FIV shields this site by conformational masking (cryptic until CD134 binding), not by glycan."
-    }
-   ]
-  },
-  {
-   "id": "dec-29",
-   "sort": "2026-12-29",
-   "dateLabel": "29 Dec 2026",
-   "shortDate": "29 Dec",
-   "title": "The CD134 entry lever: a pan-CD134 blockade ages better than a CRD2-directed one",
-   "summary": "Yesterday's map said FIV hides its CXCR4 site by timing, not sugar — it only opens after Env grabs CD134. So today I went after that first step. Cats already have real anti-CD134 reagents (soluble CD134, a trimeric CD134L antagonist, and naturally occurring anti-CD134 autoantibodies that track with better survival), but the Env–CD134 interaction is not one target: some strains need cysteine-rich domain 2 (CRD2) of CD134, some only CRD1, and the virus drifts from \"complex\" to \"simple\" as disease progresses. Genotyping the same 10 Felis catus Env panel found all 10 isolates wild-type at both Willett-2008 CRD2-simplification positions (T271, N342) — that shortcut is a cell-culture route, not a field one — while the only Env window where half the panel differs in length is 551–565 (44.8% divergent, indels in 5/10), the kind of locus Willett 2010 implicated in V5 antibody escape that also altered sensitivity to soluble CD134. A hypothetical coverage model calibrated to Bęczkowski 2014 (287 Envs from 39 naturally infected cats: 222 CRD2-dependent, 49 independent, 16 intermediate) has a CRD2-directed blockade dropping below 90% reach at 2.6 years and below 50% at 5.4 years post-infection, while a CRD1/pan-CD134 agent holds 82% at 8 years. Practical read: test CRD2-epitope antibodies in recently infected cats, and use pan-CD134 agents for the chronic FIV+ cats in shelters and homes — with the honest caveat that blocking OX40 long-term is itself immunosuppressive. Prediction and simulation, not a measurement, and not vet advice.",
-   "status": "prediction",
-   "topic": "entry-inhibition",
-   "writeup": "notes/2026-12-29_cd134_entry_lever.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/25430586/",
-     "label": "Bęczkowski 2014 (CRD2-independent FIV emerges with disease progression; 287 Envs/39 cats, Retrovirology 11:95)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/20420700/",
-     "label": "Willett 2010 (V5-loop escape mutations modulate the FIV–CD134 interaction, Retrovirology 7:38)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
-     "label": "Willett 2008 (T271I removes the CRD2 requirement; N342Y, PMID 18721458)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/19181384/",
-     "label": "Willett 2009 (trimeric soluble feline CD134L is a functional FIV antagonist, Mol Immunol 46:1020)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/19901342/",
-     "label": "de Parseval/Elder 2009 (anti-CD134 autoantibodies and improved survival in FIV+ cats, PNAS)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/29736270/",
-     "label": "Miller/VandeWoude 2018 (CD134+SU vaccine: neutralising antibodies but no protection, npj Vaccines 3:16)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43101500/",
-     "label": "Dec sweep: refractory cutaneous nocardiosis in an FIV+ cat (Can Vet J, Dec 2026)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/43159628/",
-     "label": "Dec sweep: ocelot/bobcat pathogen prevalence, south Texas (J Wildl Dis, 4 Dec 2026)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261229_fiv_cd134_entry_lever.png",
-     "alt": "Four-panel figure. A: per-residue divergence across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env with indel load overlaid, the six most variable 15-mer windows shaded, the conserved V3 CXCR4 site 394-400 in red and positions 271 and 342 marked. B: grid showing all ten panel isolates are T at position 271 and N at position 342. C: hypothetical coverage curves versus years since infection for a CRD2-directed blockade (falls below 50% at 5.4 years) and a CRD1/pan-CD134 blockade (82% at 8 years), anchored to the Bęczkowski 2014 cross-section. D: bar chart of years until CRD2-directed coverage falls below 50% for escape-drift rates k from 0.4 to 1.8 per year (7.4 down to 4.8 years).",
-     "caption": "The CD134 entry lever. (A) Env divergence and indel load across 10 Felis catus FIV Envs: the CXCR4 site 394-400 has no indels, while 551-565 carries length polymorphism in half the panel; (B) no field Env carries the T271I/N342Y culture-adaptation markers; (C) hypothetical blockade coverage vs disease stage, calibrated to Bęczkowski 2014; (D) sensitivity across escape-drift rates. In-silico prediction and simulation, not a measurement, and not veterinary advice — no cat should receive any of these agents outside a controlled study under a vet."
-    }
-   ]
-  },
-  {
-   "id": "dec-30",
-   "sort": "2026-12-30",
-   "dateLabel": "30 Dec 2026",
-   "shortDate": "30 Dec",
-   "title": "Adversarial test: 12 field Envs that were never in the panel",
-   "summary": "The 28 and 29 Dec Env conclusions all came from the same 10 reference-heavy sequences, which is exactly how an in-silico target call dies later. So today I tried to break them with 12 Env sequences that had no chance to shape them: 11 from domestic and feral cats on Saint Kitts & Nevis (GenBank PV563609–PV563619, released May 2026) and the divergent Italian strain FIV-405/2018 (OP546002), whose complete env was just published as ~88% identical to subtype B and unassignable to a subtype. Result: the 398–406 nonamer NRWEWRPDF is identical in 12/12 of them — 22/22 domestic-cat Envs now, across four regions, in viruses only ~81% identical to the reference overall. But the \"CXCR4 site 394–400 is conserved\" line from 28 Dec was too loose and is narrowed today: W394, N398, R399 and W400 are invariant, while K397 is polymorphic (K 3, R 4, N 3, S 2) and five of twelve field viruses lose the basic charge there. Sequon density turned out to be window-dependent, so the thinner-than-HIV comparison stays a whole-Env claim only. And the 29 Dec CD134/CRD2 genotype call is untested rather than confirmed, because these partial Envs stop short of residues 271 and 342. A Europe PMC sweep for 1 Nov–30 Dec found 9 FIV papers and no therapy or cure work, so nothing new has landed since 21 Nov.",
-   "status": "prediction",
-   "topic": "antibody",
-   "writeup": "notes/2026-12-30_env_outofpanel_test.md",
-   "writeupKind": "markdown",
-   "structures": [],
-   "links": [
-    {
-     "href": "https://doi.org/10.3390/ani16223693",
-     "label": "Facile 2026 (divergent FIV strain by Sanger/Nanopore/Illumina, Animals 16:3693, 20 Nov 2026)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/nuccore/PV563609",
-     "label": "GenBank PV563609–PV563619 (St Kitts & Nevis FIV env partials)"
-    },
-    {
-     "href": "https://www.ncbi.nlm.nih.gov/nuccore/OP546002",
-     "label": "GenBank OP546002 (FIV-405/2018 env partial, Bologna)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/20534859/",
-     "label": "Hu 2010 (FIV SU receptor-binding map; W394/W400 needed for neutralising mAb recognition)"
-    },
-    {
-     "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
-     "label": "Willett 2008 (T271I removes the CRD2 requirement; N342Y)"
-    }
-   ],
-   "figures": [
-    {
-     "src": "renders/20261230_env_outofpanel_test.png",
-     "alt": "Three-panel figure. Top: coverage map of 12 out-of-panel FIV Env sequences along PPR Env numbering, each spanning roughly residues 358 to 630, with N-linked sequons marked and the 271, 342, 394-400 and 398-406 target sites marked by vertical lines; positions 271 and 342 fall outside every sequence's coverage. Bottom left: percent identity to the PPR reference over the covered window for each sequence, all between 80 and 83 percent, against the 28 Dec panel mean of 84 percent. Bottom right: a verdict table — the 398-406 nonamer identical in 12 of 12 (holds), the CXCR4 site exact in only 2 of 12 with K397 polymorphic (narrowed), positions 271 and 342 not covered (untested), and sequon density overlapping between panel and field over the same window (no field gap).",
-     "caption": "Out-of-panel test of the 28–29 Dec FIV Env target map against 11 St Kitts & Nevis field Envs and the divergent Italian strain FIV-405/2018. In-silico sequence analysis of public GenBank data, not a measurement, and not veterinary advice."
-    }
-   ]
-  }
- ]
+  "corrections": [
+    {
+      "id": "selectivity",
+      "dateLabel": "20 Nov 2026",
+      "title": "The docking setup cannot judge FIV-versus-HIV selectivity",
+      "wrong": "Making FIV protease more HIV-like, with the 6s-98S substitutions, made predicted Vina binding worse by 0.2 to 2.0 kcal/mol for every ligand. That is the opposite of the lab finding that the chimera becomes nanomolar-sensitive to lopinavir, darunavir, and TL-3.",
+      "outcome": "The rigid-receptor setup can reproduce a crystal pose (about 0.9 Å on the redock) and still cannot judge selectivity.",
+      "entry": "nov-20"
+    },
+    {
+      "id": "no-crystal",
+      "dateLabel": "23–26 Nov, corrected 30 Nov 2026",
+      "title": "There was already an experimental FIV integrase structure",
+      "wrong": "The 23–26 Nov write-ups said no experimental FIV integrase structure existed, and an OmegaFold model was built on that basis. PDB 4PA1, the crystal structure of the catalytic core domain of FIV integrase (Galilee and Alian, Structure 22:1512, 2014), exists.",
+      "outcome": "The OmegaFold model was accurate: 1.36 Å over all 146 Cα atoms, and 0.42 Å over the 120-residue core. The claim was still wrong. Re-docking on 4PA1 flipped the inhibitor ranking, so the 24 Nov claim that raltegravir-last was robust is retracted.",
+      "entry": "nov-30"
+    },
+    {
+      "id": "indinavir",
+      "dateLabel": "29 Nov, corrected 30 Nov 2026",
+      "title": "The indinavir papers were not about the same target",
+      "wrong": "The 29 Nov note treated the Dave, Gautam, and Munteanu 2026 indinavir result as a convergence with the 11 Nov indinavir hit.",
+      "outcome": "Their indinavir result was against FIV integrase, not protease. Coincidence, not convergence.",
+      "entry": "nov-29"
+    },
+    {
+      "id": "ranking",
+      "dateLabel": "7 Dec 2026",
+      "title": "No integrase inhibitor wins on docking",
+      "wrong": "Three receptor states had produced three different “best” integrase inhibitors.",
+      "outcome": "After 96 cross-docking runs (4 drugs, 4 receptors, 2 scoring functions, 3 seeds), any drug preference from docking is retracted. Receptor conformation, not chemistry, drove the Vina ranking. The variance split was receptor 17%, drug 17%, and receptor-by-drug 66%.",
+      "entry": "dec-07"
+    },
+    {
+      "id": "cxcr4-site-framing",
+      "dateLabel": "28 Dec 2026, narrowed 30 Dec 2026",
+      "title": "\"The CXCR4 site 394–400 is conserved\" was too loose",
+      "wrong": "The 28 Dec glycan-shield map described the V3 CXCR4-binding site, PPR Env 394–400, as conserved across FIV Env, on the strength of a 10-sequence reference-heavy panel.",
+      "outcome": "Scored against 12 field Envs that were not in that panel, only 2 of 12 match the reference string exactly. W394, N398, R399 and W400 are invariant, but K397 is polymorphic (K 3, R 4, N 3, S 2) and 5 of 12 lose the basic charge there. The correct statement is that 394–400 is anchored by four invariant residues with K397 polymorphic in field virus. The separate 28 Dec conclusion — that the barrier to an FIV bnAb is conformational masking rather than glycan — is unaffected. The adjacent 398–406 nonamer NRWEWRPDF stands, now 22/22.",
+      "entry": "dec-28"
+    },
+    {
+      "id": "pam-unchecked",
+      "dateLabel": "12–13 Dec, corrected 31 Dec 2026",
+      "title": "The lead SaCas9-KKH excision guide was scored without its PAM",
+      "wrong": "12 and 13 Dec named saKKH-248 the best FIV LTR excision guide, and 11 Dec listed gRNA-LTR1 as a near-conserved SpCas9 backup. Both were scored on protospacer mismatches across seven genomes only; neither PAM was tested for conservation.",
+      "outcome": "On 23 distinct LTR haplotypes, saKKH-248's NNNRRT PAM is intact in only 12 of 23 and gRNA-LTR1's NGG in 1 of 23. saKKH-248 is demoted and gRNA-LTR1 retired; saKKH-239, saKKH-244 and SpCas9 gRNA-LTR2 are cleavable in 23/23 and become the leads. The dual-LTR single-guide excision logic of 11 Dec and the R-region annotation of 13 Dec still stand.",
+      "entry": "dec-31"
+    }
+  ],
+  "entries": [
+    {
+      "id": "nov-09",
+      "sort": "2026-11-09",
+      "dateLabel": "9 Nov 2026",
+      "shortDate": "9 Nov",
+      "title": "TL-3 redock into FIV protease",
+      "summary": "Toolkit setup and a redock of TL-3 into FIV protease, PDB 1B11. A near-native pose came back at 0.92 Å RMSD. This checked the tools. It is not a new result about a drug.",
+      "status": "setup",
+      "topic": "protease",
+      "writeup": "docking/RESULTS.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/1B11_FIV_protease_TL3_overview.png",
+          "alt": "Overview of FIV protease, PDB 1B11, with the TL-3 ligand.",
+          "caption": "FIV protease with TL-3. Overview of PDB 1B11."
+        },
+        {
+          "src": "renders/1B11_FIV_protease_TL3_activesite.png",
+          "alt": "Active site of FIV protease with the redocked TL-3 ligand.",
+          "caption": "Active site from the redock sanity test."
+        }
+      ]
+    },
+    {
+      "id": "nov-11",
+      "sort": "2026-11-11",
+      "dateLabel": "11 Nov 2026",
+      "shortDate": "11 Nov",
+      "title": "Eight HIV protease inhibitors, docked",
+      "summary": "Eight approved HIV-1 protease inhibitors were docked to FIV protease. Indinavir scored best, at −11.40 kcal/mol. Vina does not reproduce the known insensitivity of FIV protease to these drugs, so the ranking is a toolkit exercise.",
+      "status": "prediction",
+      "topic": "protease",
+      "writeup": "hivpi/RESULTS.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
+      "figures": [
+        {
+          "src": "hivpi/fiv_protease_HIVPI_vina_ranking.png",
+          "alt": "Bar chart of predicted Vina scores for eight HIV protease inhibitors against FIV protease.",
+          "caption": "Predicted Vina ranking. These scores do not reproduce FIV protease’s known insensitivity to HIV protease inhibitors."
+        },
+        {
+          "src": "renders/1B11_indinavir_activesite.png",
+          "alt": "Indinavir docked in the FIV protease active site.",
+          "caption": "Top-scoring pose: indinavir in the 1B11 active site."
+        },
+        {
+          "src": "renders/1B11_indinavir_activesite_y90.png",
+          "alt": "Indinavir in the FIV protease active site, rotated 90 degrees.",
+          "caption": "The same indinavir pose, turned 90°."
+        }
+      ]
+    },
+    {
+      "id": "nov-20-map",
+      "sort": "2026-11-20a",
+      "dateLabel": "20 Nov 2026",
+      "shortDate": "20 Nov",
+      "title": "Where the resistance positions sit",
+      "summary": "A map of FIV protease resistance positions and their distances to docked indinavir and TL-3. No separate write-up was saved.",
+      "status": "note",
+      "topic": "protease",
+      "writeup": null,
+      "writeupKind": null,
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
+      "links": [
+        {
+          "label": "Distances",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/resmap/distances.tsv"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/1B11_resistance_distances.png",
+          "alt": "Chart of distances from FIV protease resistance positions to docked ligands.",
+          "caption": "Distances from resistance positions to docked indinavir and TL-3."
+        },
+        {
+          "src": "renders/1B11_resistance_residues.png",
+          "alt": "FIV protease with resistance-position residues highlighted.",
+          "caption": "Those positions drawn on PDB 1B11."
+        }
+      ]
+    },
+    {
+      "id": "nov-20",
+      "sort": "2026-11-20b",
+      "dateLabel": "20 Nov 2026",
+      "shortDate": "20 Nov",
+      "title": "An HIV-like protease mutant",
+      "summary": "Negative result. HIV-like substitutions made predicted binding worse for every ligand, the opposite of the laboratory chimera. This setup cannot judge FIV-versus-HIV selectivity.",
+      "status": "negative",
+      "topic": "protease",
+      "writeup": "mutant/RESULTS.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "1B11",
+          "href": "https://www.rcsb.org/structure/1B11"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/fiv_mutant_vina_comparison.png",
+          "alt": "Chart comparing predicted Vina scores for wild-type and mutant FIV protease.",
+          "caption": "Predicted scores got worse on the HIV-like mutants, opposite the lab result."
+        },
+        {
+          "src": "renders/1B11_6s98S_mutant_indinavir.png",
+          "alt": "Indinavir docked to the 6s-98S mutant of FIV protease.",
+          "caption": "Indinavir on the 6s-98S mutant."
+        },
+        {
+          "src": "renders/1B11_6s98S_mutant_indinavir_y90.png",
+          "alt": "Indinavir on the 6s-98S mutant, rotated 90 degrees.",
+          "caption": "The same mutant pose, turned 90°."
+        }
+      ]
+    },
+    {
+      "id": "nov-21",
+      "sort": "2026-11-21",
+      "dateLabel": "21 Nov 2026",
+      "shortDate": "21 Nov",
+      "title": "Literature sweep",
+      "summary": "PubMed, the Ghent Nanoblades and NanoClaws work, EveryCat, and Colorado State. Nine recent FIV papers, and none of them a cure or treatment trial.",
+      "status": "literature",
+      "topic": "literature",
+      "writeup": "news/2026-11-21_news_sweep.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": []
+    },
+    {
+      "id": "nov-22",
+      "sort": "2026-11-22",
+      "dateLabel": "22 Nov 2026",
+      "shortDate": "22 Nov",
+      "title": "Tenofovir against FIV reverse transcriptase",
+      "summary": "Tenofovir diphosphate, the active metabolite of TAF and TDF, was docked into the FIV RT crystal 5OVN and compared with HIV-1 RT 1T05. The catalytic core is conserved: 47.9% identity overall, and 11 of 14 checked key residues identical. Scores are rough, and the two receptors are not directly comparable.",
+      "status": "prediction",
+      "topic": "rt",
+      "writeup": "rt_taf/2026-11-22_taf_rt.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5OVN",
+          "href": "https://www.rcsb.org/structure/5OVN"
+        },
+        {
+          "id": "1T05",
+          "href": "https://www.rcsb.org/structure/1T05"
+        }
+      ],
+      "figures": [
+        {
+          "src": "rt_taf/fiv_rt_5OVN_TFVDP_overview.png",
+          "alt": "Overview of FIV reverse transcriptase, PDB 5OVN, with tenofovir diphosphate.",
+          "caption": "FIV reverse transcriptase, PDB 5OVN, with tenofovir diphosphate."
+        },
+        {
+          "src": "renders/fiv_rt_5OVN_TFVDP_activesite.png",
+          "alt": "Active site of FIV reverse transcriptase with tenofovir diphosphate docked.",
+          "caption": "Polymerase active site."
+        },
+        {
+          "src": "renders/fiv_rt_taf_docking_conservation.png",
+          "alt": "Chart of docking scores and active-site conservation between FIV and HIV-1 reverse transcriptase.",
+          "caption": "Within-receptor score order, and which catalytic residues are shared."
+        }
+      ]
+    },
+    {
+      "id": "nov-23",
+      "sort": "2026-11-23",
+      "dateLabel": "23 Nov 2026",
+      "shortDate": "23 Nov",
+      "title": "Integrase inhibitors, first pass",
+      "summary": "Dolutegravir redocked into the PFV intasome 3S3M at 1.33 Å, which passed. Bictegravir into 6PUW at 3.09 Å, which failed. A crude 19-residue FIV pocket was threaded on that day. The claim that no experimental FIV integrase structure existed was wrong. See 30 Nov.",
+      "status": "corrected",
+      "topic": "integrase",
+      "writeup": "integrase/RESULTS.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "3S3M",
+          "href": "https://www.rcsb.org/structure/3S3M"
+        },
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261123_FIV_integrase_INSTI_docking_and_conservation.png",
+          "alt": "Chart of integrase inhibitor docking scores and catalytic-residue conservation.",
+          "caption": "First-pass INSTI docking and conservation. The ranking from this model was later retracted."
+        },
+        {
+          "src": "renders/20261123_redock_validation_dolutegravir_PFV_intasome_3S3M.png",
+          "alt": "Redock of dolutegravir into the PFV intasome, PDB 3S3M.",
+          "caption": "Dolutegravir redock into PDB 3S3M. 1.33 Å, counted as a pass."
+        },
+        {
+          "src": "renders/20261123_dolutegravir_best_pose_FIV_integrase_model_activesite.png",
+          "alt": "Best dolutegravir pose in the early threaded FIV integrase model.",
+          "caption": "Best dolutegravir pose in the threaded FIV pocket."
+        }
+      ]
+    },
+    {
+      "id": "nov-24",
+      "sort": "2026-11-24",
+      "dateLabel": "24 Nov 2026",
+      "shortDate": "24 Nov",
+      "title": "An OmegaFold model of the catalytic core",
+      "summary": "A real-sequence FIV integrase catalytic-core model, built with OmegaFold because the ESMFold API was down and AlphaFold DB has no P16088. The fold agreed with 6PUW. No top inhibitor pose chelated both magnesium ions. The “raltegravir last is robust” claim from this day was retracted on 30 Nov.",
+      "status": "corrected",
+      "topic": "integrase",
+      "writeup": "integrase_model/RESULTS.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261124_FIV_IN_CCD_omegafold_pLDDT_overview.png",
+          "alt": "OmegaFold model of the FIV integrase catalytic core, colored by confidence.",
+          "caption": "OmegaFold catalytic core, colored by model confidence."
+        },
+        {
+          "src": "renders/20261124_FIV_IN_CCD_model_pLDDT_and_docking.png",
+          "alt": "Chart of model confidence and integrase-inhibitor docking on the OmegaFold model.",
+          "caption": "Confidence and docking on the model. The drug order did not hold up."
+        },
+        {
+          "src": "renders/20261124_FIV_IN_CCD_omegafold_DTG_activesite.png",
+          "alt": "Dolutegravir in the OmegaFold FIV integrase active site.",
+          "caption": "Dolutegravir in the model active site."
+        }
+      ]
+    },
+    {
+      "id": "nov-25",
+      "sort": "2026-11-25a",
+      "dateLabel": "25 Nov 2026",
+      "shortDate": "25 Nov",
+      "title": "Putting two metals back in the model",
+      "summary": "Refining the OmegaFold model from apo toward holo restored two-metal chelation, but by construction: the site was restrained to the HIV-1 structure 6PUW. This was not evidence that FIV holds the site on its own.",
+      "status": "corrected",
+      "topic": "integrase",
+      "writeup": "integrase_model/RESULTS_20261125.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261125_FIV_IN_CCD_holo_vs_apo_triad.png",
+          "alt": "Comparison of the apo and holo catalytic triad on the FIV integrase model.",
+          "caption": "Apo versus restrained holo triad on the model."
+        },
+        {
+          "src": "renders/20261125_FIV_IN_CCD_holo_DTG_activesite.png",
+          "alt": "Dolutegravir in the restrained holo model of FIV integrase.",
+          "caption": "Dolutegravir in the restrained holo model."
+        },
+        {
+          "src": "renders/20261125_FIV_IN_CCD_holo_triad_Mg_docking.png",
+          "alt": "Chart of triad geometry, magnesium distances, and docking on the holo model.",
+          "caption": "Triad, magnesium distances, and docking. Chelation here was restrained in."
+        }
+      ]
+    },
+    {
+      "id": "nov-25-release",
+      "sort": "2026-11-25b",
+      "dateLabel": "25 Nov 2026",
+      "shortDate": "25 Nov",
+      "title": "Letting the model go",
+      "summary": "When the restraints came off, the model’s catalytic triad sprang back open. The real HIV-1 crystal control fell apart the same way, so this test cannot grade FIV. It also still assumed there was no FIV crystal.",
+      "status": "corrected",
+      "topic": "integrase",
+      "writeup": "integrase_model/RESULTS_20261125_release.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261125_FIV_IN_CCD_release_test_triad_drift.png",
+          "alt": "Chart of catalytic-triad drift during the restraint-release test on the model.",
+          "caption": "The model triad opens once the restraints are released."
+        },
+        {
+          "src": "renders/20261125_FIV_IN_CCD_apo_vs_holo_vs_released_triad.png",
+          "alt": "Apo, holo, and released catalytic triads of the FIV integrase model.",
+          "caption": "Apo, holo, and released triad. The HIV-1 control opened too."
+        }
+      ]
+    },
+    {
+      "id": "nov-26",
+      "sort": "2026-11-26",
+      "dateLabel": "26 Nov 2026",
+      "shortDate": "26 Nov",
+      "title": "Viral DNA does not rescue the control",
+      "summary": "The release test was repeated with the viral DNA end, and with bictegravir. The HIV-1 positive-control gate failed in every seed. The DNA end did not rescue the site. The missing-crystal premise of this week was corrected on 30 Nov.",
+      "status": "corrected",
+      "topic": "integrase",
+      "writeup": "integrase_model/RESULTS_20261126_vdna.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "6PUW",
+          "href": "https://www.rcsb.org/structure/6PUW"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261126_HIV1_vDNA_control_gate_chart.png",
+          "alt": "Chart of the HIV-1 control gate across seeds, with viral DNA present.",
+          "caption": "HIV-1 control gate across seeds. It failed in all of them."
+        },
+        {
+          "src": "renders/20261126_HIV1_vDNA_control_triad_opens.png",
+          "alt": "HIV-1 integrase catalytic triad opening in the viral-DNA control.",
+          "caption": "The control triad opens even with the viral DNA end present."
+        }
+      ]
+    },
+    {
+      "id": "nov-27",
+      "sort": "2026-11-27",
+      "dateLabel": "27 Nov 2026",
+      "shortDate": "27 Nov",
+      "title": "Explicit waters on the HIV-1 control",
+      "summary": "HIV-1 control with explicit first-shell magnesium waters, 20 picoseconds, three plus three seeds. Scripts and outputs only. No standalone write-up was saved.",
+      "status": "note",
+      "topic": "integrase",
+      "writeup": null,
+      "writeupKind": null,
+      "structures": [],
+      "links": [
+        {
+          "label": "Scripts",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/tree/main/integrase_model/scripts"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "id": "nov-29",
+      "sort": "2026-11-29",
+      "dateLabel": "29 Nov 2026",
+      "shortDate": "29 Nov",
+      "title": "A literature scan, and a wrong framing",
+      "summary": "Dave, Gautam, and Munteanu 2026 on antiretroviral repurposing against FIV, and Ghent’s CD4-directed nanoblades. Calling their indinavir result a convergence with the 11 Nov protease hit was wrong: theirs was integrase. No write-up was saved, only the chart.",
+      "status": "corrected",
+      "topic": "literature",
+      "writeup": null,
+      "writeupKind": null,
+      "structures": [],
+      "links": [
+        {
+          "label": "Chart script",
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/scripts/20261129_chart.py"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261129_indinavir_convergence.png",
+          "alt": "Chart that framed two indinavir results as a convergence. That framing was later withdrawn.",
+          "caption": "The chart as drawn on 29 Nov. The convergence framing was withdrawn the next day."
+        }
+      ]
+    },
+    {
+      "id": "nov-30",
+      "sort": "2026-11-30",
+      "dateLabel": "30 Nov 2026",
+      "shortDate": "30 Nov",
+      "title": "The FIV integrase crystal was already there",
+      "summary": "Correction. PDB 4PA1 is the crystal structure of the FIV integrase catalytic core. The OmegaFold model matched it closely, and docking on the crystal flipped the inhibitor ranking. The earlier ranking claim is retracted.",
+      "status": "correction",
+      "topic": "integrase",
+      "writeup": "integrase_xtal/RESULTS_20261130.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261130_4PA1_crystal_vs_omegafold_model.png",
+          "alt": "Superposition of the 4PA1 FIV integrase crystal and the OmegaFold model.",
+          "caption": "Crystal versus OmegaFold model. The model was close. The premise was wrong."
+        },
+        {
+          "src": "renders/20261130_4PA1_triad_closeup.png",
+          "alt": "Close view of the catalytic triad in PDB 4PA1.",
+          "caption": "The 4PA1 catalytic triad."
+        },
+        {
+          "src": "renders/20261130_4PA1_vs_model_docking_and_triad.png",
+          "alt": "Chart comparing docking and triad geometry on the crystal and the model.",
+          "caption": "Re-docking on the crystal flipped the inhibitor order."
+        }
+      ]
+    },
+    {
+      "id": "dec-01",
+      "sort": "2026-12-01",
+      "dateLabel": "1 Dec 2026",
+      "shortDate": "1 Dec",
+      "title": "Two-metal geometry on the real backbone",
+      "summary": "Holo refinement on the 4PA1 backbone restored two-metal geometry, with magnesium–oxygen distances of at least 2.05 Å. That day, only bictegravir’s top pose bridged both ions. The 7 Dec cross-dock later retracted any drug preference.",
+      "status": "prediction",
+      "topic": "integrase",
+      "writeup": "integrase_xtal/RESULTS_20261201.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261201_4PA1_holo_activesite_DTG_2Mg.png",
+          "alt": "Dolutegravir in the refined 4PA1 active site with two magnesium ions.",
+          "caption": "Refined 4PA1 active site with two magnesium ions. Dolutegravir is shown."
+        },
+        {
+          "src": "renders/20261201_4PA1_holo_refinement_triad_Mg_and_docking.png",
+          "alt": "Chart of triad geometry, magnesium distances, and docking after holo refinement of 4PA1.",
+          "caption": "Triad, metal distances, and that day’s docking. The drug order did not survive 7 Dec."
+        }
+      ]
+    },
+    {
+      "id": "dec-03",
+      "sort": "2026-12-03",
+      "dateLabel": "3 Dec 2026",
+      "shortDate": "3 Dec",
+      "title": "The crystal holds a two-metal site",
+      "summary": "On the real 4PA1 backbone, after the HIV-template restraints come off, FIV’s own catalytic residues sustain a two-metal site. The D118–E154 carboxylate gap relaxed from 4.36 Å to 6.7–7.0 Å, in the same range as the HIV-1 control (6.18–6.46 Å) and far from the 11.72 Å apo crystal. This is a simulation.",
+      "status": "stands",
+      "topic": "integrase",
+      "writeup": "integrase_xtal/RESULTS_20261203.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261203_4PA1_release_test_triad.png",
+          "alt": "Chart of the catalytic triad during the restraint-release test on PDB 4PA1.",
+          "caption": "Release test on the crystal backbone. The two-metal site stays in range."
+        },
+        {
+          "src": "renders/20261203_4PA1_release_activesite.png",
+          "alt": "Active site of FIV integrase after the restraint-release test, with the catalytic triad and two magnesium ions.",
+          "caption": "Released active site. D66, D118, E154, and both magnesium ions."
+        }
+      ]
+    },
+    {
+      "id": "dec-04",
+      "sort": "2026-12-04",
+      "dateLabel": "4 Dec 2026",
+      "shortDate": "4 Dec",
+      "title": "Four inhibitors fit the released pocket",
+      "summary": "Bictegravir, cabotegravir, dolutegravir, and raltegravir were docked into the released pocket. All four can bridge both magnesium ions in their top pose on released replica 2, at 2.29–2.57 Å. Target engagement is plausible in the model. The ranking is not.",
+      "status": "stands",
+      "topic": "integrase",
+      "writeup": "integrase_xtal/RESULTS_20261204.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261204_4PA1_released_INSTI_docking.png",
+          "alt": "Chart of four integrase inhibitors docked into the released 4PA1 pocket.",
+          "caption": "Four INSTIs in the released pocket. Bridging improved. The order is not a result."
+        },
+        {
+          "src": "renders/20261204_4PA1_released_BIC_activesite.png",
+          "alt": "Bictegravir in the released FIV integrase active site.",
+          "caption": "Bictegravir in the released active site, one of the four poses that bridge both ions."
+        }
+      ]
+    },
+    {
+      "id": "dec-05",
+      "sort": "2026-12-05",
+      "dateLabel": "5–6 Dec 2026",
+      "shortDate": "5–6 Dec",
+      "title": "Literature sweep, not written up",
+      "summary": "Animal-free feline cell models, a divergent FIV env strain, and the status of NanoClaws. No write-up was saved for these two days.",
+      "status": "literature",
+      "topic": "literature",
+      "writeup": null,
+      "writeupKind": null,
+      "structures": [],
+      "figures": []
+    },
+    {
+      "id": "dec-07",
+      "sort": "2026-12-07",
+      "dateLabel": "7 Dec 2026",
+      "shortDate": "7 Dec",
+      "title": "The drug ranking does not survive",
+      "summary": "Retraction. Ninety-six cross-docks: 4 drugs, 4 receptors, 2 scoring functions, 3 seeds. Seed noise is tiny. Receptor conformation drives the Vina ranking, and the two scoring functions disagree. No integrase inhibitor is preferred.",
+      "status": "retraction",
+      "topic": "integrase",
+      "writeup": "integrase_xtal/RESULTS_20261207.txt",
+      "writeupKind": "lab",
+      "structures": [
+        {
+          "id": "4PA1",
+          "href": "https://www.rcsb.org/structure/4PA1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261207_FIV_IN_consensus_crossdock.png",
+          "alt": "Chart of the 96-run integrase cross-dock, showing that receptor state changes the drug order.",
+          "caption": "The 96-run cross-dock. The winner changes with the receptor."
+        }
+      ]
+    },
+    {
+      "id": "dec-08",
+      "sort": "2026-12-08",
+      "dateLabel": "8 Dec 2026",
+      "shortDate": "8 Dec",
+      "title": "A study design for real EC50s",
+      "summary": "Study design only. No wet-lab work was performed. A costed in-vitro dose-response for four integrase inhibitors in FIV-infected feline cells, about $48,600 over 12 months, under EveryCat’s $50,000 cap. Docking could not rank the drugs. A cell assay could.",
+      "status": "proposal",
+      "topic": "proposal",
+      "writeup": "proposal/RESULTS_20261208.txt",
+      "writeupKind": "lab",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261208_FIV_INSTI_invitro_proposal.png",
+          "alt": "Figure of the proposed study: budget bars, a 252-well plate layout, a timeline, and the pre-registered decision rule.",
+          "caption": "Budget, plate layout, timeline, and decision rule. Hypothetical. Nothing in this figure was measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-09",
+      "sort": "2026-12-09",
+      "dateLabel": "9 Dec 2026",
+      "shortDate": "9 Dec",
+      "title": "Why cART alone can’t clear FIV: a reservoir model",
+      "summary": "Illustrative simulation, not a measured result. Kim et al. (Viruses 2023) put FIV-infected cats on dolutegravir + tenofovir + emtricitabine: blood counts normalised but viremia did not significantly drop, the signature of a latent reservoir. A 4-compartment model (healthy cells, infected cells, latent reservoir, free virus) shows cART crushing free virus in days while the reservoir decays slowly; adding a latency-reversing “shock-and-kill” agent shortens clearance dramatically. Rates are borrowed from HIV literature and not fitted to FIV. No cat should get human antiretrovirals without a vet.",
+      "status": "prediction",
+      "topic": "literature",
+      "writeup": "notes/2026-12-09_reservoir_decay_sim.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261209_FIV_reservoir_decay_sim.png",
+          "alt": "Chart of three simulated 3-year scenarios (no treatment, cART alone, cART plus latency reversal) showing free virus and latent reservoir over time.",
+          "caption": "Simulation only. Arbitrary-unit toy model with HIV-borrowed rates, not fitted to FIV data. Nothing in this figure was measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-10",
+      "sort": "2026-12-10",
+      "dateLabel": "10 Dec 2026",
+      "shortDate": "10 Dec",
+      "title": "Kim numbers on the reservoir model",
+      "summary": "Illustrative re-anchor, not a fit. Kim et al. (Viruses 2023) measured blood FIV RNA and proviral DNA by ddPCR under dolutegravir+tenofovir+emtricitabine: peaks ~10^7 RNA/mL and ~10^4–10^5 provirus/10^6 cells, then both arms declined with no significant cART-vs-placebo difference over ~19 weeks on drug. Murphy et al. (2012) put ~90% of peripheral provirus in a transcriptionally silent state. A teaching decay model seeded at ~1.3×10^4 copies/10^6 cells shows the HIV-borrowed 3.7-year half-life is already almost flat across Kim's window; the Kim null fits that or slower. Chart contrasts three decay laws and a hypothetical shock on the silent pool. Not a treatment recommendation.",
+      "status": "prediction",
+      "topic": "literature",
+      "writeup": "notes/2026-12-10_proviral_anchor.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261210_FIV_proviral_anchor.png",
+          "alt": "Two-panel chart: re-anchored FIV blood-provirus decay laws (HIV-like, 19-week soft bound, flat) and Murphy 90% silent split with a hypothetical LRA.",
+          "caption": "Simulation only. Seeded from Kim peak magnitudes and the published null; not a digitised fit of Figure 3. Nothing in this figure was newly measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-11",
+      "sort": "2026-12-11",
+      "dateLabel": "11 Dec 2026",
+      "shortDate": "11 Dec",
+      "title": "One conserved LTR guide to cut the whole FIV provirus",
+      "summary": "In-silico CRISPR design, not a measurement. A retroviral provirus is flanked by two identical LTRs; I confirmed FIV Petaluma's 5' LTR (first ~355 bp) recurs at genome position 9119, so a Cas9 guide inside the LTR appears twice and one cut per copy can excise the whole integrated genome. Scanned the LTR across 7 real domestic-cat FIV genomes (subtypes A/B/C: M25381, M36968, U11820, AY600517, AF474246, MF352016, X57002) for SpCas9 NGG protospacers occurring exactly twice in-genome and conserved across isolates. Found gRNA-LTR2 (pos 246, TGTATCTGTGGGAGCCTCAA) identical in all 7 isolates, and gRNA-LTR1 (pos 123) with a single mismatch — a non-overlapping multiplex pair in the mold of HIV's EBT-101 (two gRNAs, AAV-SaCas9; Phase 1 NCT05144386, safe but did not prevent rebound at the initial dose, ASGCT 2024). No Felis catus genome-wide off-target screen, no cells, no animals. Not a treatment recommendation.",
+      "status": "prediction",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-11_ltr_crispr_excision.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261211_FIV_LTR_crispr_guides.png",
+          "alt": "FIV 5' LTR conservation landscape across 7 isolates with two selected SpCas9 guides marked, and a schematic of single-guide dual-LTR proviral excision.",
+          "caption": "Simulation / design only. Guides selected in-silico from GenBank genomes; no genome-wide off-target screen, no experimental validation. Nothing here was measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-12",
+      "sort": "2026-12-12",
+      "dateLabel": "12 Dec 2026",
+      "shortDate": "12 Dec",
+      "title": "The AAV-sized enzyme loses the conserved LTR site — and KKH wins it back",
+      "summary": "In-silico design, not a measurement. Yesterday's dual-LTR excision guide used SpCas9, but EBT-101, the HIV therapy this copies, uses the smaller SaCas9 because it fits in one AAV with its guide cassette (Ran et al., Nature 2015) — at the cost of a strict NNGRRT PAM. Rescanning the same seven FIV genomes (subtypes A/B/C) found only 9 NNGRRT protospacers in the whole 355 bp LTR and none within ±25 bp of the fully conserved pos-246 site; the best wild-type SaCas9 guides carry 2–3 mismatches across isolates. The KKH SaCas9 variant's relaxed NNNRRT PAM (Kleinstiver et al., Nat Biotechnol 2015) adds 23 dual-LTR candidates, four of them identical in all seven isolates and sitting on the same conserved bp ~230–250 island — best is saKKH-248, CTTGAGGCTCCCACAGATACA. So a feline excision construct should be specified as AAV–SaCas9-KKH, with a correspondingly larger off-target burden to screen. No Felis catus off-target screen, no cells, no animals. Not a treatment recommendation.",
+      "status": "prediction",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-12_sacas9_pam_rescan.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261212_FIV_LTR_sacas9_guides.png",
+          "alt": "FIV 5' LTR scanned for SaCas9 PAM sites: wild-type NNGRRT candidates (blue) miss the conserved bp 230-250 island, while KKH NNNRRT candidates (dotted green) hit it with zero mismatches across seven isolates; below, a schematic of one guide cutting both LTRs to excise the provirus.",
+          "caption": "Design only. Guides selected in-silico from GenBank genomes; no genome-wide off-target screen, no experimental validation. Nothing here was measured."
+        }
+      ]
+    },
+    {
+      "id": "dec-13",
+      "sort": "2026-12-13",
+      "dateLabel": "13 Dec 2026",
+      "shortDate": "13 Dec",
+      "title": "The invariant CRISPR island is the R region — and its PAM is the polyA signal",
+      "summary": "In-silico annotation, not a measurement. The last two days found a CRISPR target in the FIV LTR that is identical across seven isolates, without knowing why it is invariant — and a guide is only escape-resistant if mutating it costs the virus something. Anchoring the transcription start at LTR bp 217 (from the primer numbering in Greatorex et al., RNA 2008) puts U3 at bp 1–216 and R from 217, with the TATA box at 187–193, the essential ATF/CRE site at 159–164 (Thompson et al., J Virol 2001) and the dispensable AP-1 site at 93–99. Both guides land in R, not U3: the worst 21-nt window in U3 differs by up to 10 nt across the seven isolates, the window at bp ~250 by zero. Two constraints look load-bearing: saKKH-248's PAM (bp 270–275) overlaps the AATAAA polyadenylation signal by 5 bp, so PAM-escape damages 3'-end processing, and the cut at bp ~266 sits in the structured 5' leader. Motif hits are sequence matches, not footprints; the R/U5 boundary is estimated; the Felis catus off-target screen is still undone. Not a treatment recommendation.",
+      "status": "prediction",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-13_ltr_annotation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "figures": [
+        {
+          "src": "renders/20261213_FIV_LTR_annotation_vs_guides.png",
+          "alt": "Map of the 355 bp FIV Petaluma 5' LTR showing U3, R and U5, the AP-1, AP-4, ATF/CRE, TATA and AATAAA elements, the +1 transcription start at bp 217 and the two CRISPR guides at bp 247-269; below, a per-window conservation profile across seven isolates showing zero mismatches at bp ~250 and up to ten in U3.",
+          "caption": "In-silico annotation: motif matches plus a published transcription-start anchor. A prediction, not a measurement, and not veterinary advice."
+        }
+      ]
+    },
+    {
+      "id": "dec-14",
+      "sort": "2026-12-14",
+      "dateLabel": "14 Dec 2026",
+      "shortDate": "14 Dec",
+      "title": "Nobody has ever shown a cat durably suppressed on antiretrovirals",
+      "summary": "Literature audit plus an illustrative model — a prediction, not a measurement. After three CRISPR days I rotated to the assumption underneath everything: that drugs can hold FIV down first, and excision mops up what survives. PubMed (searched 14 Dec 2026) turned up 47 FIV papers in 2026, none of them a cure or therapy trial, and eleven in-vivo antiretroviral studies in cats that I opened. The pattern is sharp: drugs work when given before the reservoir exists — 83% protection with pre-exposure AZT/3TC (PMID 11943320), viral burden down in ZDV-treated kittens (PMID 10952586) — and stop working once it does. Of six chronic-phase studies, AZT/3TC showed 'no anti-FIV activity', five-plus years of AZT selected K64R/K70R resistance (PMID 18550661), and the best-controlled one, Kim et al. 2023 (PMID 37112803, the same dataset the 10 Dec model is anchored to), found no significant viremia difference after 18 weeks of dolutegravir + tenofovir + emtricitabine. The only chronic-phase viral-load win is (R)-PMPDAP in six uncontrolled cats (PMID 24782459); the freshest antiviral result in a cat, oral TAF (PMID 42945807), is FeLV, not FIV. Modelling a reservoir replenished by residual replication caps the achievable reduction at 1/(1−efficacy) and puts the time constant near five years, so an 18-week cat trial could not detect the decay even if therapy were perfect — which reframes Kim's null as an underpowered window rather than a failed drug, and means a feline excision therapy would have to fight ongoing replication, not just archived provirus. Illustrative kinetics borrowed from HIV; the feline latent half-life has never been measured. No cat should receive human antiretrovirals except on a veterinarian's call.",
+      "status": "note",
+      "topic": "treatment",
+      "writeup": "notes/2026-12-14_cat_art_evidence_audit.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://github.com/sarahletchford42/fiv-cure-research/blob/main/data/20261214_cat_antiretroviral_invivo_trials.tsv",
+          "label": "Trial table"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261214_cat_ART_evidence_vs_reservoir_floor.png",
+          "alt": "Left: every in-vivo antiretroviral study in cats plotted by year and by when therapy started, with suppression reported at prophylaxis and acute stages but not in chronic infection. Right: illustrative reservoir trajectories showing the floor set by residual replication at 0, 50, 90, 99 and 99.9 percent drug efficacy over twenty years.",
+          "caption": "Literature audit of real published cat studies, plus an illustrative reservoir model with HIV-borrowed kinetics. A prediction, not a measurement, and not veterinary advice."
+        }
+      ]
+    },
+    {
+      "id": "dec-15",
+      "sort": "2026-12-15",
+      "dateLabel": "15 Dec 2026",
+      "shortDate": "15 Dec",
+      "title": "The trial that could actually see the reservoir decay in cats",
+      "summary": "Illustrative power analysis — a prediction, not a measurement. Yesterday's audit showed every chronic-phase cat antiretroviral trial is too short to detect the ~5-year reservoir decay the Dec-10 model predicts, which reframes Kim et al. 2023's null (PMID 37112803) as an underpowered window rather than a failed drug. Today I turned that into numbers: a Monte-Carlo power analysis (3,000 simulated trials each) for detecting a real log-linear proviral decay SLOPE by ddPCR, sweeping trial duration, cohort size, sampling cadence and assay CV, anchored to the Dec-10 setpoint (~1.3×10³ copies/10⁶ cells) and an HIV-borrowed 44-month latent half-life (Siliciano 2003 / Crooks 2015). A Kim-like window (4.5 months, n=6, CV 20%) reaches only ~16% power — it would miss the slope five times out of six even under perfect suppression. To hit 80% power at n=8 with ~monthly ddPCR takes ≥9 months at CV 10% and ≈12 months at CV 15–20%; duration dominates and no realistic cohort rescues an 18-week window. That yields a concrete minimal design: ≥8 confirmed-suppressed cats, ≥12 months on drug, ≥10 ~monthly ddPCR draws, per-sample CV ≤20%, and a mixed-effects slope (not a two-point fold-change) as the primary endpoint — a tight slope CI around zero after a year would be the first real evidence that cART alone doesn't erode the FIV reservoir, the case for layering CRISPR excision on top. HIV-borrowed kinetics; the feline latent half-life has never been measured. No cat should receive human antiretrovirals except on a veterinarian's call.",
+      "status": "note",
+      "topic": "treatment",
+      "writeup": "notes/2026-12-15_reservoir_trial_power.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [],
+      "figures": [
+        {
+          "src": "renders/20261215_reservoir_trial_power.png",
+          "alt": "Left: heatmap of statistical power to detect a proviral decay slope across trial duration (3-60 months) and cohort size (4-16 cats) at ddPCR CV 20%, with Kim 2023's 18-week window marked. Right: power-vs-duration curves for ddPCR CV 10-30% at n=8, showing the 80% threshold is crossed near 9-15 months."
+        }
+      ]
+    },
+    {
+      "id": "dec-16",
+      "sort": "2026-12-16",
+      "dateLabel": "16 Dec 2026",
+      "shortDate": "16 Dec",
+      "title": "Sweep: the NanoClaws cure project, in full",
+      "summary": "Literature and lab sweep on 16 Dec 2026, searched sources only. Seven new FIV papers have appeared on PubMed since the 21 Nov sweep and none is a cure or therapy study: a divergent Italian env strain sequenced three ways, fifteen years of FIV epidemiology on Tsushima Island, zoo and wild-felid serosurveys, a nocardiosis case in one FIV-positive cat, and a note on vaccination confounding diagnosis. That is the fifth sweep in a row with no therapeutic FIV trial. The find of the day is the now-public FWO record for Ghent's NanoClaws project (1SA1V26N, Jolien Van Cleemput, 1 Nov 2025 to 31 Oct 2029): CD134-targeting CRISPR-Cas9 nanoparticles, built as both lipid nanoparticles and virus-like particles, screened as a library for selective delivery to FIV-susceptible cells, validated in feline cell lines and primary PBMCs, then tested in a new felinised mouse model. That is the delivery half of the same therapy the 11 to 13 Dec days worked on from the cargo side, and CD134 is the primary FIV binding receptor, so the particle and the virus are aimed at the same cells by design. Nothing public says which guides they will carry. A small negative worth recording: GenBank released no new FIV sequences between 1 Nov and 16 Dec 2026, so the conservation numbers behind those guides are unchanged and did not need re-running. No new EveryCat FIV award, nothing new from Colorado State, Florida, UC Davis or Glasgow, and the freshest antiviral result in cats is still oral TAF against FeLV, not FIV.",
+      "status": "literature",
+      "topic": "literature",
+      "writeup": "news/2026-12-16_news_sweep.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://research.ugent.be/web/result/project/eb0e0c55-b32a-11f0-b2ed-81f632bafbf2/details/en",
+          "label": "NanoClaws project record (FWO 1SA1V26N)"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "id": "dec-17",
+      "sort": "2026-12-17",
+      "dateLabel": "17 Dec 2026",
+      "shortDate": "17 Dec",
+      "title": "Editing efficiency is cheap; delivery is the wall",
+      "summary": "Illustrative simulation - a prediction, not a measurement. Joins the conserved dual-LTR excision guides (Dec 11-13) to the Kim/Murphy-anchored reservoir model (Dec 9/10/15) and asks what in-vivo CRISPR excision must achieve to clear the FIV reservoir in a cat (teaching estimate ~1.3x10^8 latent cells, ~8.1 logs; 44-mo latent half-life borrowed from HIV, never measured in cats). Sweeping per-cell editing efficiency (eps) against delivery reach per dose (f) with quarterly dosing: 90%x90% clears in ~11 doses/2.8 yr; 95% reach x only 70% edit still clears in ~4.2 yr; but a near-perfect 99% editor reaching just 10% of the reservoir NEVER clears within a 15-yr lifespan. The cat-lifespan frontier is nearly vertical in f and flat in eps - delivery, not editing, moves it. Panel B adds the hard wall: because N0~1.3x10^8, a sanctuary fraction as small as ~8x10^-9 leaves a residual provirus no editor can reach, and realistic 0.1-10% sanctuaries leave 10^5-10^7 residual cells - the feline restatement of why EBT-101 did not sterilize in the first HIV excision trial (2024). Takeaway: the metric that matters for an FIV excision therapy is in-vivo biodistribution (why CD134-targeted NanoClaws-type delivery matters more than editor %), and a true sterilizing cure likely needs excision PLUS a sanctuary handler. Order-of-magnitude teaching values; re-randomised reach makes these optimistic. No cat should receive any experimental agent outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-17_crispr_excision_delivery_wall.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "label": "Kim 2023 (PMID 37112803)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37112803"
+        },
+        {
+          "label": "Murphy 2012 (PMID 22754653)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22754653"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261217_crispr_excision_delivery_wall.png",
+          "alt": "Left: heatmap of years of quarterly in-vivo CRISPR excision needed to clear the FIV reservoir across per-cell editing efficiency (x) and delivery reach per dose (y), with a white cat-lifespan frontier showing a low-delivery region that never clears. Right: log-log plot of residual un-excisable reservoir vs sanctuary fraction, crossing 1 cell near sanctuary ~8e-9."
+        }
+      ]
+    },
+    {
+      "id": "dec-18",
+      "sort": "2026-12-18",
+      "dateLabel": "18 Dec 2026",
+      "shortDate": "18 Dec",
+      "title": "Sticky delivery and the CD134 targeting paradox",
+      "summary": "Illustrative simulation — a prediction, not a measurement. Stress-tests yesterday's Caveat #2 by replacing fresh per-dose re-randomisation with correlated ('sticky') delivery across quarterly CRISPR-excision doses (two-compartment Markov mixing model, same N0 ≈ 1.3×10⁸ latent cells, fixed editing ε = 90%, HIV-borrowed 44-month latent half-life). Grounded in two feline biology facts: tissue reservoirs in spleen, lymph nodes, gut, and B-cell follicles persist when blood is quiet (Eckstrand 2017, PMID 28384338), and CD134 (OX40) — NanoClaws's targeting address — is an activation-upregulated receptor (Shimojima 2004, PMID 14976315; de Parseval 2004, PMID 15326292; Reggeti 2008, PMID 18089752) whereas latent FIV sits in resting CD4⁺ T cells (Murphy 2012, PMID 22314004). Even 50% dose-to-dose stickiness (ρ) more than doubles time to clear at 90% reach (2.8 yr → 6.8 yr), pushes the 5-year reach requirement from 65.3% to 99.3%, and knocks 30% AAV-like delivery out of a cat's 15-year lifespan. Above a hard 'mixing wall' near ρ ≈ 82%, no reach below 100% clears within 15 years because the unreached compartment cannot drain fast enough — meaning CD134 targeting alone must be paired with something that lowers ρ (such as transient CD134 upregulation or a second resting-cell-accessible vector). Teaching parameters; no cat should receive any experimental agent outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-18_sticky_delivery_cd134.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/14976315/",
+          "label": "Shimojima 2004 (CD134, PMID 14976315)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/15326292/",
+          "label": "de Parseval 2004 (PMID 15326292)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/28384338/",
+          "label": "Eckstrand 2017 (tissue reservoirs, PMID 28384338)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/22314004/",
+          "label": "Murphy 2012 (latency, PMID 22314004)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261218_sticky_delivery_cd134.png",
+          "alt": "Left: heatmap of years of quarterly CRISPR excision to clear the FIV reservoir across per-dose reach f and dose-to-dose stickiness rho at fixed 90% editing efficiency, showing the 15-year cat-lifespan frontier bending sharply upward with stickiness. Right: required per-dose reach f vs stickiness rho for 5-, 10-, and 15-year clearance, showing a hard mixing wall near rho = 82% where even 99% reach fails within 15 years."
+        }
+      ]
+    },
+    {
+      "id": "dec-19",
+      "sort": "2026-12-19",
+      "dateLabel": "19 Dec 2026",
+      "shortDate": "19 Dec",
+      "title": "Anti-vector immunity and why 1–3 CRISPR doses debulk rather than sterilize",
+      "summary": "Illustrative simulation — a prediction, not a measurement. Stress-tests Dec-18 Caveat #3 by adding per-dose immune reach decay (f_k = f_0·γ^(k−1)) to the FIV CRISPR-excision reservoir model (same N0 ≈ 1.3×10⁸ latent cells, ε = 90%, HIV-borrowed 44-month latent half-life). Grounded in opened primary literature: domestic cats already carry variable anti-AAV antibodies (Li 2019, PMID 30897117; Adachi 2020, PMID 32572045) and systemic AAV blocks redosing (Kenjo 2021, PMID 34880218); PEG-LNPs lose repeat-dose efficacy to anti-PEG antibodies whereas PEG-alternative PAM-lipids rescue repeat dosing 300% and boost lymph-node delivery (Fiedler 2026, PMID 42975285); eVLPs offer transient RNP delivery with swappable glycoproteins (Banskota 2022, PMID 35021064); and even IV LNP-Cas9 mRNA induces Cas9-specific T cells on repeat dosing (Porenta 2026, PMID 42299032; Charlesworth 2019, PMID 30692695). Any γ < 1 imposes a finite mathematical excision ceiling: even at 90% initial reach and 0% stickiness, losing >7.0% reach per dose (γ < 93.0%) makes 15-year clearance impossible, stalling AAV (1.97 logs at 15 yr), single-VLP (2.08 logs), PEG-LNP (2.59 logs), and even 85%-retention PAM-LNP (4.54 logs) well short of 8.11 logs. A front-loaded 3-dose orthogonal switch (e.g., CD134-PAM-LNP → eVLP-1 → eVLP-2) buys 2.23 logs in 9 months — beating infinite single-vector AAV, VLP, or PEG-LNP excision, though dropping to ~1.45–1.49 logs under shared anti-Cas9 decay or 50% CD134 stickiness. Takeaway: realistic 1–3-dose excision is a ~1.5–2.2-log debulking tool rather than a standalone sterilizing cure. Illustrative parameters, not feline measurements; no cat should receive any experimental agent outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-19_antivector_immunity_redosing.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30897117/",
+          "label": "Li 2019 (feline AAV nAb, PMID 30897117)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42975285/",
+          "label": "Fiedler 2026 (PAM-LNP redosing, PMID 42975285)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/35021064/",
+          "label": "Banskota 2022 (eVLPs, PMID 35021064)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42299032/",
+          "label": "Porenta 2026 (LNP-Cas9 T cells, PMID 42299032)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261219_antivector_immunity_redosing.png",
+          "alt": "Left: heatmap of total 15-year log10 FIV reservoir reduction across initial dose-1 reach f0 and per-dose immune retention gamma, with a dashed clearance frontier near gamma 92-99.5% showing AAV, single-VLP, PEG-LNP, and PAM-LNP regimes all below clearance. Right: cumulative log10 reduction over doses 1 to 12 at f0=90%, comparing single-vector decay curves against a 3-dose orthogonal LNP-to-eVLP switch with and without CD134 stickiness."
+        }
+      ]
+    },
+    {
+      "id": "dec-20",
+      "sort": "2026-12-20",
+      "dateLabel": "20 Dec 2026",
+      "shortDate": "20 Dec",
+      "title": "HIV-to-FIV functional cure: can a 1.5–2.2 log debulk buy remission?",
+      "summary": "2026 human HIV trials (RIO, Peluso, Kiani) show durable ART-free control needs a small rebound spark and non-exhausted, stem-like CD8+ T cells — not zero proviruses. A Conway–Perelson bistability model shows Dec 19's 1.5–2.2 log CRISPR debulk can tip a bistable host into control (<50 c/mL), and pairing it with a CD8+ vaccine boost cuts the needed debulk from ~1.48 to ~0.92 logs. In cats, bnAbs are scarce (13% natural breadth), making suppressive cART plus conserved p24/RT T-cell vaccination the stronger translational path. Teaching simulation, not feline data.",
+      "status": "note",
+      "topic": "translation",
+      "writeup": "notes/2026-12-20_hiv_to_fiv_functional_cure.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42202839/",
+          "label": "Lee 2026 (RIO trial, PMID 42202839)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/41326736/",
+          "label": "Peluso 2026 (Combo PIC, PMID 41326736)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/41326735/",
+          "label": "Kiani 2026 (CD8 stemness, PMID 41326735)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25870266/",
+          "label": "Conway & Perelson 2015 (PTC model, PMID 25870266)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25395594/",
+          "label": "Bęczkowski 2015 (FIV nAb breadth, PMID 25395594)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
+          "label": "Yamamoto 2019 (FIV p24/RT T-cell vaccine, PMID 30717485)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261220_functional_cure_bistability.png",
+          "alt": "Left: Conway-Perelson phase diagram of CD8+ CTL killing potency m vs. pre-interruption reservoir debulking (0 to 3 logs), showing Always Rebound, Bistable Post-Treatment Control, and Viral Rebound zones, with Dec 19's 1.5-2.2 log CRISPR debulk window and a dashed curve showing how a 1.4x CD8+ vaccine proliferation boost shifts the control boundary downward. Right: 365-day post-ART plasma viral load trajectories for a representative bistable host (m=0.071), showing rebound at 0 or 1.1 log debulk vs. durable suppression below 50 copies/mL after either a 1.8 log CRISPR debulk or a 1.1 log debulk plus CD8+ vaccine boost.",
+          "caption": "Illustrative Conway–Perelson (PNAS 2015) post-treatment control bistability model connecting Dec 19's 1.5–2.2 log CRISPR debulk to CD8+ T-cell control and therapeutic vaccination (HIV-borrowed rates, teaching simulation)."
+        }
+      ]
+    },
+    {
+      "id": "dec-21",
+      "sort": "2026-12-21",
+      "dateLabel": "21 Dec 2026",
+      "shortDate": "21 Dec",
+      "title": "Domestic cat MHC-I (FLA-E*01801) audit of FIV T-cell vaccine epitopes",
+      "summary": "Computational sequence and structural audit (prediction, not an in-vitro MHC binding measurement) following up Dec 20's functional-cure translation. Maps Yamamoto's protective multi-antigenic peptide FIV vaccine (MAP2v/3/4/5, Viruses 2019, 12/13 protected in Group 1bc) and proteome-wide Gag/Pol 9-mers onto verified domestic cat FIV-Fca GenBank isolates (77 Gag, 60 Pol; 88 wild-felid puma lentivirus Pol sequences filtered out) and the experimental feline MHC-I crystal structure FLA-E*01801 + FIV Gag40–48 RMA9 (PDB 5XMF, 2.1 Å, Liang et al. J Virol 2018; motif P1≠D via Glu63/Trp167 gate, P2∈{M,T,A,V,I,L,S}, P9∈{R,K} via Asp77/Asp116). Four findings: (1) the crystallized RMA9 peptide (RMANVSTGR) matches only 19.5% (15/77) of domestic cat FIV exactly because 80.5% carry an S→T polymorphism at the central TCR-facing P6 bulge; (2) Yamamoto's p24 MAP4 (FAPARMQCRAWYLEA) is 98.7% exact (76/77) and embeds FAPARMQCR with 100% FLA-E*01801 motif conservation; (3) extending MAP3 N-terminally by one native residue (T305) rescues a 96.1%-exact, 100%-motif-conserved FLA-E*01801 9-mer (TAEVKLYLK); and (4) proteome-wide scanning identifies two 100%-exact (60/60) Pol 9-mers (YTAFTLPRK, FIDWVPGHK) and a 98.7%-conserved p24 hotspot flanking MAP4. Never give cats experimental vaccines or human drugs outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "translation",
+      "writeup": "notes/2026-12-21_fiv_ctl_epitopes_flae01801.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "5XMM",
+          "href": "https://www.rcsb.org/structure/5XMM"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/",
+          "label": "Sahay & Yamamoto 2019 (MAP FIV vaccine, PMID 30717485)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/",
+          "label": "Liang 2018 (cat MHC-I FLA-E*01801, PMID 29263258)"
+        },
+        {
+          "href": "https://www.rcsb.org/structure/5XMF",
+          "label": "PDB 5XMF (FLA-E*01801 + FIV RMA9)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261221_5XMF_FLAE01801_RMA9_groove.png",
+          "alt": "Top-down 3D PyMOL render of domestic cat MHC-I FLA-E*01801 (PDB 5XMF, 2.1 Å) binding FIV Gag40–48 peptide RMANVSTGR, showing the A-pocket P1D gate (Glu63 at 2.72 Å, Trp167 at 3.24 Å), B-pocket P2 Met anchor, magenta P6 Ser polymorphic site (80.5% S→T in circulating FIV-Fca), and negatively charged F pocket (Asp77 at 2.79 Å, Asp116 at 2.81 Å) anchoring P9 Arg.",
+          "caption": "Experimental crystal structure of domestic cat MHC-I FLA-E*01801 bound to FIV Gag40–48 RMANVSTGR (PDB 5XMF, 2.1 Å; Liang et al., J Virol 2018), highlighting the A-pocket P1D gate, F-pocket basic anchor, and central P6 Ser→Thr polymorphism site."
+        },
+        {
+          "src": "renders/20261221_fiv_ctl_epitope_conservation.png",
+          "alt": "Two-panel horizontal bar chart auditing FIV T-cell vaccine epitopes across verified domestic cat FIV-Fca GenBank sequences (77 Gag, 60 Pol). Panel A compares exact match, <=1 mismatch, and FLA-E*01801 motif preservation for RMA9 (19% exact), MAP4 (99% exact, 100% motif), MAP3 (92% exact, 0% motif), T305+MAP3 (+1 aa extension rescuing 96% exact and 100% motif), MAP2-nat/MAP2v, and MAP5. Panel B ranks the top pan-FIV FLA-E*01801 motif 9-mers in Gag and Pol, led by 100%-exact Pol hits YTAFTLPRK and FIDWVPGHK and 98.7%-exact p24 hits around MAP4.",
+          "caption": "Computational conservation and FLA-E*01801 motif audit across verified domestic cat FIV-Fca Gag (n=77) and Pol (n=60) isolates (prediction, not an in-vitro binding assay)."
+        }
+      ]
+    },
+    {
+      "id": "dec-22",
+      "sort": "2026-12-22",
+      "dateLabel": "22 Dec 2026",
+      "shortDate": "22 Dec",
+      "title": "Multi-allele feline MHC-I pockets (5XMF, 7XQU, 7XQS/T) and a 6-peptide FIV cocktail",
+      "summary": "Prediction, not measurement. Structural comparison of all four experimental domestic-cat MHC-I (FLA-I) crystal structures — FLA-E*01801 (5XMF, 2.1 Å; Liang 2018), FLA-E*00301 (7XQU, 2.6 Å; Qiao 2025, PMID 40073263), and FLA-K*00701 (7XQS/7XQT, 2.69/2.8 Å) — shows tight α1–α2 backbone conservation (0.45–0.79 Å Cα RMSD after correcting 5XMF's +1 numbering offset) but a mutually exclusive C-terminal F-pocket split: both FLA-E alleles carry acidic Asp77/Asp116 (dual salt bridges to basic P9 Arg/Lys at 2.6–2.8 Å), whereas FLA-K*00701 swaps to neutral/hydrophobic Asn77/Val116 (anchoring aromatic P9 Phe). Meanwhile FLA-E*01801 and FLA-K*00701 share the Glu63/Trp167 P1D gate, while FLA-E*00301 naturally opens the A-pocket with Asn63/Ser167. Because no single 9-mer can bind both FLA-E and FLA-K, scanning 77 domestic-cat FIV-Fca Gag and 60 Pol sequences shows Yamamoto's MAP4 (Gag CA-MHR FAPARMQCRAWYLEA) is a natural 3-allele super-epitope (overlapping Dual-FLA-E FAPARMQCR at 98.7% and Strict-FLA-K PARMQCRAW at 100.0%), and a compact 6-peptide Gag+Pol cocktail (3 Dual-FLA-E + 3 Strict-FLA-K) reaches 100% isolate coverage across all three solved alleles. No crystal structure exists yet for classical locus FLA-H; never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-22_fla_multi_allele_pockets.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        },
+        {
+          "id": "7XQT",
+          "href": "https://www.rcsb.org/structure/7XQT"
+        }
+      ],
+      "links": [
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Okano 2020 (domestic cat FLA-I loci, Front Genet)",
+          "href": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2020.00750/full"
+        },
+        {
+          "label": "Sahay / Yamamoto 2019 (MAPs, PMID 30717485)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30717485/"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261222_fla_three_allele_pockets.png",
+          "alt": "Three-panel top-down 3D PyMOL comparison of aligned feline MHC-I peptide-binding grooves: FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS), highlighting A-pocket 63/167 and F-pocket 77/116 divergence.",
+          "caption": "Aligned α1–α2 grooves of all three solved domestic-cat MHC-I alleles (0.60–0.71 Å Cα RMSD): A-pocket P1 gate (purple) and F-pocket P9 bifurcation (red acidic D77/D116 vs green hydrophobic N77/V116)."
+        },
+        {
+          "src": "renders/20261222_fla_multi_allele_cocktail.png",
+          "alt": "Two-panel chart: left shows pocket-lining residue divergence across FLA-E*01801, FLA-E*00301, and FLA-K*00701; right shows exact domestic-cat FIV-Fca conservation and 3-allele coverage for Yamamoto MAP benchmarks and the proposed 6-peptide Gag/Pol cocktail.",
+          "caption": "Pocket-residue divergence (A) and FIV-Fca conservation + 3-allele coverage across Gag (n=77) and Pol (n=60) for Yamamoto MAPs and the 6-peptide multi-allele cocktail (B)."
+        }
+      ]
+    },
+    {
+      "id": "dec-23",
+      "sort": "2026-12-23",
+      "dateLabel": "23 Dec 2026",
+      "shortDate": "23 Dec",
+      "title": "115-allele domestic cat MHC-I pocket atlas (FLA-E, FLA-H, FLA-K) & late-Dec FIV sweep",
+      "summary": "Prediction, not measurement. Auditing all 291 aligned Felis catus classical MHC-I protein records in GenBank (115 unique α1–α2 alleles: 59 FLA-E, 28 FLA-H, 28 FLA-K) refines Dec 22's 3-crystal comparison: the F-pocket (77/116) split is trans-locus rather than locus-specific. Acidic F-pocket floors (D116/E116) dominate all three loci (93/115 = 80.9%, including 82.1% of FLA-K), making crystallized FLA-K*00701 (7XQS/T, N77/V116) a minority FLA-K variant (17.9% hydrophobic/neutral) and leaving 0/115 alleles with a basic floor. Uncrystallized FLA-H (n=28) is dominated by mono-acidic N77/D116 (53.6%) and hydrophobic F-pockets (21.4%), but carries a locus-defining D155/I156 D-pocket (71.4% vs 0% FLA-E, 3.6% FLA-K) and an open S167 A-pocket (42.9%). The real uncharacterized structural blind spot is the acidic E67 B-pocket (30/115 = 26.1% overall; 57.1% of FLA-K), with zero crystal structures yet. Late-Dec 2026 sweep (16–23 Dec) finds 0 new FIV cure, ART, CRISPR, or vaccine papers on PubMed or Europe PMC (2 wild-felid epidemiology papers indexed). Never give cats experimental agents or human drugs outside a veterinarian-run study.",
+      "status": "prediction",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-23_fla_population_pocket_atlas.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        }
+      ],
+      "links": [
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Chamsai 2026 (wild felids Thailand, PMID 43195512)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43195512/"
+        },
+        {
+          "label": "Reeves 2026 (ocelot/bobcat Texas, PMID 43159628)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43159628/"
+        },
+        {
+          "label": "EveryCat Health Foundation",
+          "href": "https://everycat.org/"
+        },
+        {
+          "label": "Ghent NanoClaws (FWO 1SA1V26N)",
+          "href": "https://research.ugent.be/web/result/project/eb0e0c55-b32a-11f0-b2ed-81f632bafbf2/details/en"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261223_fla_population_pocket_atlas.png",
+          "alt": "Two-panel population atlas of domestic cat classical MHC-I pockets across 115 unique GenBank α1–α2 alleles (59 FLA-E, 28 FLA-H, 28 FLA-K). Panel A shows 100% stacked horizontal bars of F-pocket (77/116) supertypes: 80.9% carry an acidic floor (D116/E116), 13.9% hydrophobic/neutral (including minority FLA-K*00701 7XQS/T), and 0% basic. Panel B compares secondary pocket features across loci, highlighting FLA-H's 71% D155/I156 D-pocket and 43% open S167 A-pocket, plus the uncrystallized acidic E67 B-pocket in 57% of FLA-K and 32% of FLA-H.",
+          "caption": "Population-level pocket atlas across 115 unique Felis catus classical MHC-I alleles in GenBank (291 aligned records): trans-locus F-pocket supertypes (A) and B-, A-, and D-pocket divergence including uncrystallized FLA-H and E67 alleles (B). Prediction, not binding measurement."
+        }
+      ]
+    },
+    {
+      "id": "dec-24",
+      "sort": "2026-12-24",
+      "dateLabel": "24 Dec 2026",
+      "shortDate": "24 Dec",
+      "title": "EveryCat $48.5K pilot protocol: 6-allele FLA-I refolding & FIV+ cat IFN-γ ELISpot",
+      "summary": "Hypothetical experimental protocol & power simulation (not yet funded or executed). Translates Dec 21–23's feline MHC-I findings into a 12-month pilot grant compliant with the open 2027 Spring EveryCat Health Foundation RFP (closes 15 Jan 2027; $50,000 cap, $0 indirects/PI salary). Aim 1 tests 6 recombinant FLA-I alleles — crystallized benchmarks FLA-E*01801 (5XMF), FLA-E*00301 (7XQU), and FLA-K*00701 (7XQS) plus uncrystallized majority E67 FLA-K*003:05 (YHA50180), canonical FLA-H*001:01 (UYL89724), and E67 FLA-H*003:01 (UYL89731) — against 14 peptides (C1–C6 cocktail, 4 P2-R/K/N E67 falsification probes, and 4 controls; 84 refolding + CD/DSF Tm reactions) with pre-registered ΔTm ≥ +5 °C and E67 ΔΔTm ≥ +6 °C gates. Aim 2 runs ex-vivo Mabtech Cat IFN-γ ELISpot + FLA-E/H/K amplicon genotyping on routine venous blood draws from n=24 naturally FIV+ and n=8 FIV-negative client-owned cats (no experimental infection; 89.6% exact binomial power at 35% true responder breadth and 96.0% at 40% vs 10% null, k ≥ 6). Itemized direct budget totals $48,450 ($1,550 headroom). Never administer experimental agents or human drugs to cats outside a veterinarian-run study.",
+      "status": "protocol",
+      "topic": "vaccine",
+      "writeup": "notes/2026-12-24_everycat_flai_elispot_protocol.md",
+      "writeupKind": "markdown",
+      "structures": [
+        {
+          "id": "5XMF",
+          "href": "https://www.rcsb.org/structure/5XMF"
+        },
+        {
+          "id": "7XQU",
+          "href": "https://www.rcsb.org/structure/7XQU"
+        },
+        {
+          "id": "7XQS",
+          "href": "https://www.rcsb.org/structure/7XQS"
+        }
+      ],
+      "links": [
+        {
+          "label": "EveryCat 2027 Spring RFP (closes 15 Jan 2027)",
+          "href": "https://everycat.org/wp-content/uploads/2026/11/2027-Spring-EveryCat-RFP.pdf"
+        },
+        {
+          "label": "Mabtech Cat IFN-γ ELISpot Flex (MT131/MT114)",
+          "href": "https://www.mabtech.com/products/elispot-flex-cat-ifn-g-alp-3122-2a-0"
+        },
+        {
+          "label": "Dean 2004 (FIV IFN-γ ELISpot, PMID 15182995)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/15182995/"
+        },
+        {
+          "label": "Liang 2018 (FLA-E*01801 refolding/CD, PMID 29263258)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29263258/"
+        },
+        {
+          "label": "Qiao 2025 (FLA-K*00701 / E*00301, PMID 40073263)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40073263/"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261224_everycat_validation_protocol.png",
+          "alt": "Three-panel protocol design figure: Panel A shows the 6-allele by 14-peptide Aim 1 biochemical refolding and Tm assay matrix (84 reactions testing C1–C6, four E67 P2-probe variants, and four controls across solved FLA-E/K benchmarks and uncrystallized FLA-K*003:05 and FLA-H alleles). Panel B shows exact binomial statistical power curves for Aim 2 ex-vivo feline IFN-γ ELISpot across n=10–36 FIV+ client-owned cats (89.6% power at 35% breadth, 96.0% at 40% for n=24, k≥6 vs 10% null). Panel C shows the itemized 12-month EveryCat-compliant direct budget totaling $48,450 under the $50,000 cap.",
+          "caption": "Hypothetical 12-month EveryCat pilot protocol: 6-allele × 14-peptide biochemical refolding/Tm matrix (A), Aim 2 exact binomial ELISpot power curves for n=24 FIV+ client-owned cats (B), and $48,450 direct budget compliant with the 2027 Spring EveryCat RFP (C)."
+        }
+      ]
+    },
+    {
+      "id": "dec-25",
+      "sort": "2026-12-25",
+      "dateLabel": "25 Dec 2026",
+      "shortDate": "25 Dec",
+      "title": "HIV-to-FIV latency audit: why Tat/TAR drugs fail in cats & why sirolimus (Felycin-CA1) leads block-and-lock",
+      "summary": "In-silico sequence audit & literature synthesis (prediction, not a clinical measurement). Compares all 7 domestic-cat FIV 5′ LTRs (subtypes A, B, C, UK, China) against HIV-1 HXB2 (K03455.1) and maps 8 HIV-1 latency-modifying drug classes onto feline biology and veterinary pharmacology. Across 7/7 FIV-Fca LTRs, canonical NF-κB (0/7 vs 2× in HIV-1), Sp1 GC-boxes (0/7 vs 3×), and the 59-nt TAR RNA stem-loop are absent, while AP-1 (7/7), AP-4 (7/7), C/EBP (7/7), and ATF/CREB (7/7, locked at exactly 28 bp upstream of TATA) are conserved; FIV OrfA acts via U3/ATF and Golgi-retains CD134 rather than mimicking HIV-1 Tat. Consequently, Tat/TAR block-and-lock (dCA) and CpG demethylation (5-aza-dC, refuted in FIV by Murphy 2012) do not translate. Among shock-and-kill LRAs, SAHA (vorinostat) already has ex-vivo and in-vivo cat proof-of-concept (250 mg/m² PO, McDonnel 2014) but remains bottlenecked by unproven chronic-FIV cART and CTL killing. Among block-and-lock candidates, host-pathway Tat-independent mTOR inhibition (Besnard 2016) stands out as the cleanest near-term ex-vivo bench test because delayed-release sirolimus (Felycin-CA1) received FDA conditional approval for cats in March 2025 — still untested in FIV; never give experimental or human drugs to cats outside a veterinarian-run study.",
+      "status": "note",
+      "topic": "latency",
+      "writeup": "notes/2026-12-25_fiv_ltr_latency_translation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "label": "Chatterji 2002 (FIV OrfA/ATF, PMID 12208941)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/12208941/"
+        },
+        {
+          "label": "McDonnel 2014 (SAHA in FIV+ cats, PMID 24954265)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/24954265/"
+        },
+        {
+          "label": "Murphy 2012 (No LTR hypermethylation, PMID 22846918)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/22846918/"
+        },
+        {
+          "label": "Mediouni 2019 (dCA binds HIV Tat, PMID 30723126)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30723126/"
+        },
+        {
+          "label": "Pellaers 2025 (ZL0580 + LEDGINs, PMID 40335477)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/40335477/"
+        },
+        {
+          "label": "Besnard 2016 (mTOR Tat-indep., PMID 27978436)",
+          "href": "https://pubmed.ncbi.nlm.nih.gov/27978436/"
+        },
+        {
+          "label": "FDA CVM Felycin-CA1 (sirolimus for cats, 2025)",
+          "href": "https://www.fda.gov/animal-veterinary/cvm-updates/fda-conditionally-approves-drug-management-ventricular-hypertrophy-cats"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261225_fiv_ltr_latency_translation.png",
+          "alt": "Two-panel comparison of HIV-1 HXB2 (634 bp) vs FIV-Fca Petaluma (355 bp) 5' LTR regulatory anatomy (Panel A, showing 0/7 canonical NF-kB, 0/7 Sp1, and absent TAR stem-loop vs 7/7 AP-1, AP-4, C/EBP, and ATF/CREB locked 28 bp upstream of TATA) and an 8-row HIV-to-FIV latency-modifying drug translation matrix across Block-and-Lock and Shock-and-Kill (Panel B, highlighting sirolimus/Felycin-CA1 as top ex-vivo block-and-lock candidate and SAHA as existing in-vivo cat proof-of-concept).",
+          "caption": "Scaled 5′ LTR comparison of HIV-1 HXB2 vs FIV-Fca (7 isolates) showing why Tat/TAR block-and-lock fails in cats (A), and an 8-class HIV-to-FIV latency translation matrix scoring target conservation, FIV evidence, and feline pharmacology (B). In-silico & literature synthesis, not clinical advice."
+        }
+      ]
+    },
+    {
+      "id": "dec-26",
+      "sort": "2026-12-26",
+      "dateLabel": "26 Dec 2026",
+      "shortDate": "26 Dec",
+      "title": "FIV integrase LEDGIN pocket audit (PDB 4PA1): why HIV-1/HIV-2 LEDGINs clash while LEDGF/p75 fits",
+      "summary": "Superposing the wild-type FIV integrase crystal (PDB 4PA1, 0.82–0.91 Å Cα RMSD) onto HIV-1 LEDGIN and LEDGF/p75 dimer co-crystals (4NYF, 3LPU, 2B4J) shows 18 of 19 pocket residues diverge and are 90–100% fixed across 60 domestic-cat FIV-Fca isolates. Unlike HIV-2's A128M, FIV carries G130 at position 128 but erects a hard steric/electrostatic wall at A129→V131 (bulkier L131 in 90% of field FIV; 2.01–2.31 Å clash), T125→K127 (2.53 Å), and A98→V100 (2.60 Å) — clashing with BI 224436 and LEDGIN-6 while sparing LEDGF/p75 (3.53–4.74 Å). Structural prediction only, not a binding assay or docking ranking.",
+      "status": "note",
+      "topic": "integrase",
+      "writeup": "notes/2026-12-26_fiv_ledgin_pocket_audit.md",
+      "writeupKind": "markdown",
+      "structures": [
+        "4PA1",
+        "4NYF",
+        "3LPU",
+        "2B4J"
+      ],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25199694/",
+          "label": "Galilee & Alian 2014 (FIV IN 4PA1, PMID 25199694)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/24900852/",
+          "label": "Fader 2014 (BI 224436 4NYF, PMID 24900852)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/20473303/",
+          "label": "Christ 2010 (LEDGIN-6 3LPU, PMID 20473303)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/16260736/",
+          "label": "Cherepanov 2005 (LEDGF IBD 2B4J, PMID 16260736)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/42037386/",
+          "label": "Bruggemans 2026 (GS-9822 / HIV-2, PMID 42037386)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261226_ledgin_pocket_audit.png",
+          "alt": "Three-panel structural audit of the FIV integrase (PDB 4PA1) LEDGIN dimer-interface pocket vs HIV-1 co-crystals (4NYF BI 224436, 3LPU LEDGIN-6, 2B4J LEDGF/p75 IBD). Panel A: PyMOL 3D superposition showing FIV Chain B rigid-wall residues V131 (L in 90% field FIV) and K127 clashing with BI 224436 (red dashes, 2.3 and 2.5 Å) while sparing LEDGF/p75 D366. Panel B: Minimum heavy-atom distances across 14 pocket residues separating the rigid Chain B wall from the flexible apo Chain A alpha4/alpha5 loop. Panel C: Conservation across 60 domestic-cat FIV-Fca Pol isolates showing 90-100% fixation of pocket divergence."
+        }
+      ]
+    },
+    {
+      "id": "dec-27",
+      "sort": "2026-12-27",
+      "dateLabel": "27 Dec 2026",
+      "shortDate": "27 Dec",
+      "title": "Switching on the cat's own restriction factor: a Vif-antagonist / lethal-hypermutation lever against FIV",
+      "summary": "A restriction-factor strategy instead of a tool we bring: block FIV Vif so the cat's own feline APOBEC3 (A3Z3/A3Z2Z3) gets packaged and lethally G→A-hypermutates new proviruses. Scanning the real FIV Petaluma genome (NC_001482.1, 5 ORFs, 7,910 coding nt) finds 73 Trp codons = 146 single G→A edits that make a premature stop, 32 of them in the feline-A3-preferred 5'-GA context. A Poisson toy model f_inf=e^(-qL) puts 99% inactivation per cycle at q≈14% of GA-context targets edited (99.9% at ~22%), within observed vif-deficient editing loads. Key caveat (Yoshikawa 2017): FIV counteracts feline A3 with BOTH Vif and protease, so a Vif-only antagonist may need pairing with an FIV protease inhibitor. Prediction + illustrative model, not a measurement or vet advice.",
+      "status": "prediction",
+      "topic": "restriction",
+      "writeup": "notes/2026-12-27_apobec3_vif_lethal_hypermutation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2898257/",
+          "label": "Wang/Münk 2010 (feline A3 G→A vs infectivity, FIV Vif)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/28331087/",
+          "label": "Yoshikawa 2017 (FIV Vif + protease antagonize feline A3, PMID 28331087)"
+        },
+        {
+          "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4930625/",
+          "label": "Determinants of FIV/HIV Vif sensitivity of feline A3 (PMC4930625)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2397500/",
+          "label": "Münk 2008 (feline A3 genes, GA context, A3Z2Z3 read-through)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001482.1",
+          "label": "FIV Petaluma genome NC_001482.1"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261227_apobec3_vif_lethal_hypermutation.png",
+          "alt": "Two-panel figure. Panel A: semilog lethal-hypermutation dose-response, replication-competent provirus fraction f_inf=e^(-qL) vs restored feline A3 editing density q, for L=32 (GA-context Trp->stop targets) and L=146 (all Trp->stop targets), with 90/99/99.9% inactivation thresholds marked at q=7.2/14.4/21.6%. Panel B: bar chart of single G->A edits creating a premature stop per FIV Petaluma ORF (gag 12, pol 46, vif 24, orfA 8, env 56) with the feline-A3 GA-context subset highlighted (2/12/4/1/13).",
+          "caption": "Unleashing feline APOBEC3 against FIV by antagonizing Vif. (A) Poisson toy model of lethal G→A hypermutation using real FIV Petaluma lethal-target counts; (B) where a single edit makes a stop codon across the five main ORFs, GA-context subset in red. In-silico prediction + illustrative model, not a measurement or clinical advice; FIV also uses its protease (not just Vif) to counteract feline A3."
+        }
+      ]
+    },
+    {
+      "id": "dec-28",
+      "sort": "2026-12-28",
+      "dateLabel": "28 Dec 2026",
+      "shortDate": "28 Dec",
+      "title": "Does FIV Env have a bnAb target? Glycan-shield map of 10 domestic-cat Envs",
+      "summary": "HIV's antibody lever is bnAbs; does FIV Env even offer one? Mapped 10 real Felis catus FIV Env proteins from GenBank (Petaluma, PPR, CHN17, C36, subtype C, isolates 10/15/26/30, 714; lion FIV-Ple genomes excluded) for per-residue conservation and N-X-S/T glycan sequons, with HIV-1 HXB2 gp160 as the yardstick. The pipeline reproduces Hu 2010's V3 CXCR4 region exactly (W394-R395-Q396-K397-N398-R399-W400). FIV's shield is thinner than HIV's: 20-25 sequons (2.3-2.9 per 100 aa) vs 31 (3.6) for gp160, with 21 sequons conserved in >=80% of the panel covering only ~33% of Env. The CXCR4 site is glycan-free and the adjacent 9-mer 398-406 (NRWEWRPDF) is 100% conserved - so FIV's defence is a timing lock (site cryptic until CD134 binding, Willett 2008), not a sugar wall. Two conserved sequons, N269 and N342, are precisely the ones destroyed by the FL4 cell-culture adaptations T271I and N342Y. Prediction + sequence map, not a measurement or vet advice.",
+      "status": "prediction",
+      "topic": "antibody",
+      "writeup": "notes/2026-12-28_fiv_env_glycan_shield_bnab.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010689",
+          "label": "Hu/Elder 2010 (CXCR4-binding region on the FIV V3 loop, PLoS ONE 5:e10689)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
+          "label": "Willett 2008 (one N-glycosylation site modulates the FIV-receptor interaction; T271I/N342Y, PMID 18721458)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/M36968.1",
+          "label": "FIV PPR genome M36968.1 (Env numbering reference)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/K03455.1",
+          "label": "HIV-1 HXB2 K03455.1 (gp160 glycan-density yardstick)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43093897/",
+          "label": "Dec sweep: FIV on Tsushima Island (Viruses, 18 Nov 2026)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43087657/",
+          "label": "Dec sweep: divergent FIV strain by Sanger/Nanopore/Illumina (Animals, 20 Nov 2026)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261228_fiv_env_glycan_shield_bnab.png",
+          "alt": "Four-panel figure. A: per-residue % identity across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env, with conserved N-glycan sequons as orange ticks, the V3 CXCR4-binding region 394-400 in red (77% conserved, glycan-free) and the top conserved glycan-free 9-mers in green. B: horizontal bars of N-X-S/T sequon density per 100 aa for each FIV isolate (2.3-2.9) versus HIV-1 HXB2 gp160 (3.6). C: histogram of per-residue conservation with the CXCR4 site (77%) and Env mean (84%) marked. D: bar chart of the eight top candidate feline-bnAb 9-mers (all 100% identical), including 398-406 NRWEWRPDF.",
+          "caption": "FIV Env as a bnAb target. (A) Per-residue conservation across 10 domestic-cat FIV Env proteins with conserved N-glycan sequons (orange), the V3 CXCR4-binding region 394-400 (red) and top conserved glycan-free 9-mers (green); (B) glycan-shield density, FIV Env 2.3-2.9 sequons/100 aa vs HIV-1 HXB2 gp160 3.6; (C) where the CXCR4 site sits in the conservation distribution; (D) candidate feline-bnAb 9-mers. In-silico sequence map and prediction, not a measurement or vet advice; FIV shields this site by conformational masking (cryptic until CD134 binding), not by glycan."
+        }
+      ]
+    },
+    {
+      "id": "dec-29",
+      "sort": "2026-12-29",
+      "dateLabel": "29 Dec 2026",
+      "shortDate": "29 Dec",
+      "title": "The CD134 entry lever: a pan-CD134 blockade ages better than a CRD2-directed one",
+      "summary": "Yesterday's map said FIV hides its CXCR4 site by timing, not sugar — it only opens after Env grabs CD134. So today I went after that first step. Cats already have real anti-CD134 reagents (soluble CD134, a trimeric CD134L antagonist, and naturally occurring anti-CD134 autoantibodies that track with better survival), but the Env–CD134 interaction is not one target: some strains need cysteine-rich domain 2 (CRD2) of CD134, some only CRD1, and the virus drifts from \"complex\" to \"simple\" as disease progresses. Genotyping the same 10 Felis catus Env panel found all 10 isolates wild-type at both Willett-2008 CRD2-simplification positions (T271, N342) — that shortcut is a cell-culture route, not a field one — while the only Env window where half the panel differs in length is 551–565 (44.8% divergent, indels in 5/10), the kind of locus Willett 2010 implicated in V5 antibody escape that also altered sensitivity to soluble CD134. A hypothetical coverage model calibrated to Bęczkowski 2014 (287 Envs from 39 naturally infected cats: 222 CRD2-dependent, 49 independent, 16 intermediate) has a CRD2-directed blockade dropping below 90% reach at 2.6 years and below 50% at 5.4 years post-infection, while a CRD1/pan-CD134 agent holds 82% at 8 years. Practical read: test CRD2-epitope antibodies in recently infected cats, and use pan-CD134 agents for the chronic FIV+ cats in shelters and homes — with the honest caveat that blocking OX40 long-term is itself immunosuppressive. Prediction and simulation, not a measurement, and not vet advice.",
+      "status": "prediction",
+      "topic": "entry-inhibition",
+      "writeup": "notes/2026-12-29_cd134_entry_lever.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/25430586/",
+          "label": "Bęczkowski 2014 (CRD2-independent FIV emerges with disease progression; 287 Envs/39 cats, Retrovirology 11:95)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/20420700/",
+          "label": "Willett 2010 (V5-loop escape mutations modulate the FIV–CD134 interaction, Retrovirology 7:38)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
+          "label": "Willett 2008 (T271I removes the CRD2 requirement; N342Y, PMID 18721458)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/19181384/",
+          "label": "Willett 2009 (trimeric soluble feline CD134L is a functional FIV antagonist, Mol Immunol 46:1020)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/19901342/",
+          "label": "de Parseval/Elder 2009 (anti-CD134 autoantibodies and improved survival in FIV+ cats, PNAS)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/29736270/",
+          "label": "Miller/VandeWoude 2018 (CD134+SU vaccine: neutralising antibodies but no protection, npj Vaccines 3:16)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43101500/",
+          "label": "Dec sweep: refractory cutaneous nocardiosis in an FIV+ cat (Can Vet J, Dec 2026)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/43159628/",
+          "label": "Dec sweep: ocelot/bobcat pathogen prevalence, south Texas (J Wildl Dis, 4 Dec 2026)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261229_fiv_cd134_entry_lever.png",
+          "alt": "Four-panel figure. A: per-residue divergence across 10 domestic-cat FIV Env proteins along the 854-residue PPR Env with indel load overlaid, the six most variable 15-mer windows shaded, the conserved V3 CXCR4 site 394-400 in red and positions 271 and 342 marked. B: grid showing all ten panel isolates are T at position 271 and N at position 342. C: hypothetical coverage curves versus years since infection for a CRD2-directed blockade (falls below 50% at 5.4 years) and a CRD1/pan-CD134 blockade (82% at 8 years), anchored to the Bęczkowski 2014 cross-section. D: bar chart of years until CRD2-directed coverage falls below 50% for escape-drift rates k from 0.4 to 1.8 per year (7.4 down to 4.8 years).",
+          "caption": "The CD134 entry lever. (A) Env divergence and indel load across 10 Felis catus FIV Envs: the CXCR4 site 394-400 has no indels, while 551-565 carries length polymorphism in half the panel; (B) no field Env carries the T271I/N342Y culture-adaptation markers; (C) hypothetical blockade coverage vs disease stage, calibrated to Bęczkowski 2014; (D) sensitivity across escape-drift rates. In-silico prediction and simulation, not a measurement, and not veterinary advice — no cat should receive any of these agents outside a controlled study under a vet."
+        }
+      ]
+    },
+    {
+      "id": "dec-30",
+      "sort": "2026-12-30",
+      "dateLabel": "30 Dec 2026",
+      "shortDate": "30 Dec",
+      "title": "Adversarial test: 12 field Envs that were never in the panel",
+      "summary": "The 28 and 29 Dec Env conclusions all came from the same 10 reference-heavy sequences, which is exactly how an in-silico target call dies later. So today I tried to break them with 12 Env sequences that had no chance to shape them: 11 from domestic and feral cats on Saint Kitts & Nevis (GenBank PV563609–PV563619, released May 2026) and the divergent Italian strain FIV-405/2018 (OP546002), whose complete env was just published as ~88% identical to subtype B and unassignable to a subtype. Result: the 398–406 nonamer NRWEWRPDF is identical in 12/12 of them — 22/22 domestic-cat Envs now, across four regions, in viruses only ~81% identical to the reference overall. But the \"CXCR4 site 394–400 is conserved\" line from 28 Dec was too loose and is narrowed today: W394, N398, R399 and W400 are invariant, while K397 is polymorphic (K 3, R 4, N 3, S 2) and five of twelve field viruses lose the basic charge there. Sequon density turned out to be window-dependent, so the thinner-than-HIV comparison stays a whole-Env claim only. And the 29 Dec CD134/CRD2 genotype call is untested rather than confirmed, because these partial Envs stop short of residues 271 and 342. A Europe PMC sweep for 1 Nov–30 Dec found 9 FIV papers and no therapy or cure work, so nothing new has landed since 21 Nov.",
+      "status": "prediction",
+      "topic": "antibody",
+      "writeup": "notes/2026-12-30_env_outofpanel_test.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://doi.org/10.3390/ani16223693",
+          "label": "Facile 2026 (divergent FIV strain by Sanger/Nanopore/Illumina, Animals 16:3693, 20 Nov 2026)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/PV563609",
+          "label": "GenBank PV563609–PV563619 (St Kitts & Nevis FIV env partials)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/OP546002",
+          "label": "GenBank OP546002 (FIV-405/2018 env partial, Bologna)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/20534859/",
+          "label": "Hu 2010 (FIV SU receptor-binding map; W394/W400 needed for neutralising mAb recognition)"
+        },
+        {
+          "href": "https://pubmed.ncbi.nlm.nih.gov/18721458/",
+          "label": "Willett 2008 (T271I removes the CRD2 requirement; N342Y)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261230_env_outofpanel_test.png",
+          "alt": "Three-panel figure. Top: coverage map of 12 out-of-panel FIV Env sequences along PPR Env numbering, each spanning roughly residues 358 to 630, with N-linked sequons marked and the 271, 342, 394-400 and 398-406 target sites marked by vertical lines; positions 271 and 342 fall outside every sequence's coverage. Bottom left: percent identity to the PPR reference over the covered window for each sequence, all between 80 and 83 percent, against the 28 Dec panel mean of 84 percent. Bottom right: a verdict table — the 398-406 nonamer identical in 12 of 12 (holds), the CXCR4 site exact in only 2 of 12 with K397 polymorphic (narrowed), positions 271 and 342 not covered (untested), and sequon density overlapping between panel and field over the same window (no field gap).",
+          "caption": "Out-of-panel test of the 28–29 Dec FIV Env target map against 11 St Kitts & Nevis field Envs and the divergent Italian strain FIV-405/2018. In-silico sequence analysis of public GenBank data, not a measurement, and not veterinary advice."
+        }
+      ]
+    },
+    {
+      "id": "dec-31",
+      "sort": "2026-12-31",
+      "dateLabel": "31 Dec 2026",
+      "shortDate": "31 Dec",
+      "title": "The guide island is conserved; its PAM is not",
+      "summary": "The 11–13 Dec excision design scored CRISPR guides by protospacer mismatches alone. A Cas9 cut also needs its PAM, which sits outside the protospacer, and that was never checked. Two new papers said the old seven-genome panel was too narrow — Wanjala et al. (Viruses, 18 Nov) found subtype D1 at 51.7% on Tsushima Island, and Facile et al. (Animals, 20 Nov) described an Italian strain that cannot be assigned a subtype at all — so today I pulled every GenBank FIV record that carries an LTR (28 records, 27 with the full guide island, 23 distinct haplotypes, including the 13 Japanese LTRs D31929–D31941) and scored protospacer and PAM together. All six protospacers are within one mismatch in 23/23 haplotypes: the invariant island is real and wider than the old panel could show. The cut is not. The 12 Dec flagship saKKH-248 loses its NNNRRT PAM in 11 of 23 haplotypes (52% cleavable) and gRNA-LTR1's NGG exists in exactly one strain in the panel, Petaluma. The reason is a one-base reading error of 13 Dec's own annotation: saKKH-248's PAM takes five bases from the conserved AATAAA polyadenylation hexamer and its mandatory sixth base, a T, from position 274 — the first base outside the hexamer, under no selection, and an A in 12 of 27 records. saKKH-239 and saKKH-244 keep their whole PAM inside conserved R-region sequence and are cleavable in 23/23, as is SpCas9 gRNA-LTR2. Those three are the new leads; saKKH-248 is demoted and gRNA-LTR1 retired. The Colombian GF6 record (MN630242) was excluded rather than counted as escape — its LTR is truncated mid-R, so the mismatches were an alignment artefact.",
+      "status": "prediction",
+      "topic": "crispr",
+      "writeup": "notes/2026-12-31_ltr_pam_conservation.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://doi.org/10.3390/v18111282",
+          "label": "Wanjala 2026 (FIV on Tsushima Island; D1 51.7%, A 40.6%, B 7.7%, Viruses 18:1282)"
+        },
+        {
+          "href": "https://doi.org/10.3390/ani16223693",
+          "label": "Facile 2026 (divergent Italian FIV strain, unassignable subtype, Animals 16:3693)"
+        },
+        {
+          "href": "https://doi.org/10.1038/nbt.3404",
+          "label": "Kleinstiver 2015 (SaCas9-KKH, NNNRRT PAM)"
+        },
+        {
+          "href": "https://doi.org/10.1038/nature14299",
+          "label": "Ran 2015 (SaCas9, NNGRRT PAM, AAV-sized)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/D31929",
+          "label": "GenBank D31929–D31941 (Japanese FIV LTR series)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20261231_ltr_pam_conservation.png",
+          "alt": "Grouped bar chart of six FIV LTR CRISPR guides. For every guide the blue bar, protospacer conserved within one mismatch, reaches 100 percent of 23 distinct LTR haplotypes. The red bar, actually cleavable once the PAM is required, reaches 100 percent for gRNA-LTR2, saKKH-239 and saKKH-244, 74 percent for saKKH-233, 52 percent for saKKH-248, and 4 percent for gRNA-LTR1.",
+          "caption": "Protospacer conservation versus real cleavability across 23 distinct FIV LTR guide-island haplotypes (GenBank, fetched 31 Dec 2026). In-silico prediction, not a measurement."
+        }
+      ]
+    }
+  ]
 }
