@@ -1496,6 +1496,44 @@
           "caption": "Protospacer conservation versus real cleavability across 23 distinct FIV LTR guide-island haplotypes (GenBank, fetched 31 Dec 2026). In-silico prediction, not a measurement."
         }
       ]
+    },
+    {
+      "id": "jan-01",
+      "sort": "2027-01-01",
+      "dateLabel": "1 Jan 2027",
+      "shortDate": "1 Jan",
+      "title": "The FIV LTR has no room for a second, independent cut",
+      "summary": "Dec 31 left the provirus-excision arm resting on one overlapping pair of guides, saKKH-239 and saKKH-244 — the only SaCas9-KKH guides whose protospacer (≤1 mismatch) and NNNRRT PAM both survive across all 23 distinct GenBank LTR haplotypes. But EBT-101, the clinical template this design copies, uses two guides that cut at two separated sites, so a provirus that escapes one is still dropped by the other; two overlapping guides don't give that. So today I enumerated every candidate SaCas9-KKH guide with a valid PAM on the reference LTR (51 of them) and scored each across the 23 haplotypes for protospacer+PAM conservation, looking for a second site ≥30 bp away. There is none: exactly two guides reach 23/23 cleavable, and they are 239 and 244 themselves, sitting on the same ~27 bp R-region island. The conservation landscape is a single narrow peak — the next-best guides top out at ~95% and 74%, and everything in U5 and the leader falls into the 10–50% band. This is a property of the virus, not a gap in the search: 14 of the 23 haplotype records are R-U5 only (the U3 enhancer isn't even in the public panel), so the only sequence conserved enough to be a pan-haplotype target is that one island, and two guides on a 27 bp island are not independent. The consequence for the design: a single conserved LTR guide still cuts twice per provirus because the 5′ and 3′ LTRs are identical, but that is dual-LTR geometry, not sequence redundancy — one R-region substitution disarms both ends at once. Real redundancy has to come from a second guide in a conserved internal gene (pol/RT, integrase or gag), paired with the LTR island guide. That is tomorrow's scan. In-silico prediction, no off-target screen, no cells, no cats; not veterinary advice.",
+      "status": "prediction",
+      "topic": "crispr",
+      "writeup": "notes/2027-01-01_ltr_no_second_cut_site.md",
+      "writeupKind": "markdown",
+      "structures": [],
+      "links": [
+        {
+          "href": "https://doi.org/10.1038/nbt.3404",
+          "label": "Kleinstiver 2015 (SaCas9-KKH, NNNRRT PAM)"
+        },
+        {
+          "href": "https://doi.org/10.1038/nature14299",
+          "label": "Ran 2015 (SaCas9, NNGRRT, AAV-sized)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001482",
+          "label": "GenBank NC_001482 (FIV Petaluma reference, LTR coordinates)"
+        },
+        {
+          "href": "https://www.ncbi.nlm.nih.gov/nuccore/D31929",
+          "label": "GenBank D31929–D31941 (Japanese FIV LTR R-U5 series)"
+        }
+      ],
+      "figures": [
+        {
+          "src": "renders/20270101_ltr_second_cut_site.png",
+          "alt": "Scatter plot of every candidate SaCas9-KKH guide along the conserved FIV LTR window. The y-axis is the percentage of 23 haplotypes in which the guide is cleavable (protospacer within one mismatch plus an intact PAM). Only two points reach 100 percent, both inside the shaded 239/244 island near position 240-265; every other candidate falls below 96 percent, most between 10 and 50 percent. No point is green, meaning no guide is both 23/23 cleavable and at least 30 bp from the 239/244 footprint.",
+          "caption": "Every candidate SaCas9-KKH guide on the FIV LTR, scored for a second independent cut site across 23 distinct LTR haplotypes (GenBank). The only two fully cleavable guides are the overlapping 239/244 pair; there is no independent second site. In-silico prediction, not a measurement."
+        }
+      ]
     }
   ]
 }
